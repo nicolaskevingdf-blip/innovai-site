@@ -127,9 +127,9 @@ Eventos enviados (sem dados pessoais): `cta_click`, `whatsapp_click`, `instagram
 
 ## Publicar (Vercel)
 
-**Situação atual:** publicado em https://innovai-site.vercel.app (projeto `innovai-site`). Assim que este
-código estiver no GitHub, conecte o repositório em Vercel → projeto → Settings → Git para que cada
-alteração publique sozinha.
+**Situação atual:** publicado em https://innovai-site.vercel.app (projeto `innovai-site`), conectado ao
+repositório https://github.com/nicolaskevingdf-blip/innovai-site. Cada envio para a branch `main`
+publica o site automaticamente; outras branches geram prévias protegidas.
 
 Para publicar do zero:
 
