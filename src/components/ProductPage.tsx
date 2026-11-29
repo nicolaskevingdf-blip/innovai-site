@@ -1,0 +1,257 @@
+import Link from "next/link";
+import { ChevronRight, Info } from "lucide-react";
+import { getPublishedProducts, productPath, type Product } from "@/config/products";
+import { site } from "@/config/site";
+import { Button } from "./Button";
+import { ContactButton } from "./ContactButton";
+import { IconTile } from "./Icon";
+import { JsonLd } from "./JsonLd";
+import { LeadForm } from "./LeadForm";
+import { CategoryTag, Faq, ProductCard, SectionHeader, StatusBadge, Steps } from "./ui";
+import { ProductVisual } from "./visuals/ProductVisuals";
+
+/** Página padrão de produto — tudo vem de src/config/products.ts. */
+export function ProductPage({ p }: { p: Product }) {
+  const others = getPublishedProducts().filter((x) => x.slug !== p.slug);
+  const url = `${site.url}${productPath(p)}`;
+
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="bg-grid absolute inset-0" aria-hidden />
+        <div className="streak absolute -right-48 -top-16 h-[480px] w-[860px] opacity-50" aria-hidden />
+        <div className="container-x relative grid grid-cols-1 items-center gap-12 pb-16 pt-8 sm:pt-12 lg:grid-cols-[1.05fr_1fr] lg:pb-20">
+          <div>
+            <nav aria-label="Trilha" className="text-xs text-dim">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li><Link href="/" className="hover:text-white">Início</Link></li>
+                <li aria-hidden><ChevronRight className="size-3" /></li>
+                <li><Link href="/solucoes" className="hover:text-white">Soluções</Link></li>
+                <li aria-hidden><ChevronRight className="size-3" /></li>
+                <li className="text-mute" aria-current="page">{p.name}</li>
+              </ol>
+            </nav>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <CategoryTag product={p} />
+              <StatusBadge status={p.status} />
+            </div>
+            <h1 className="mt-4 text-balance text-[2.3rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">{p.name}</h1>
+            <p className="mt-4 text-balance text-xl font-medium leading-snug text-lime sm:text-2xl">{p.tagline}</p>
+            <p className="mt-5 max-w-xl text-pretty leading-relaxed text-mute sm:text-lg">{p.description}</p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button href={p.ctas.primary.href} external={p.ctas.primary.external} size="lg" trackLabel={p.ctas.primary.id} product={p.slug} track={p.ctas.primary.external ? "external_app_click" : "cta_click"}>
+                {p.ctas.primary.label}
+              </Button>
+              {p.ctas.secondary && (
+                <Button href={p.ctas.secondary.href} external={p.ctas.secondary.external} variant="secondary" size="lg" trackLabel={p.ctas.secondary.id} product={p.slug} track={p.ctas.secondary.external ? "external_app_click" : "cta_click"}>
+                  {p.ctas.secondary.label}
+                </Button>
+              )}
+            </div>
+            <div className="mt-4">
+              <ContactButton label={p.whatsapp.label} message={p.whatsapp.message} origin={p.slug} assunto={p.name} variant="link" />
+            </div>
+          </div>
+          <ProductVisual visual={p.visual} image={p.image} alt={`${p.name} — demonstração`} />
+        </div>
+      </section>
+
+      {/* PROBLEMA */}
+      <section className="container-x py-20 sm:py-24" aria-labelledby="problema">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+          <SectionHeader id="problema" eyebrow="O problema" title={p.problem} />
+          <ul className="space-y-3">
+            {p.pains.map((pain) => (
+              <li key={pain} className="flex gap-4 rounded-2xl border border-line bg-white/[0.02] p-4 sm:p-5">
+                <span className="mt-1.5 size-2 shrink-0 rounded-full bg-lime" aria-hidden />
+                <span className="leading-relaxed text-white/85">{pain}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* COMO FUNCIONA */}
+      {p.steps && (
+        <section id="como-funciona" className="border-y border-line bg-ink-2" aria-labelledby="como">
+          <div className="container-x py-20 sm:py-24">
+            <SectionHeader id="como" eyebrow="Demonstração" title={p.stepsTitle ?? "Como funciona"} />
+            <div className="mt-12"><Steps steps={p.steps} /></div>
+            {p.demoNote && (
+              <p className="mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border border-line bg-black/30 p-4 text-sm leading-relaxed text-mute">
+                <Info className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden />
+                {p.demoNote}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* RECURSOS */}
+      <section className="container-x py-20 sm:py-24" aria-labelledby="recursos">
+        <SectionHeader id="recursos" eyebrow="Recursos" title={p.category === "servico" ? "O que desenvolvemos" : "O que você encontra"} />
+        <ul id={p.category === "servico" ? "servicos" : undefined} className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {p.features.map((f) => (
+            <li key={f.title} className="card p-6">
+              <IconTile name={f.icon} />
+              <h3 className="mt-5 font-semibold text-white">{f.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-mute">{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* BENEFÍCIOS + PÚBLICO */}
+      <section className="border-y border-line bg-ink-2" aria-labelledby="beneficios">
+        <div className="container-x grid grid-cols-1 gap-14 py-20 sm:py-24 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <SectionHeader id="beneficios" eyebrow="Benefícios" title="O que muda na prática" />
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+              {p.benefits.map((b) => (
+                <li key={b.title} className="flex gap-4">
+                  <IconTile name={b.icon} />
+                  <span>
+                    <span className="block font-semibold text-white">{b.title}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-mute">{b.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="eyebrow">Para quem é</p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {p.audience.map((a) => (
+                <li key={a} className="rounded-full border border-line-strong bg-white/[0.03] px-4 py-2 text-sm text-white/85">{a}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* APLICAÇÕES */}
+      {p.useCases && (
+        <section className="container-x py-20 sm:py-24" aria-labelledby="aplicacoes">
+          <SectionHeader id="aplicacoes" eyebrow="Aplicações" title="Onde usar" />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {p.useCases.map((u) => (
+              <li key={u.title} className="rounded-2xl border border-line p-5">
+                <p className="font-semibold text-white">{u.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-mute">{u.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* PLANOS */}
+      {p.plans && (
+        <section className="border-t border-line" aria-labelledby="planos">
+          <div className="container-x py-20 sm:py-24">
+            <SectionHeader id="planos" eyebrow={p.plans.title} title="Um plano para cada momento" text={p.plans.note} />
+            <ul className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {p.plans.items.map((plan) => (
+                <li key={plan.name} className={`relative flex flex-col rounded-[1.25rem] border p-7 ${plan.featured ? "border-lime/50 bg-lime/[0.04]" : "border-line bg-white/[0.02]"}`}>
+                  <p className="text-lg font-semibold text-white">{plan.name}</p>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-mute">{plan.audience}</p>
+                  <p className="mt-6 text-2xl font-semibold text-white">{plan.price ?? <span className="text-base font-medium text-white/60">Valores em definição</span>}</p>
+                  {plan.highlights.length > 0 && (
+                    <ul className="mt-5 space-y-2 text-sm text-white/80">
+                      {plan.highlights.map((h) => <li key={h} className="flex gap-2"><span className="text-lime">✓</span>{h}</li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ContactButton label={p.whatsapp.label} message={p.whatsapp.message} origin={`${p.slug}_planos`} assunto={p.name} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PROCESSO DE COMPRA */}
+      {p.purchaseSteps && (
+        <section className="border-t border-line bg-ink-2" aria-labelledby="compra">
+          <div className="container-x py-20 sm:py-24">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <SectionHeader id="compra" eyebrow="Processo de compra" title="Do pedido à placa pronta" />
+              <div className="rounded-2xl border border-line bg-black/30 px-5 py-4">
+                <p className="text-xs uppercase tracking-[0.16em] text-dim">Investimento</p>
+                <p className="mt-1 text-lg font-semibold text-white">{p.price?.label ?? "Solicite seu orçamento"}</p>
+                {p.price?.note && <p className="text-xs text-mute">{p.price.note}</p>}
+              </div>
+            </div>
+            <div className="mt-12"><Steps steps={p.purchaseSteps} /></div>
+          </div>
+        </section>
+      )}
+
+      {/* FORMULÁRIO */}
+      {p.form && (
+        <section id="pedido" className="container-x py-20 sm:py-24" aria-labelledby="pedido-titulo">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+            <div>
+              <SectionHeader id="pedido-titulo" eyebrow="Solicitação" title={p.form.title} text={p.form.text} />
+              <div className="mt-8">
+                <p className="text-sm text-mute">Prefere conversar direto?</p>
+                <div className="mt-3"><ContactButton label={p.whatsapp.label} message={p.whatsapp.message} origin={`${p.slug}_form`} assunto={p.name} /></div>
+              </div>
+            </div>
+            <LeadForm kind={p.form.kind} origin={p.slug} />
+          </div>
+        </section>
+      )}
+
+      {/* FAQ */}
+      <section className="border-t border-line" aria-labelledby="faq">
+        <div className="container-x grid grid-cols-1 gap-10 py-20 sm:py-24 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <SectionHeader id="faq" eyebrow="Perguntas frequentes" title="Dúvidas comuns" />
+          <Faq items={p.faq} />
+        </div>
+      </section>
+
+      {/* OUTRAS SOLUÇÕES */}
+      {others.length > 0 && (
+        <section className="border-t border-line bg-ink-2" aria-labelledby="outras">
+          <div className="container-x py-20 sm:py-24">
+            <SectionHeader id="outras" eyebrow="Ecossistema Innovai" title="Conheça outras soluções" />
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {others.slice(0, 3).map((o) => <ProductCard key={o.slug} product={o} />)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <JsonLd data={productSchema(p, url)} />
+    </>
+  );
+}
+
+function productSchema(p: Product, url: string) {
+  const brand = { "@type": "Brand", name: "Innovai" };
+  const main =
+    p.category === "aplicativo"
+      ? { "@type": "SoftwareApplication", name: p.name, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: p.description, url: p.externalUrl ?? url, publisher: { "@type": "Organization", name: site.name } }
+      : p.category === "servico"
+        ? { "@type": "Service", name: p.name, description: p.description, url, provider: { "@type": "Organization", name: site.name, url: site.url }, areaServed: "BR" }
+        : { "@type": "Product", name: p.name, description: p.description, url, brand, category: "Placas NFC e QR Code" };
+  return [
+    { "@context": "https://schema.org", ...main },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: p.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: site.url },
+        { "@type": "ListItem", position: 2, name: "Soluções", item: `${site.url}/solucoes` },
+        { "@type": "ListItem", position: 3, name: p.name, item: url },
+      ],
+    },
+  ];
+}
