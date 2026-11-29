@@ -6,6 +6,7 @@ Data: 29/11/2026
 
 - **No ar:** https://innovai-site.vercel.app (projeto Vercel `innovai-site`, região São Paulo `gru1`).
 - Proteção da Vercel apenas nas prévias; a produção é pública.
+- WhatsApp comercial configurado na Vercel (`NEXT_PUBLIC_WHATSAPP_NUMBER` = 55 54 99166-8217): todos os botões abrem o WhatsApp com mensagem pré-preenchida por produto.
 - `NEXT_PUBLIC_SITE_URL` = `https://innovai-site.vercel.app` (trocar quando houver domínio próprio).
 - Verificado em produção: home, página de produto, sitemap, robots, imagem Open Graph, 404 e cabeçalhos de segurança.
 - Código em https://github.com/nicolaskevingdf-blip/innovai-site (branch `main`), conectado à Vercel: cada envio publica o site automaticamente.
@@ -125,7 +126,6 @@ ou "copiar mensagem", sem perder o pedido.
 
 | Pendência | Por quê |
 |---|---|
-| **Número de WhatsApp comercial** | Nenhum número real foi informado. O da prancha (`5547 9999-9999`) é um exemplo e não foi usado. |
 | **E-mail comercial** e configuração do Resend ou webhook | Para receber os formulários automaticamente. |
 | **Domínio do site** | Não definido. Opções a verificar: `innovai.com.br`, `innovaisolucoes.com.br`, `innovai.app`. A disponibilidade não foi consultada nem houve compra. |
 | **Fila Virtual com domínio próprio** | O link atual termina em `.vercel.app`. O ideal é um subdomínio da marca (ex.: `fila.seudominio.com.br`). |
