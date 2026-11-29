@@ -127,6 +127,12 @@ Eventos enviados (sem dados pessoais): `cta_click`, `whatsapp_click`, `instagram
 
 ## Publicar (Vercel)
 
+**Situação atual:** publicado em https://innovai-site.vercel.app (projeto `innovai-site`). Assim que este
+código estiver no GitHub, conecte o repositório em Vercel → projeto → Settings → Git para que cada
+alteração publique sozinha.
+
+Para publicar do zero:
+
 1. Suba este projeto para um repositório no GitHub.
 2. Vercel → Add New Project → importe o repositório (framework detectado: Next.js).
 3. Cadastre as variáveis de `.env.example` (Production).

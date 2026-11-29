@@ -36,7 +36,7 @@ export default function Page() {
         </div>
         <div className="relative mx-auto w-full max-w-sm">
           <div className="absolute inset-6 rounded-full bg-lime/15 blur-3xl" aria-hidden />
-          <Image src="/brand/innovai-logo-circular.webp" alt="Logo oficial da Innovai — Soluções digitais e automação" width={640} height={640} className="relative h-auto w-full" />
+          <Image src="/brand/innovai-logo-circular.webp" alt="Logo oficial da Innovai — Soluções digitais e automação" width={480} height={480} className="relative h-auto w-full" />
         </div>
       </section>
 

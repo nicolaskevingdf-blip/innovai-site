@@ -2,6 +2,14 @@
 
 Data: 29/11/2026
 
+## Publicação
+
+- **No ar:** https://innovai-site.vercel.app (projeto Vercel `innovai-site`, região São Paulo `gru1`).
+- Proteção da Vercel apenas nas prévias; a produção é pública.
+- `NEXT_PUBLIC_SITE_URL` = `https://innovai-site.vercel.app` (trocar quando houver domínio próprio).
+- Verificado em produção: home, página de produto, sitemap, robots, imagem Open Graph, 404 e cabeçalhos de segurança.
+- O deploy foi enviado direto para a Vercel (sem Git), porque o repositório `innovai-site` no GitHub ainda não está acessível para o Claude nem para a Vercel. Ver "Pendências".
+
 ## 1. Análise inicial
 
 - **Ambiente:** o projeto começou do zero, num diretório vazio. Sem repositório do site.
@@ -117,6 +125,7 @@ ou "copiar mensagem", sem perder o pedido.
 
 | Pendência | Por quê |
 |---|---|
+| **Repositório GitHub `innovai-site`** | O app do Claude e o app da Vercel no GitHub ainda não enxergam o repositório. Libere o acesso em GitHub → Settings → Applications (Claude e Vercel) para ligar deploy automático a cada alteração. O código completo está no arquivo `innovai-site.zip`. |
 | **Número de WhatsApp comercial** | Nenhum número real foi informado. O da prancha (`5547 9999-9999`) é um exemplo e não foi usado. |
 | **E-mail comercial** e configuração do Resend ou webhook | Para receber os formulários automaticamente. |
 | **Domínio do site** | Não definido. Opções a verificar: `innovai.com.br`, `innovaisolucoes.com.br`, `innovai.app`. A disponibilidade não foi consultada nem houve compra. |

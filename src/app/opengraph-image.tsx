@@ -7,7 +7,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OG() {
-  const logo = await readFile(join(process.cwd(), "public/brand/innovai-logo-circular.png"));
+  const logo = await readFile(join(process.cwd(), "public/brand/icon-512.png"));
   const src = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
     (
@@ -19,7 +19,7 @@ export default async function OG() {
           <div style={{ color: "#a3a3a3", fontSize: 26, marginTop: 28 }}>Placas NFC · Innovai Finance · Fila Virtual · Projetos</div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} width={380} height={380} alt="" />
+        <img src={src} width={300} height={300} alt="" />
       </div>
     ),
     size,

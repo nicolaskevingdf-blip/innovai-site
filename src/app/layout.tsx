@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: site.name,
     alternateName: "Innovai",
     url: site.url,
-    logo: `${site.url}/brand/innovai-logo-circular.png`,
+    logo: `${site.url}/brand/icon-512.png`,
     slogan: site.slogan,
     description: site.description,
     sameAs: [site.contact.instagram.url],
