@@ -4,6 +4,7 @@ import type { Visual } from "@/config/products";
 import { FakeQr, IllustrativeTag, NfcWaves, Phone, Stars } from "./primitives";
 import { ScaleBox } from "./ScaleBox";
 import { Tilt } from "./Tilt";
+import { BrowserShot, PhoneShot, TabletShot } from "./PhoneShot";
 import { FitBox } from "@/components/nfc/FitBox";
 import { PlacaGoogle } from "@/components/nfc/designs";
 
@@ -47,37 +48,6 @@ export function NfcVisual() {
 
 /* ─────────────────────────── Finance ─────────────────────────── */
 
-function FinanceScreen() {
-  const bars = [38, 52, 44, 70, 58, 82, 64];
-  return (
-    <div className="flex h-full flex-col gap-3 px-4 pb-4 text-white">
-      <div className="flex items-center justify-between">
-        <span className="text-[0.65rem] text-white/50">Ambiente pessoal</span>
-        <span className="rounded-full bg-lime/15 px-2 py-0.5 text-[0.55rem] font-semibold text-lime">Este mês</span>
-      </div>
-      <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-3">
-        <p className="text-[0.6rem] text-white/50">Saldo disponível estimado</p>
-        <p className="mt-0.5 text-xl font-semibold tracking-tight">R$ 4.820,50</p>
-        <div className="mt-3 flex h-12 items-end gap-1.5">
-          {bars.map((h, i) => (
-            <span key={i} className={`flex-1 rounded-sm ${i === 5 ? "bg-lime" : "bg-white/15"}`} style={{ height: `${h}%` }} />
-          ))}
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-2 text-[0.6rem]">
-        <div className="rounded-xl bg-white/[0.04] p-2"><p className="text-white/45">Receitas</p><p className="mt-0.5 text-[0.75rem] font-semibold text-lime">R$ 7.300</p></div>
-        <div className="rounded-xl bg-white/[0.04] p-2"><p className="text-white/45">Despesas</p><p className="mt-0.5 text-[0.75rem] font-semibold">R$ 2.479</p></div>
-      </div>
-      <ul className="space-y-1.5 text-[0.62rem]">
-        {[["Mercado", "– R$ 182,40"], ["Combustível", "– R$ 85,00"], ["Fatura do cartão", "– R$ 640,12"]].map(([a, b]) => (
-          <li key={a} className="flex items-center justify-between rounded-lg bg-white/[0.03] px-2.5 py-2">
-            <span className="text-white/75">{a}</span><span className="text-white/55">{b}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 export function NoteReadCard({ className = "" }: { className?: string }) {
   return (
@@ -93,15 +63,21 @@ export function NoteReadCard({ className = "" }: { className?: string }) {
   );
 }
 
+export const FINANCE_SHOTS = {
+  inicio: { src: "/prints/finance/inicio.webp", alt: "Innovai Finance: tela inicial com saldo disponível estimado, entradas e saídas do mês", caption: "Saldo disponível estimado, entradas e saídas do mês" },
+  nota: { src: "/prints/finance/nota-fiscal.webp", alt: "Innovai Finance: nota fiscal lida pela IA, pronta para revisar e confirmar", caption: "Foto da nota fiscal lida pela IA, você só confere e confirma" },
+  empresa: { src: "/prints/finance/empresa.webp", alt: "Innovai Finance: painel da empresa com resultado do mês e contas a pagar", caption: "Ambiente da empresa: resultado do mês, saldo e contas a pagar" },
+  assistente: { src: "/prints/finance/assistente.webp", alt: "Innovai Finance: assistente financeiro respondendo quanto ainda dá para gastar no mês", caption: "Pergunte ao assistente: \u201cquanto posso gastar este mês?\u201d" },
+};
+
 export function FinanceVisual() {
   return (
     <div className="relative h-[416px] w-[520px]">
-      <div className="absolute left-[12%] top-[2%] w-[44%] -rotate-2">
-        <Phone className="aspect-[9/18.5]"><FinanceScreen /></Phone>
-      </div>
-      <NoteReadCard className="absolute right-[2%] top-[38%] rotate-2 animate-float" />
-      <div className="absolute right-[10%] top-[12%] flex items-center gap-2 rounded-full border border-white/10 bg-black/70 px-3 py-2 text-[0.65rem] text-white/80 backdrop-blur">
-        <Sparkles className="size-3.5 text-lime" /> “gastei 85 de gasolina”
+      <div className="absolute inset-[14%] rounded-full bg-lime/10 blur-3xl" aria-hidden />
+      <div className="absolute right-[10%] top-[6%] w-[36%] rotate-[5deg]"><PhoneShot src={FINANCE_SHOTS.nota.src} alt={FINANCE_SHOTS.nota.alt} sizes="200px" /></div>
+      <div className="absolute left-[16%] top-0 z-10 w-[38%] -rotate-[3deg]"><PhoneShot src={FINANCE_SHOTS.inicio.src} alt={FINANCE_SHOTS.inicio.alt} priority sizes="220px" /></div>
+      <div className="absolute bottom-[6%] right-[4%] z-20 flex items-center gap-2 rounded-full border border-white/10 bg-black/80 px-3 py-2 text-[0.65rem] text-white/80 backdrop-blur">
+        <Sparkles className="size-3.5 text-lime" /> Nota fiscal lida pela IA
       </div>
     </div>
   );
@@ -109,28 +85,6 @@ export function FinanceVisual() {
 
 /* ─────────────────────────── Fila Virtual ─────────────────────────── */
 
-function QueueScreen() {
-  return (
-    <div className="flex h-full flex-col px-4 pb-4 text-white">
-      <p className="text-center text-[0.62rem] text-white/50">Seu estabelecimento</p>
-      <div className="mt-3 rounded-2xl border border-lime/30 bg-lime/[0.06] p-4 text-center">
-        <p className="text-[0.6rem] uppercase tracking-[0.2em] text-white/50">Sua senha</p>
-        <p className="mt-1 text-3xl font-bold tracking-tight text-lime">A-027</p>
-      </div>
-      <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-        <div className="rounded-xl bg-white/[0.04] p-2"><p className="text-[0.55rem] text-white/45">Posição</p><p className="text-lg font-semibold">3º</p></div>
-        <div className="rounded-xl bg-white/[0.04] p-2"><p className="text-[0.55rem] text-white/45">Previsão</p><p className="text-sm font-semibold leading-7">~12 min</p></div>
-      </div>
-      <div className="mt-3">
-        <div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full w-[72%] rounded-full bg-lime" /></div>
-        <p className="mt-1.5 text-center text-[0.55rem] text-white/45">Atualizado agora</p>
-      </div>
-      <div className="mt-auto flex items-center justify-center gap-1.5 rounded-full border border-white/10 py-2 text-[0.58rem] text-white/70">
-        <Bell className="size-3 shrink-0 text-lime" /> Aviso no celular ativo
-      </div>
-    </div>
-  );
-}
 
 export function TvCard({ className = "" }: { className?: string }) {
   return (
@@ -151,13 +105,12 @@ export function TvCard({ className = "" }: { className?: string }) {
 export function FilaVisual() {
   return (
     <div className="relative h-[416px] w-[520px]">
-      <TvCard className="absolute left-[2%] top-[14%] w-[52%] -rotate-2" />
-      <div className="absolute right-[8%] top-[2%] w-[40%] rotate-[4deg] animate-float">
-        <Phone className="aspect-[9/18.5]"><QueueScreen /></Phone>
+      <div className="absolute inset-[14%] rounded-full bg-lime/10 blur-3xl" aria-hidden />
+      <div className="absolute left-0 top-[8%] w-[80%] -rotate-[1.5deg]">
+        <BrowserShot src="/prints/fila/fila-ao-vivo.webp" alt="Fila Virtual: painel da recepção com a fila ao vivo, senhas chamadas e aguardando" w={2000} h={1571} priority sizes="420px" />
       </div>
-      <div className="absolute bottom-[14%] left-[8%] flex items-center gap-3 rounded-2xl border border-white/10 bg-black/80 p-3 backdrop-blur">
-        <div className="w-12 rounded-md bg-white p-1"><FakeQr className="w-full" /></div>
-        <div className="text-[0.65rem] leading-snug text-white/75"><span className="font-semibold text-white">Entre na fila</span><br />pelo QR Code</div>
+      <div className="absolute bottom-0 right-0 z-10 w-[34%] rotate-[3deg]">
+        <TabletShot src="/prints/fila/visao-geral.webp" alt="Fila Virtual: visão geral da loja com grupos na fila, espera média e atendidos do dia" w={1179} h={1979} sizes="180px" />
       </div>
     </div>
   );
@@ -212,7 +165,7 @@ export function ProductVisual({ visual, image, alt }: { visual: Visual; image?: 
   return (
     <figure className="flex w-full flex-col items-center gap-3">
       {visual === "projetos" ? <V /> : <ScaleBox width={520} height={416}><V /></ScaleBox>}
-      <figcaption><IllustrativeTag /></figcaption>
+      <figcaption>{visual === "finance" || visual === "fila" ? <RealTag /> : <IllustrativeTag />}</figcaption>
     </figure>
   );
 }
@@ -228,9 +181,7 @@ export function HeroVisual() {
       <div className="relative h-[470px] w-[560px]">
         <div className="absolute inset-[12%] rounded-full bg-lime/10 blur-3xl" aria-hidden />
         {/* Finance no centro */}
-        <div className="absolute left-1/2 top-0 z-20 w-[40%] -translate-x-1/2">
-          <Phone className="aspect-[9/18.5]"><FinanceScreen /></Phone>
-        </div>
+        <div className="absolute left-1/2 top-0 z-20 w-[38%] -translate-x-1/2"><PhoneShot src={FINANCE_SHOTS.inicio.src} alt={FINANCE_SHOTS.inicio.alt} priority sizes="220px" /></div>
         {/* Placa NFC à esquerda */}
         <NfcPlaque className="absolute -left-[1%] top-[10%] z-10 w-[31%] -rotate-6" />
         {/* Fila / TV à direita */}
@@ -244,5 +195,14 @@ export function HeroVisual() {
       </ScaleBox>
       <figcaption><IllustrativeTag /></figcaption>
     </figure>
+  );
+}
+
+/** Etiqueta para telas reais com dados de demonstração. */
+export function RealTag() {
+  return (
+    <span className="pointer-events-none select-none rounded-full border border-lime/25 bg-lime/[0.06] px-2.5 py-1 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-lime/80">
+      Telas reais do app · dados de demonstração
+    </span>
   );
 }

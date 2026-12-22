@@ -78,6 +78,8 @@ export interface Product {
   icon?: IconName;
   /** Imagem real opcional (em /public). Sem imagem, o site usa a demonstração ilustrada. */
   image?: string;
+  /** Prints reais do app (galeria "Veja por dentro"). */
+  screens?: { title: string; text: string; items: { src: string; alt: string; caption: string; frame?: "phone" | "browser" | "tablet"; w?: number; h?: number }[] };
 
   tagline: string;
   summary: string;
@@ -259,6 +261,16 @@ const products: Product[] = [
     order: 2,
     visual: "finance",
     externalUrl: FINANCE_URL,
+    screens: {
+      title: "Veja o app por dentro",
+      text: "Telas reais do Innovai Finance, com dados de demonstração.",
+      items: [
+        { src: "/prints/finance/inicio.webp", alt: "Tela inicial do Innovai Finance com saldo disponível estimado", caption: "Quanto você realmente tem disponível no mês." },
+        { src: "/prints/finance/nota-fiscal.webp", alt: "Nota fiscal lida pela IA no Innovai Finance, pronta para confirmar", caption: "Fotografe a nota: a IA lê e você só confirma." },
+        { src: "/prints/finance/assistente.webp", alt: "Assistente financeiro do Innovai Finance respondendo uma pergunta", caption: "Pergunte em português e receba a conta explicada." },
+        { src: "/prints/finance/empresa.webp", alt: "Painel da empresa no Innovai Finance com resultado do mês e contas a pagar", caption: "Na empresa: resultado do mês e contas a pagar." },
+      ],
+    },
     price: { label: "Grátis ou a partir de R$ 9,90/mês", note: "preço de fundador · 7 dias grátis" },
     tagline: "Seu dinheiro organizado, com inteligência.",
     summary:
@@ -350,6 +362,14 @@ const products: Product[] = [
     order: 3,
     visual: "fila",
     externalUrl: FILA_URL,
+    screens: {
+      title: "Veja o sistema por dentro",
+      text: "Telas reais da Fila Virtual, com dados de demonstração.",
+      items: [
+        { src: "/prints/fila/fila-ao-vivo.webp", frame: "browser", w: 2000, h: 1571, alt: "Painel da recepção da Fila Virtual com a fila ao vivo", caption: "Fila ao vivo: chame a próxima senha, veja quem está a caminho e quem aguarda." },
+        { src: "/prints/fila/visao-geral.webp", frame: "tablet", w: 1179, h: 1979, alt: "Visão geral da loja na Fila Virtual com números do dia", caption: "Visão geral: quantos aguardam, espera média e movimento da semana." },
+      ],
+    },
     tagline: "Sua fila organizada. Seu cliente livre para esperar onde quiser.",
     summary:
       "Sistema de fila virtual: o cliente entra pelo QR Code, acompanha a posição no celular e é avisado quando chega a vez.",
