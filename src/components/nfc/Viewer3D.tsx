@@ -9,11 +9,14 @@ type Props = {
   children: ReactNode;
   front: ReactNode;
   back: ReactNode;
+  /** Frente/verso na outra forma (com base x colada), trocados conforme o tamanho escolhido. */
+  frontAlt?: ReactNode;
+  backAlt?: ReactNode;
+  /** Tamanho que fica de pé, com base. */
+  standSize?: string;
   title: string;
   /** Medidas disponíveis; com mais de uma, o cliente escolhe. */
   sizes?: string[];
-  /** Peça colada: esconde o botão "Verso". */
-  frontOnly?: boolean;
   className?: string;
 };
 
@@ -21,7 +24,7 @@ type Props = {
  * Visualizador 3D em tela cheia: arraste com o mouse ou o dedo para girar 360°.
  * Solte com força e a peça continua girando (inércia). Duplo clique volta à frente.
  */
-export function Viewer3D({ children, front, back, title, sizes = [], frontOnly = false, className = "" }: Props) {
+export function Viewer3D({ children, front, back, frontAlt, backAlt, standSize, title, sizes = [], className = "" }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -31,10 +34,11 @@ export function Viewer3D({ children, front, back, title, sizes = [], frontOnly =
           <Hand className="size-3" aria-hidden /> Girar em 3D
         </span>
       </button>
-      {open && <Stage front={front} back={back} title={title} sizes={sizes} frontOnly={frontOnly} onClose={() => setOpen(false)} />}
+      {open && <Stage front={front} back={back} frontAlt={frontAlt} backAlt={backAlt} standSize={standSize} title={title} sizes={sizes} onClose={() => setOpen(false)} />}
     </>
   );
 }
+
 
 /** Lê "10 × 15 cm" / "Ø 5 cm" → [largura, altura] em cm. */
 export function parseSize(s: string): [number, number] | null {
@@ -62,8 +66,11 @@ export function SizeCompare({ size }: { size: string }) {
   );
 }
 
-function Stage({ front, back, title, sizes, frontOnly, onClose }: { front: ReactNode; back: ReactNode; title: string; sizes: string[]; frontOnly: boolean; onClose: () => void }) {
+function Stage({ front, back, frontAlt, backAlt, standSize, title, sizes, onClose }: { front: ReactNode; back: ReactNode; frontAlt?: ReactNode; backAlt?: ReactNode; standSize?: string; title: string; sizes: string[]; onClose: () => void }) {
   const [size, setSize] = useState(sizes[0] ?? "");
+  // A primeira medida usa front/back; trocar entre "de pé" e "colada" usa a forma alternativa.
+  const alt = !!frontAlt && !!standSize && (size === standSize) !== (sizes[0] === standSize);
+  const glued = !!standSize && size !== standSize;
   const inner = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -176,7 +183,7 @@ function Stage({ front, back, title, sizes, frontOnly, onClose }: { front: React
               </button>
             ))}
           </div>
-          {size && <div className="mt-2"><SizeCompare size={size} /></div>}
+          {size && <div className="mt-2 flex items-end gap-3"><SizeCompare size={size} />{glued && <span className="pb-1 text-[0.7rem] font-medium text-white/55">Vai colada: sem base</span>}</div>}
         </div>
         <button type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-white hover:border-lime/50 hover:text-lime" aria-label="Fechar">
           <X className="size-5" aria-hidden />
@@ -195,8 +202,8 @@ function Stage({ front, back, title, sizes, frontOnly, onClose }: { front: React
       >
         <div style={{ transform: `scale(${scale})` }}>
           <div ref={inner} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-            <div ref={frontRef} style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>{front}</div>
-            <div className="absolute inset-0 flex items-start justify-center" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>{back}</div>
+            <div ref={frontRef} style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>{alt ? frontAlt : front}</div>
+            <div className="absolute inset-0 flex items-start justify-center" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>{alt ? backAlt : back}</div>
           </div>
         </div>
         {hint && (
@@ -208,7 +215,7 @@ function Stage({ front, back, title, sizes, frontOnly, onClose }: { front: React
 
       <div className="flex flex-wrap items-center justify-center gap-2 p-4 pb-6">
         <button type="button" onClick={() => goTo(0)} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime">Frente</button>
-        {!frontOnly && <button type="button" onClick={() => goTo(180)} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime">Verso</button>}
+        <button type="button" onClick={() => goTo(180)} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime">Verso</button>
         <button type="button" onClick={() => { touched.current = false; }} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime"><RotateCcw className="size-4" aria-hidden /> Girar sozinho</button>
       </div>
     </div>,

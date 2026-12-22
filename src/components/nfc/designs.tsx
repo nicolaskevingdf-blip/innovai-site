@@ -131,7 +131,7 @@ function Footer({ tone = "light", divider = true }: { tone?: "light" | "dark"; d
 }
 
 /** Placa de acrílico de balcão (frente + base transparente). */
-function Plaque({ children, w = 300, h = 450, bg, border = "rgba(255,255,255,.14)", stand = true }: { children: ReactNode; w?: number; h?: number; bg: string; border?: string; stand?: boolean }) {
+function Plaque({ children, w = 300, h = 450, bg, border = "rgba(255,255,255,.14)", stand = true, blank = false }: { children: ReactNode; w?: number; h?: number; bg: string; border?: string; stand?: boolean; blank?: boolean }) {
   return (
     <div className="relative" style={{ width: w + 24, paddingBottom: stand ? 30 : 0 }}>
       <div
@@ -141,7 +141,7 @@ function Plaque({ children, w = 300, h = 450, bg, border = "rgba(255,255,255,.14
           boxShadow: `0 0 0 1px ${border}, 0 2px 0 0 rgba(255,255,255,.25) inset, 0 50px 70px -30px rgba(0,0,0,.75), 0 18px 30px -18px rgba(0,0,0,.6)`,
         }}
       >
-        {children}
+        {!blank && children}
         {/* brilho do acrílico */}
         <span className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(125deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 70%, rgba(255,255,255,.06) 100%)" }} aria-hidden />
       </div>
@@ -154,26 +154,16 @@ function Plaque({ children, w = 300, h = 450, bg, border = "rgba(255,255,255,.14
   );
 }
 
-/** Verso das placas de acrílico: liso, com a marca Innovai centralizada. */
-export function PlaqueBack({ w = 300, h = 450, bg = "linear-gradient(180deg,#151515 0%,#070707 100%)" }: { w?: number; h?: number; bg?: string }) {
-  return (
-    <Plaque w={w} h={h} bg={bg}>
-      <div className="absolute inset-0 bg-black/55" aria-hidden />
-      <div className="relative flex flex-1 flex-col items-center justify-center gap-3 text-center">
-        <InnovaiMark size={16} />
-        <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-white/45">NFC integrado</p>
-      </div>
-      <p className="relative pb-5 text-center text-[8.5px] font-medium text-white/40">Evite apoiar sobre superfície de metal</p>
-    </Plaque>
-  );
-}
+
+/** Props comuns das peças: `blank` desenha só o material (verso sem impressão). */
+export type FaceProps = { stand?: boolean; blank?: boolean };
 
 /* ════════════════════════════ AS PEÇAS ════════════════════════════ */
 
 /* 01 · Placa de avaliação Google */
-export function PlacaGoogle() {
+export function PlacaGoogle({ stand = true, blank = false }: FaceProps = {}) {
   return (
-    <Plaque bg="linear-gradient(180deg,#151515 0%,#070707 100%)">
+    <Plaque stand={stand} blank={blank} bg="linear-gradient(180deg,#151515 0%,#070707 100%)">
       <div className="flex h-1.5 w-full" aria-hidden>{["#4285F4", "#EA4335", "#FBBC05", "#34A853"].map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</div>
       <div className="flex flex-1 flex-col px-6 pb-5 pt-6 text-center">
         <div className="flex justify-center"><GoogleWord size={38} /></div>
@@ -188,9 +178,9 @@ export function PlacaGoogle() {
 }
 
 /* 02 · Placa de Instagram */
-export function PlacaInstagram() {
+export function PlacaInstagram({ stand = true, blank = false }: FaceProps = {}) {
   return (
-    <Plaque bg="radial-gradient(120% 90% at 0% 100%, #feda75 0%, #fa7e1e 22%, #d62976 48%, #962fbf 74%, #4f5bd5 100%)" border="rgba(255,255,255,.25)">
+    <Plaque stand={stand} blank={blank} bg="radial-gradient(120% 90% at 0% 100%, #feda75 0%, #fa7e1e 22%, #d62976 48%, #962fbf 74%, #4f5bd5 100%)" border="rgba(255,255,255,.25)">
       <div className="flex flex-1 flex-col px-6 pb-5 pt-7 text-center">
         <div className="mx-auto grid size-[58px] place-items-center rounded-[18px] border-[3px] border-white">
           <span className="relative block size-[24px] rounded-full border-[3px] border-white"><span className="absolute -right-[11px] -top-[11px] size-[6px] rounded-full bg-white" /></span>
@@ -205,9 +195,9 @@ export function PlacaInstagram() {
 }
 
 /* 03 · Placa de WhatsApp */
-export function PlacaWhatsapp() {
+export function PlacaWhatsapp({ stand = true, blank = false }: FaceProps = {}) {
   return (
-    <Plaque bg="linear-gradient(160deg,#2fe27a 0%,#13a650 55%,#0b7d3b 100%)" border="rgba(255,255,255,.25)">
+    <Plaque stand={stand} blank={blank} bg="linear-gradient(160deg,#2fe27a 0%,#13a650 55%,#0b7d3b 100%)" border="rgba(255,255,255,.25)">
       <div className="flex flex-1 flex-col px-6 pb-5 pt-7 text-center">
         <svg viewBox="0 0 24 24" className="mx-auto size-[56px]" fill="#fff" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" /></svg>
         <p className="mt-4 text-[23px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white">Fale com a gente<br />no WhatsApp</p>
@@ -220,9 +210,9 @@ export function PlacaWhatsapp() {
 }
 
 /* 04 · Placa híbrida Google + Instagram */
-export function PlacaHibrida() {
+export function PlacaHibrida({ stand = true, blank = false }: FaceProps = {}) {
   return (
-    <Plaque w={360} bg="linear-gradient(180deg,#151515 0%,#070707 100%)">
+    <Plaque stand={stand} blank={blank} bg="linear-gradient(180deg,#151515 0%,#070707 100%)">
       <div className="flex h-1.5 w-full" aria-hidden>
         <span className="flex-1" style={{ background: "linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853)" }} />
         <span className="flex-1" style={{ background: "linear-gradient(90deg,#fa7e1e,#d62976,#962fbf)" }} />
@@ -233,10 +223,10 @@ export function PlacaHibrida() {
           <TapIcon size={26} accent="#34A853" />
           <p className="text-left text-[11px] font-extrabold uppercase leading-tight text-[#0b0b0b]">Aproxime o celular<br /><span className="font-semibold normal-case text-black/55">abre a avaliação no Google</span></p>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-2.5">
           {[{ t: "Avalie", sub: <GoogleWord size={17} />, }, { t: "Siga", sub: <span className="text-[15px] font-bold text-white">Instagram</span> }].map((c, i) => (
             <div key={i} className="flex flex-col items-center gap-2 rounded-[16px] border border-white/14 bg-white/[0.05] p-3">
-              <Qr size={96} pad={5} radius={9} />
+              <Qr size={86} pad={5} radius={9} />
               <p className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-white/70">{c.t} no</p>
               {c.sub}
             </div>
@@ -249,9 +239,9 @@ export function PlacaHibrida() {
 }
 
 /* 05 · Placa Tripadvisor */
-export function PlacaTripadvisor() {
+export function PlacaTripadvisor({ stand = true, blank = false }: FaceProps = {}) {
   return (
-    <Plaque bg="linear-gradient(180deg,#34e0a1 0%,#22c587 100%)" border="rgba(0,0,0,.12)">
+    <Plaque stand={stand} blank={blank} bg="linear-gradient(180deg,#34e0a1 0%,#22c587 100%)" border="rgba(0,0,0,.12)">
       <div className="flex flex-1 flex-col px-6 pb-5 pt-7 text-center">
         <p className="text-[13px] font-extrabold uppercase tracking-[0.22em] text-black/70">Tripadvisor</p>
         <div className="mt-3 flex justify-center gap-1.5" aria-hidden>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="size-[18px] rounded-full border-[3px] border-black bg-black" />)}</div>
@@ -265,9 +255,9 @@ export function PlacaTripadvisor() {
 }
 
 /* 06 · Placa personalizada (exemplo com cores do cliente) */
-export function PlacaPersonalizada() {
+export function PlacaPersonalizada({ stand = true, blank = false }: FaceProps = {}) {
   return (
-    <Plaque bg="linear-gradient(170deg,#1b2a4a 0%,#0c1426 100%)">
+    <Plaque stand={stand} blank={blank} bg="linear-gradient(170deg,#1b2a4a 0%,#0c1426 100%)">
       <div className="flex flex-1 flex-col px-6 pb-5 pt-7 text-center">
         <div className="mx-auto"><ClientLogo w={120} h={48} label="LOGO DO CLIENTE" /></div>
         <p className="mt-5 text-[23px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white">Sua mensagem<br />em destaque</p>
@@ -283,9 +273,9 @@ export function PlacaPersonalizada() {
 }
 
 /* 07 · Placa quadrada de mesa: cardápio digital (10 × 10 cm) */
-export function PlacaCardapio() {
+export function PlacaCardapio({ stand = true, blank = false }: FaceProps = {}) {
   return (
-    <Plaque w={300} h={300} bg="linear-gradient(180deg,#2b2016 0%,#120d08 100%)" border="rgba(245,194,107,.3)">
+    <Plaque stand={stand} blank={blank} w={300} h={300} bg="linear-gradient(180deg,#2b2016 0%,#120d08 100%)" border="rgba(245,194,107,.3)">
       <div className="flex flex-1 flex-col px-5 pb-4 pt-5 text-center">
         <div className="flex items-center justify-between">
           <div className="text-left">
@@ -302,10 +292,10 @@ export function PlacaCardapio() {
 }
 
 /* Cartão: frente e verso lado a lado (85 × 54 mm) */
-function CardFace({ children, bg, border = "rgba(255,255,255,.14)" }: { children: ReactNode; bg: string; border?: string }) {
+function CardFace({ children, bg, border = "rgba(255,255,255,.14)", blank = false }: { children: ReactNode; bg: string; border?: string; blank?: boolean }) {
   return (
     <div className="relative overflow-hidden" style={{ width: 300, height: 190, borderRadius: 16, background: bg, boxShadow: `0 0 0 1px ${border}, 0 30px 50px -25px rgba(0,0,0,.8)` }}>
-      {children}
+      {!blank && children}
       <span className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(120deg, rgba(255,255,255,.16), transparent 35%)" }} aria-hidden />
     </div>
   );
@@ -315,72 +305,49 @@ export function FaceLabel({ children }: { children: ReactNode }) {
 }
 
 /* 08 · Cartão de visita digital NFC */
-export function CartaoVisitaFrente() {
+export function CartaoVisitaFrente({ blank = false }: FaceProps = {}) {
   return (
-        <CardFace bg="linear-gradient(135deg,#1c1c1c 0%,#050505 100%)">
-          <div className="flex h-full flex-col justify-between p-5">
-            <div className="flex items-start justify-between">
-              <ClientLogo w={84} h={30} />
-              <NfcSymbol size={26} color="#A6FF00" />
-            </div>
-            <div>
-              <p className="text-[20px] font-extrabold leading-tight tracking-[-0.01em] text-white">Seu Nome</p>
-              <p className="text-[11px] font-medium text-white/60">Cargo · Empresa</p>
-            </div>
+    <CardFace blank={blank} bg="linear-gradient(135deg,#1c1c1c 0%,#050505 100%)">
+      <div className="flex h-full gap-4 p-5">
+        <div className="flex flex-1 flex-col justify-between">
+          <ClientLogo w={84} h={30} />
+          <div>
+            <p className="text-[19px] font-extrabold leading-tight tracking-[-0.01em] text-white">Seu Nome</p>
+            <p className="text-[11px] font-medium text-white/60">Cargo · Empresa</p>
           </div>
-        </CardFace>
-  );
-}
-export function CartaoVisitaVerso() {
-  return (
-        <CardFace bg="linear-gradient(135deg,#A6FF00 0%,#86d600 100%)" border="rgba(0,0,0,.1)">
-          <div className="flex h-full items-center gap-4 p-5">
-            <Qr size={110} pad={6} radius={10} />
-            <div className="flex flex-1 flex-col gap-2 text-black">
-              <div className="flex items-center gap-1.5"><TapIcon size={24} /><p className="text-[11px] font-extrabold uppercase leading-tight">Aproxime<br />ou escaneie</p></div>
-              <p className="text-[10px] font-semibold leading-snug text-black/65">Salve meu contato, WhatsApp e redes em um toque.</p>
-              <span className="mt-1"><InnovaiMark tone="dark" size={7.5} /></span>
-            </div>
-          </div>
-        </CardFace>
+          <span style={{ opacity: 0.75 }}><InnovaiMark size={7} /></span>
+        </div>
+        <div className="flex flex-col items-center justify-center gap-2">
+          <Qr size={92} pad={5} radius={9} />
+          <span className="flex items-center gap-1"><NfcSymbol size={14} color="#A6FF00" /><span className="text-[8.5px] font-extrabold uppercase leading-tight text-white">Aproxime<br />ou escaneie</span></span>
+        </div>
+      </div>
+    </CardFace>
   );
 }
 
 /* 09 · Cartão de avaliação Google (para a equipe entregar ao cliente) */
-export function CartaoGoogleFrente() {
+export function CartaoGoogleFrente({ blank = false }: FaceProps = {}) {
   return (
-        <CardFace bg="linear-gradient(135deg,#ffffff 0%,#eef0f3 100%)" border="rgba(0,0,0,.08)">
-          <div className="flex h-1.5 w-full" aria-hidden>{["#4285F4", "#EA4335", "#FBBC05", "#34A853"].map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</div>
-          <div className="flex h-[calc(100%-6px)] flex-col justify-between p-5">
-            <div className="flex items-start justify-between">
-              <div><GoogleWord size={26} /><div className="mt-1"><GoldStars size={14} /></div></div>
-              <NfcSymbol size={26} color="#0b0b0b" />
-            </div>
-            <div className="flex items-end justify-between">
-              <p className="text-[17px] font-extrabold leading-[1.1] tracking-[-0.01em] text-black">Avalie nosso<br />atendimento</p>
-              <ClientLogo tone="dark" w={70} h={26} />
-            </div>
-          </div>
-        </CardFace>
-  );
-}
-export function CartaoGoogleVerso() {
-  return (
-        <CardFace bg="linear-gradient(135deg,#161616 0%,#050505 100%)">
-          <div className="flex h-full items-center gap-4 p-5">
-            <Qr size={110} pad={6} radius={10} />
-            <div className="flex flex-1 flex-col gap-2">
-              <div className="flex items-center gap-1.5"><TapIcon size={24} color="#fff" accent="#34A853" /><p className="text-[11px] font-extrabold uppercase leading-tight text-white">Aproxime<br />ou escaneie</p></div>
-              <p className="text-[10px] font-medium leading-snug text-white/60">A tela de avaliação abre direto no celular.</p>
-              <span className="mt-1" style={{ opacity: 0.75 }}><InnovaiMark size={7.5} /></span>
-            </div>
-          </div>
-        </CardFace>
+    <CardFace blank={blank} bg="linear-gradient(135deg,#ffffff 0%,#eef0f3 100%)" border="rgba(0,0,0,.08)">
+      <div className="flex h-1.5 w-full" aria-hidden>{["#4285F4", "#EA4335", "#FBBC05", "#34A853"].map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</div>
+      <div className="flex h-[calc(100%-6px)] gap-4 p-5 pt-4">
+        <div className="flex flex-1 flex-col justify-between">
+          <div><GoogleWord size={24} /><div className="mt-0.5"><GoldStars size={13} /></div></div>
+          <p className="text-[15px] font-extrabold leading-[1.1] tracking-[-0.01em] text-black">Avalie nosso<br />atendimento</p>
+          <div className="flex items-center gap-2"><ClientLogo tone="dark" w={64} h={24} /><span style={{ opacity: 0.75 }}><InnovaiMark tone="dark" size={6.5} /></span></div>
+        </div>
+        <div className="flex flex-col items-center justify-center gap-2">
+          <div className="rounded-[10px] bg-[#0b0b0b] p-1"><Qr size={86} pad={4} radius={7} /></div>
+          <span className="flex items-center gap-1"><TapIcon size={16} accent="#34A853" /><span className="text-[8.5px] font-extrabold uppercase leading-tight text-black">Aproxime<br />ou escaneie</span></span>
+        </div>
+      </div>
+    </CardFace>
   );
 }
 
 /* 10 · Adesivo NFC de avaliação Google (Ø 70 mm) */
-export function AdesivoGoogle() {
+export function AdesivoGoogle(_: FaceProps = {}) {
   return (
     <div className="relative" style={{ width: 300, height: 300 }}>
       <svg viewBox="0 0 300 300" className="absolute inset-0" aria-hidden>
@@ -408,30 +375,22 @@ export function AdesivoGoogle() {
 }
 
 export function AdesivoVerso() {
-  return (
-    <div className="relative grid place-items-center rounded-full" style={{ width: 300, height: 300, background: "radial-gradient(circle at 35% 30%, #f4f4f4, #d9d9d9)", boxShadow: "0 30px 50px -25px rgba(0,0,0,.8)" }}>
-      <div className="flex flex-col items-center gap-2 text-center">
-        <InnovaiMark tone="dark" size={13} />
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-black/45">Destaque e cole</p>
-        <p className="max-w-[170px] text-[9px] leading-snug text-black/45">Superfície limpa e seca. Evite colar direto sobre metal.</p>
-      </div>
-    </div>
-  );
+  return <div className="rounded-full" style={{ width: 300, height: 300, background: "radial-gradient(circle at 35% 30%, #f4f4f4, #d6d6d6)", boxShadow: "0 30px 50px -25px rgba(0,0,0,.8)" }} />;
 }
 
 /* 12 · Bolinha NFC de mesa: cardápio digital (Ø 5 cm) — colada na mesa, só tem frente */
-export function BolinhaMesa() {
+export function BolinhaMesa(_: FaceProps = {}) {
   return (
     <div className="relative grid place-items-center rounded-full" style={{ width: 240, height: 240, background: "radial-gradient(circle at 35% 28%, #262626, #050505 75%)", boxShadow: "0 0 0 5px #A6FF00, 0 0 0 6px rgba(0,0,0,.4), 0 30px 50px -25px rgba(0,0,0,.85)" }}>
       <span className="pointer-events-none absolute inset-0 rounded-full" style={{ background: "linear-gradient(130deg, rgba(255,255,255,.18), transparent 40%)" }} aria-hidden />
       <div className="flex flex-col items-center text-center">
-        <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/55">Mesa <span className="text-[15px] font-extrabold tracking-normal text-white">12</span></p>
+        <p className="-mt-3 text-[10px] font-bold uppercase tracking-[0.26em] text-white/55">Mesa <span className="text-[15px] font-extrabold tracking-normal text-white">12</span></p>
         <span className="mt-2"><ClientLogo w={80} h={28} /></span>
         <span className="mt-2"><TapIcon size={34} color="#ffffff" accent="#A6FF00" /></span>
         <p className="text-[14px] font-extrabold uppercase leading-none tracking-[0.04em] text-white">Aproxime</p>
         <p className="mt-1 text-[10.5px] font-semibold text-[#A6FF00]">Cardápio digital</p>
       </div>
-      <span className="absolute bottom-[14px] left-1/2 -translate-x-1/2" style={{ opacity: 0.55 }}><InnovaiMark size={5.5} /></span>
+      <span className="absolute bottom-[16px] left-1/2 -translate-x-1/2" style={{ opacity: 0.75 }}><InnovaiMark size={8.5} /></span>
     </div>
   );
 }
@@ -441,7 +400,7 @@ export function BolinhaMesaVerso() {
 }
 
 /* 11 · Chaveiro NFC (frente e verso, com argola) */
-function KeyTag({ children, bg }: { children: ReactNode; bg: string }) {
+function KeyTag({ children, bg, blank = false }: { children: ReactNode; bg: string; blank?: boolean }) {
   return (
     <div className="relative flex flex-col items-center" style={{ width: 150 }}>
       {/* argola */}
@@ -451,33 +410,23 @@ function KeyTag({ children, bg }: { children: ReactNode; bg: string }) {
       </svg>
       <div className="relative overflow-hidden" style={{ width: 150, height: 220, borderRadius: "75px 75px 28px 28px", background: bg, boxShadow: "0 0 0 1px rgba(255,255,255,.14), 0 30px 50px -25px rgba(0,0,0,.8)" }}>
         <span className="absolute left-1/2 top-[14px] size-[18px] -translate-x-1/2 rounded-full bg-[#0b0b0b] shadow-[inset_0_2px_3px_rgba(0,0,0,.8),0_0_0_2px_rgba(255,255,255,.18)]" aria-hidden />
-        {children}
+        {!blank && children}
         <span className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(120deg, rgba(255,255,255,.18), transparent 40%)" }} aria-hidden />
       </div>
     </div>
   );
 }
-export function ChaveiroFrente() {
+export function ChaveiroFrente({ blank = false }: FaceProps = {}) {
   return (
-        <KeyTag bg="linear-gradient(180deg,#1a1a1a 0%,#050505 100%)">
-          <div className="flex h-full flex-col items-center px-4 pb-4 pt-12 text-center">
-            <NfcSymbol size={34} color="#A6FF00" />
-            <p className="mt-3 text-[15px] font-extrabold leading-tight text-white">Aproxime<br />o celular</p>
-            <p className="mt-1.5 text-[9.5px] font-medium leading-snug text-white/55">Meus contatos, redes<br />e avaliação em 1 toque</p>
-            <div className="mt-auto"><ClientLogo w={84} h={26} /></div>
-          </div>
-        </KeyTag>
-  );
-}
-export function ChaveiroVerso() {
-  return (
-        <KeyTag bg="linear-gradient(180deg,#A6FF00 0%,#86d600 100%)">
-          <div className="flex h-full flex-col items-center px-4 pb-4 pt-12 text-center">
-            <Qr size={96} pad={5} radius={10} />
-            <p className="mt-2.5 text-[12px] font-extrabold uppercase leading-tight text-black">Ou escaneie</p>
-            <span className="mt-auto"><InnovaiMark tone="dark" size={7.5} /></span>
-          </div>
-        </KeyTag>
+    <KeyTag blank={blank} bg="linear-gradient(180deg,#1a1a1a 0%,#050505 100%)">
+      <div className="flex h-full flex-col items-center px-4 pb-3.5 pt-11 text-center">
+        <NfcSymbol size={32} color="#A6FF00" />
+        <p className="mt-2.5 text-[15px] font-extrabold leading-tight text-white">Aproxime<br />o celular</p>
+        <p className="mt-1 text-[9px] font-medium leading-snug text-white/55">Contatos e redes<br />em 1 toque</p>
+        <div className="mt-auto"><ClientLogo w={80} h={24} /></div>
+        <span className="mt-2" style={{ opacity: 0.75 }}><InnovaiMark size={6.5} /></span>
+      </div>
+    </KeyTag>
   );
 }
 
@@ -486,28 +435,29 @@ export type Design = {
   name: string;
   /** Medidas que o cliente pode escolher (a primeira é a padrão). Uma só = medida fixa. */
   sizes: string[];
-  Front: () => ReactNode;
-  Back: () => ReactNode;
-  /** Peça colada: só a frente tem arte. */
-  frontOnly?: boolean;
+  Front: (p?: FaceProps) => ReactNode;
+  /** Verso: só o material, sem impressão (a produção é só frente). */
+  Back: (p?: FaceProps) => ReactNode;
 };
 
-const Back10x15 = () => <PlaqueBack />;
 
-/** Medidas de referência — confirmar com o fornecedor antes de vender. */
-const PLACA = ["10 × 15 cm · de pé", "10 × 10 cm · quadrada", "15 × 20 cm · de pé"];
+/** Medidas de referência — confirmar com o fornecedor. Só a de pé tem base e verso; as outras são coladas. */
+export const DE_PE = "10 × 15 cm · de pé, com base";
+const PLACA = [DE_PE, "10 × 10 cm · para colar", "15 × 20 cm · para colar"];
+export const isStanding = (size: string) => size === DE_PE;
 
 export const designs: Design[] = [
-  { id: "01-placa-avaliacao-google", name: "Placa de avaliação Google", sizes: PLACA, Front: PlacaGoogle, Back: Back10x15 },
-  { id: "02-placa-instagram", name: "Placa de Instagram", sizes: PLACA, Front: PlacaInstagram, Back: Back10x15 },
-  { id: "03-placa-whatsapp", name: "Placa de WhatsApp", sizes: PLACA, Front: PlacaWhatsapp, Back: Back10x15 },
-  { id: "04-placa-hibrida-google-instagram", name: "Placa híbrida Google + Instagram", sizes: ["12 × 15 cm · de pé", "15 × 15 cm · quadrada", "15 × 20 cm · de pé"], Front: PlacaHibrida, Back: () => <PlaqueBack w={360} /> },
-  { id: "05-placa-tripadvisor", name: "Placa Tripadvisor", sizes: PLACA, Front: PlacaTripadvisor, Back: Back10x15 },
-  { id: "06-placa-personalizada", name: "Placa personalizada", sizes: [...PLACA, "Outra medida · sob consulta"], Front: PlacaPersonalizada, Back: Back10x15 },
-  { id: "07-placa-cardapio-mesa", name: "Placa de mesa: cardápio digital", sizes: ["10 × 10 cm · quadrada", "10 × 15 cm · de pé"], Front: PlacaCardapio, Back: () => <PlaqueBack h={300} /> },
-  { id: "08-cartao-visita-nfc", name: "Cartão de visita digital NFC", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoVisitaFrente, Back: CartaoVisitaVerso },
-  { id: "09-cartao-avaliacao-google", name: "Cartão de avaliação Google", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoGoogleFrente, Back: CartaoGoogleVerso },
+  { id: "01-placa-avaliacao-google", name: "Placa de avaliação Google", sizes: PLACA, Front: PlacaGoogle, Back: (p) => <PlacaGoogle {...p} blank /> },
+  { id: "02-placa-instagram", name: "Placa de Instagram", sizes: PLACA, Front: PlacaInstagram, Back: (p) => <PlacaInstagram {...p} blank /> },
+  { id: "03-placa-whatsapp", name: "Placa de WhatsApp", sizes: PLACA, Front: PlacaWhatsapp, Back: (p) => <PlacaWhatsapp {...p} blank /> },
+  { id: "04-placa-hibrida-google-instagram", name: "Placa híbrida Google + Instagram", sizes: PLACA, Front: PlacaHibrida, Back: (p) => <PlacaHibrida {...p} blank /> },
+  { id: "05-placa-tripadvisor", name: "Placa Tripadvisor", sizes: PLACA, Front: PlacaTripadvisor, Back: (p) => <PlacaTripadvisor {...p} blank /> },
+  { id: "06-placa-personalizada", name: "Placa personalizada", sizes: [...PLACA, "Outra medida · sob consulta"], Front: PlacaPersonalizada, Back: (p) => <PlacaPersonalizada {...p} blank /> },
+  { id: "07-placa-cardapio-mesa", name: "Placa de mesa: cardápio digital", sizes: ["10 × 10 cm · para colar", DE_PE], Front: PlacaCardapio, Back: (p) => <PlacaCardapio {...p} blank /> },
+  { id: "08-cartao-visita-nfc", name: "Cartão de visita digital NFC", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoVisitaFrente, Back: () => <CartaoVisitaFrente blank /> },
+  { id: "09-cartao-avaliacao-google", name: "Cartão de avaliação Google", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoGoogleFrente, Back: () => <CartaoGoogleFrente blank /> },
   { id: "10-adesivo-nfc-google", name: "Adesivo NFC de avaliação Google", sizes: ["Ø 7 cm · redondo"], Front: AdesivoGoogle, Back: AdesivoVerso },
-  { id: "11-chaveiro-nfc", name: "Chaveiro NFC", sizes: ["3,5 × 5 cm"], Front: ChaveiroFrente, Back: ChaveiroVerso },
-  { id: "12-bolinha-mesa-cardapio", name: "Bolinha NFC de mesa: cardápio digital", sizes: ["Ø 5 cm · redonda"], Front: BolinhaMesa, Back: BolinhaMesaVerso, frontOnly: true },
+  { id: "11-chaveiro-nfc", name: "Chaveiro NFC", sizes: ["3,5 × 5 cm"], Front: ChaveiroFrente, Back: () => <ChaveiroFrente blank /> },
+  { id: "12-bolinha-mesa-cardapio", name: "Bolinha NFC de mesa: cardápio digital", sizes: ["Ø 5 cm · redonda, para colar"], Front: BolinhaMesa, Back: BolinhaMesaVerso },
 ];
+
