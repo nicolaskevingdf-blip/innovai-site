@@ -419,6 +419,32 @@ export function AdesivoVerso() {
   );
 }
 
+/* 12 · Bolinha NFC de mesa: cardápio digital (Ø 5 cm) */
+export function BolinhaMesa() {
+  return (
+    <div className="relative grid place-items-center rounded-full" style={{ width: 220, height: 220, background: "radial-gradient(circle at 35% 28%, #262626, #050505 75%)", boxShadow: "0 0 0 5px #A6FF00, 0 0 0 6px rgba(0,0,0,.4), 0 30px 50px -25px rgba(0,0,0,.85)" }}>
+      <span className="pointer-events-none absolute inset-0 rounded-full" style={{ background: "linear-gradient(130deg, rgba(255,255,255,.18), transparent 40%)" }} aria-hidden />
+      <div className="flex flex-col items-center text-center">
+        <ClientLogo w={86} h={30} />
+        <span className="mt-3"><TapIcon size={40} color="#ffffff" accent="#A6FF00" /></span>
+        <p className="mt-1 text-[15px] font-extrabold uppercase leading-none tracking-[0.04em] text-white">Aproxime</p>
+        <p className="mt-1 text-[11px] font-semibold text-[#A6FF00]">Cardápio digital</p>
+      </div>
+    </div>
+  );
+}
+export function BolinhaMesaVerso() {
+  return (
+    <div className="relative grid place-items-center rounded-full" style={{ width: 220, height: 220, background: "radial-gradient(circle at 35% 28%, #1d1d1d, #050505 75%)", boxShadow: "0 0 0 5px #A6FF00, 0 30px 50px -25px rgba(0,0,0,.85)" }}>
+      <div className="flex flex-col items-center gap-2 text-center">
+        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-white/50">Mesa</p>
+        <p className="text-[44px] font-extrabold leading-none text-white">12</p>
+        <span style={{ opacity: 0.7 }}><InnovaiMark size={7.5} /></span>
+      </div>
+    </div>
+  );
+}
+
 /* 11 · Chaveiro NFC (frente e verso, com argola) */
 function KeyTag({ children, bg }: { children: ReactNode; bg: string }) {
   return (
@@ -463,24 +489,28 @@ export function ChaveiroVerso() {
 export type Design = {
   id: string;
   name: string;
-  /** Medida de referência — confirmar com o fornecedor antes de vender. */
-  size: string;
+  /** Medidas que o cliente pode escolher (a primeira é a padrão). Uma só = medida fixa. */
+  sizes: string[];
   Front: () => ReactNode;
   Back: () => ReactNode;
 };
 
 const Back10x15 = () => <PlaqueBack />;
 
+/** Medidas de referência — confirmar com o fornecedor antes de vender. */
+const PLACA = ["10 × 15 cm · de pé", "10 × 10 cm · quadrada", "15 × 20 cm · de pé"];
+
 export const designs: Design[] = [
-  { id: "01-placa-avaliacao-google", name: "Placa de avaliação Google", size: "10 × 15 cm · de pé", Front: PlacaGoogle, Back: Back10x15 },
-  { id: "02-placa-instagram", name: "Placa de Instagram", size: "10 × 15 cm · de pé", Front: PlacaInstagram, Back: Back10x15 },
-  { id: "03-placa-whatsapp", name: "Placa de WhatsApp", size: "10 × 15 cm · de pé", Front: PlacaWhatsapp, Back: Back10x15 },
-  { id: "04-placa-hibrida-google-instagram", name: "Placa híbrida Google + Instagram", size: "12 × 15 cm · de pé", Front: PlacaHibrida, Back: () => <PlaqueBack w={360} /> },
-  { id: "05-placa-tripadvisor", name: "Placa Tripadvisor", size: "10 × 15 cm · de pé", Front: PlacaTripadvisor, Back: Back10x15 },
-  { id: "06-placa-personalizada", name: "Placa personalizada", size: "10 × 15 cm · de pé (outras medidas sob consulta)", Front: PlacaPersonalizada, Back: Back10x15 },
-  { id: "07-placa-cardapio-mesa", name: "Placa de mesa: cardápio digital", size: "10 × 10 cm · quadrada", Front: PlacaCardapio, Back: () => <PlaqueBack h={300} /> },
-  { id: "08-cartao-visita-nfc", name: "Cartão de visita digital NFC", size: "8,5 × 5,4 cm · padrão cartão de crédito", Front: CartaoVisitaFrente, Back: CartaoVisitaVerso },
-  { id: "09-cartao-avaliacao-google", name: "Cartão de avaliação Google", size: "8,5 × 5,4 cm · padrão cartão de crédito", Front: CartaoGoogleFrente, Back: CartaoGoogleVerso },
-  { id: "10-adesivo-nfc-google", name: "Adesivo NFC de avaliação Google", size: "Ø 7 cm · redondo", Front: AdesivoGoogle, Back: AdesivoVerso },
-  { id: "11-chaveiro-nfc", name: "Chaveiro NFC", size: "3,5 × 5 cm", Front: ChaveiroFrente, Back: ChaveiroVerso },
+  { id: "01-placa-avaliacao-google", name: "Placa de avaliação Google", sizes: PLACA, Front: PlacaGoogle, Back: Back10x15 },
+  { id: "02-placa-instagram", name: "Placa de Instagram", sizes: PLACA, Front: PlacaInstagram, Back: Back10x15 },
+  { id: "03-placa-whatsapp", name: "Placa de WhatsApp", sizes: PLACA, Front: PlacaWhatsapp, Back: Back10x15 },
+  { id: "04-placa-hibrida-google-instagram", name: "Placa híbrida Google + Instagram", sizes: ["12 × 15 cm · de pé", "15 × 15 cm · quadrada", "15 × 20 cm · de pé"], Front: PlacaHibrida, Back: () => <PlaqueBack w={360} /> },
+  { id: "05-placa-tripadvisor", name: "Placa Tripadvisor", sizes: PLACA, Front: PlacaTripadvisor, Back: Back10x15 },
+  { id: "06-placa-personalizada", name: "Placa personalizada", sizes: [...PLACA, "Outra medida · sob consulta"], Front: PlacaPersonalizada, Back: Back10x15 },
+  { id: "07-placa-cardapio-mesa", name: "Placa de mesa: cardápio digital", sizes: ["10 × 10 cm · quadrada", "10 × 15 cm · de pé"], Front: PlacaCardapio, Back: () => <PlaqueBack h={300} /> },
+  { id: "08-cartao-visita-nfc", name: "Cartão de visita digital NFC", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoVisitaFrente, Back: CartaoVisitaVerso },
+  { id: "09-cartao-avaliacao-google", name: "Cartão de avaliação Google", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoGoogleFrente, Back: CartaoGoogleVerso },
+  { id: "10-adesivo-nfc-google", name: "Adesivo NFC de avaliação Google", sizes: ["Ø 7 cm · redondo"], Front: AdesivoGoogle, Back: AdesivoVerso },
+  { id: "11-chaveiro-nfc", name: "Chaveiro NFC", sizes: ["3,5 × 5 cm"], Front: ChaveiroFrente, Back: ChaveiroVerso },
+  { id: "12-bolinha-mesa-cardapio", name: "Bolinha NFC de mesa: cardápio digital", sizes: ["Ø 5 cm · redonda"], Front: BolinhaMesa, Back: BolinhaMesaVerso },
 ];

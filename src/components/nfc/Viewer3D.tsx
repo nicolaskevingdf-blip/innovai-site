@@ -10,7 +10,8 @@ type Props = {
   front: ReactNode;
   back: ReactNode;
   title: string;
-  size?: string;
+  /** Medidas disponíveis; com mais de uma, o cliente escolhe. */
+  sizes?: string[];
   className?: string;
 };
 
@@ -18,7 +19,7 @@ type Props = {
  * Visualizador 3D em tela cheia: arraste com o mouse ou o dedo para girar 360°.
  * Solte com força e a peça continua girando (inércia). Duplo clique volta à frente.
  */
-export function Viewer3D({ children, front, back, title, size, className = "" }: Props) {
+export function Viewer3D({ children, front, back, title, sizes = [], className = "" }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -28,14 +29,42 @@ export function Viewer3D({ children, front, back, title, size, className = "" }:
           <Hand className="size-3" aria-hidden /> Girar em 3D
         </span>
       </button>
-      {open && <Stage front={front} back={back} title={title} size={size} onClose={() => setOpen(false)} />}
+      {open && <Stage front={front} back={back} title={title} sizes={sizes} onClose={() => setOpen(false)} />}
     </>
   );
 }
 
-function Stage({ front, back, title, size, onClose }: { front: ReactNode; back: ReactNode; title: string; size?: string; onClose: () => void }) {
+/** Lê "10 × 15 cm" / "Ø 5 cm" → [largura, altura] em cm. */
+export function parseSize(s: string): [number, number] | null {
+  const n = (x: string) => parseFloat(x.replace(",", "."));
+  const r = s.match(/Ø\s*([\d,]+)/);
+  if (r) return [n(r[1]), n(r[1])];
+  const m = s.match(/([\d,]+)\s*×\s*([\d,]+)/);
+  return m ? [n(m[1]), n(m[2])] : null;
+}
+
+/** Desenho em escala: a peça escolhida ao lado de um celular (7 × 15 cm). */
+export function SizeCompare({ size }: { size: string }) {
+  const d = parseSize(size);
+  if (!d) return null;
+  const [w, h] = d, k = 4, round = /Ø/.test(size);
+  const H = Math.max(15, h) * k + 4;
+  return (
+    <svg viewBox={`0 0 ${(7 + w) * k + 18} ${H}`} className="h-11 sm:h-16" aria-label={`Comparação: ${size} ao lado de um celular`}>
+      <rect x="1" y={H - 15 * k - 1} width={7 * k} height={15 * k} rx="5" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="1.2" strokeDasharray="3 2" />
+      <text x={3.5 * k + 1} y={H - 7.5 * k} textAnchor="middle" fontSize="6" fill="rgba(255,255,255,.4)">celular</text>
+      {round
+        ? <circle cx={7 * k + 12 + (w * k) / 2} cy={H - (h * k) / 2 - 1} r={(w * k) / 2} fill="rgba(166,255,0,.15)" stroke="#A6FF00" strokeWidth="1.4" />
+        : <rect x={7 * k + 12} y={H - h * k - 1} width={w * k} height={h * k} rx="3" fill="rgba(166,255,0,.15)" stroke="#A6FF00" strokeWidth="1.4" />}
+    </svg>
+  );
+}
+
+function Stage({ front, back, title, sizes, onClose }: { front: ReactNode; back: ReactNode; title: string; sizes: string[]; onClose: () => void }) {
+  const [size, setSize] = useState(sizes[0] ?? "");
   const inner = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const rot = useRef({ x: -8, y: -24 });
   const vel = useRef({ x: 0, y: 0 });
   const drag = useRef<{ px: number; py: number; t: number } | null>(null);
@@ -51,14 +80,15 @@ function Stage({ front, back, title, size, onClose }: { front: ReactNode; back: 
   // Ajusta o tamanho da peça à tela.
   useEffect(() => {
     const fit = () => {
-      const el = frontRef.current;
-      if (!el) return;
+      const el = frontRef.current, st = stageRef.current;
+      if (!el || !st) return;
       const w = el.offsetWidth, h = el.offsetHeight;
-      setScale(Math.min((innerWidth * 0.82) / w, (innerHeight * 0.62) / h, 2.4));
+      setScale(Math.min((st.clientWidth * 0.84) / w, (st.clientHeight * 0.8) / h, 2.4));
     };
     fit();
-    addEventListener("resize", fit);
-    return () => removeEventListener("resize", fit);
+    const ro = new ResizeObserver(fit);
+    if (stageRef.current) ro.observe(stageRef.current);
+    return () => ro.disconnect();
   }, []);
 
   // Rotação automática lenta até a pessoa tocar + inércia depois de soltar.
@@ -135,7 +165,16 @@ function Stage({ front, back, title, size, onClose }: { front: ReactNode; back: 
       <div className="flex items-start justify-between gap-4 p-4 sm:p-6">
         <div>
           <p className="text-base font-semibold text-white sm:text-lg">{title}</p>
-          {size && <p className="mt-1 inline-flex rounded-full border border-lime/30 bg-lime/[0.07] px-2.5 py-0.5 text-xs font-semibold text-lime">{size}</p>}
+          {sizes.length > 1 && <p className="mt-2 text-xs font-medium text-white/55">Escolha o tamanho:</p>}
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {sizes.map((s) => (
+              <button key={s} type="button" onClick={() => setSize(s)} aria-pressed={s === size} disabled={sizes.length === 1}
+                className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${s === size ? "border-lime bg-lime/15 text-lime" : "border-white/15 text-white/70 hover:border-white/40"}`}>
+                {s}
+              </button>
+            ))}
+          </div>
+          {size && <div className="mt-2"><SizeCompare size={size} /></div>}
         </div>
         <button type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-white hover:border-lime/50 hover:text-lime" aria-label="Fechar">
           <X className="size-5" aria-hidden />
@@ -143,7 +182,8 @@ function Stage({ front, back, title, size, onClose }: { front: ReactNode; back: 
       </div>
 
       <div
-        className="relative flex flex-1 cursor-grab touch-none select-none items-center justify-center active:cursor-grabbing"
+        ref={stageRef}
+        className="relative flex min-h-0 flex-1 cursor-grab overflow-hidden touch-none select-none items-center justify-center active:cursor-grabbing"
         style={{ perspective: 1400 }}
         onPointerDown={down}
         onPointerMove={move}
