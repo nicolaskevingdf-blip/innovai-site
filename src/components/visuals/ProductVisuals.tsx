@@ -3,6 +3,7 @@ import { Bell, Camera, Check, Database, FileSpreadsheet, Sparkles, Workflow, Zap
 import type { Visual } from "@/config/products";
 import { FakeQr, IllustrativeTag, NfcWaves, Phone, Stars } from "./primitives";
 import { ScaleBox } from "./ScaleBox";
+import { Tilt } from "./Tilt";
 
 /* ─────────────────────────── Placa NFC ─────────────────────────── */
 
@@ -45,7 +46,7 @@ function ReviewScreen() {
 export function NfcVisual() {
   return (
     <div className="relative h-[416px] w-[520px]">
-      <NfcPlaque className="absolute left-[4%] top-[8%] w-[48%] -rotate-3" />
+      <Tilt className="absolute left-[4%] top-[8%] w-[48%] -rotate-3 [&_.tilt-inner]:rounded-[1.4rem]" max={14}><NfcPlaque /></Tilt>
       <div className="absolute right-[4%] top-[4%] w-[40%] rotate-[6deg] animate-float">
         <Phone className="aspect-[9/18.5]"><ReviewScreen /></Phone>
       </div>

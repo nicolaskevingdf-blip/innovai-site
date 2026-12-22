@@ -5,6 +5,7 @@ import { ContactButton } from "@/components/ContactButton";
 import { LeadForm } from "@/components/LeadForm";
 import { CategoryTag, PageHero, SectionHeader, StatusBadge, Steps } from "@/components/ui";
 import { ProductVisual } from "@/components/visuals/ProductVisuals";
+import { NfcModels } from "@/components/nfc/NfcModels";
 
 export const metadata: Metadata = {
   title: "Produtos | Placas NFC e QR Code personalizadas | Innovai",
@@ -40,11 +41,19 @@ export default function Page() {
                 ) : (
                   <Button href="#pedido" product={p.slug} trackLabel="produtos_solicitar_orcamento">Solicitar orçamento</Button>
                 )}
-                <Button href={productPath(p)} variant="secondary" product={p.slug}>Ver detalhes do produto</Button>
+                <Button href="#modelos" variant="secondary" product={p.slug} trackLabel="produtos_ver_modelos">Ver todos os modelos</Button>
+                <Button href={productPath(p)} variant="ghost" product={p.slug}>Detalhes e como funciona</Button>
               </div>
             </div>
             <ProductVisual visual={p.visual} image={p.image} alt={p.name} />
           </div>
+
+          {p.models && (
+            <div id="modelos" className="mt-16 scroll-mt-24">
+              <SectionHeader eyebrow="Todas as placas" title={p.models.title} text={p.models.text} />
+              <div className="mt-10"><NfcModels models={p.models.items} origin="produtos" /></div>
+            </div>
+          )}
 
           {p.purchaseSteps && (
             <div className="mt-16">

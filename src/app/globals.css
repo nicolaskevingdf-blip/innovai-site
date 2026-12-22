@@ -110,3 +110,68 @@ body {
 @media (max-width: 1023px) { .scalebox { --s: 0.9; } }
 @media (max-width: 560px) { .scalebox { --s: 0.62; } }
 @media (max-width: 400px) { .scalebox { --s: 0.55; } }
+
+/* ── Inclinação 3D ao passar o mouse (Tilt.tsx) ── */
+.tilt { perspective: 900px; }
+.tilt-inner {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.tilt[data-active] .tilt-inner { transition-duration: 0.12s; }
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.18), transparent 55%);
+  mix-blend-mode: overlay;
+}
+.tilt[data-active] .tilt-glare { opacity: 1; }
+
+/* ── Demonstração de aproximação (TapDemo.tsx), ciclo de 9s ── */
+.tap-phone { animation: tap-phone 9s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes tap-phone {
+  0%, 14% { transform: translate(0, 0) rotate(8deg); }
+  32%, 40% { transform: translate(-168px, -18px) rotate(-4deg); }
+  52%, 100% { transform: translate(-40px, 0) rotate(0deg); }
+}
+.tap-burst { animation: tap-burst 9s ease-out infinite; opacity: 0; }
+@keyframes tap-burst {
+  0%, 31% { opacity: 0; transform: scale(0.6); }
+  33% { opacity: 0.9; transform: scale(0.8); }
+  45% { opacity: 0; transform: scale(2.4); }
+  100% { opacity: 0; }
+}
+.tap-screen-home { animation: tap-home 9s linear infinite; }
+@keyframes tap-home { 0%, 36% { opacity: 1; } 39%, 97% { opacity: 0; } 100% { opacity: 1; } }
+.tap-screen-review { animation: tap-review 9s linear infinite; opacity: 0; }
+@keyframes tap-review { 0%, 36% { opacity: 0; } 39%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+.tap-star { animation: tap-star 9s linear infinite; color: rgb(255 255 255 / 0.18); }
+@keyframes tap-star { 0%, 56% { color: rgb(255 255 255 / 0.18); transform: scale(1); } 58% { color: #a6ff00; transform: scale(1.35); } 61%, 96% { color: #a6ff00; transform: scale(1); } 100% { color: rgb(255 255 255 / 0.18); } }
+.tap-text { animation: tap-text 9s steps(1) infinite; opacity: 0; }
+@keyframes tap-text { 0%, 69% { opacity: 0; } 70%, 96% { opacity: 1; } 100% { opacity: 0; } }
+.tap-post { animation: tap-post 9s ease infinite; }
+@keyframes tap-post { 0%, 78% { transform: scale(1); filter: brightness(1); } 80% { transform: scale(0.94); filter: brightness(1.2); } 83%, 100% { transform: scale(1); filter: brightness(1); } }
+.tap-toast { animation: tap-toast 9s ease infinite; opacity: 0; }
+@keyframes tap-toast { 0%, 82% { opacity: 0; transform: translateY(10px); } 85%, 95% { opacity: 1; transform: translateY(0); } 98%, 100% { opacity: 0; transform: translateY(0); } }
+.tap-cap-1 { animation: tap-cap-1 9s steps(1) infinite; }
+.tap-cap-2 { animation: tap-cap-2 9s steps(1) infinite; }
+.tap-cap-3 { animation: tap-cap-3 9s steps(1) infinite; }
+@keyframes tap-cap-1 { 0% { opacity: 1; } 37% { opacity: 0.35; } }
+@keyframes tap-cap-2 { 0% { opacity: 0.35; } 37% { opacity: 1; } 55% { opacity: 0.35; } }
+@keyframes tap-cap-3 { 0% { opacity: 0.35; } 55% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-phone { animation: none; transform: translate(-40px, 0); }
+  .tap-burst, .tap-screen-home, .tap-toast { animation: none; opacity: 0; }
+  .tap-screen-review, .tap-text { animation: none; opacity: 1; }
+  .tap-star { animation: none; color: #a6ff00; }
+  .tap-post, .tap-cap-1, .tap-cap-2, .tap-cap-3 { animation: none; opacity: 1; }
+  .tilt-inner { transform: none !important; }
+}
+@media (max-width: 400px) { .scalebox.scalebox-wide { --s: 0.5; } }

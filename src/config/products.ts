@@ -32,6 +32,21 @@ export interface Cta {
   external?: boolean;
 }
 
+export type NfcModelVariant =
+  | "google" | "instagram" | "whatsapp" | "hibrida" | "tripadvisor"
+  | "personalizada" | "cardapio" | "cartao" | "adesivo";
+
+/** Modelo do catálogo de placas (seção "Modelos"). */
+export interface NfcModel {
+  id: string;
+  name: string;
+  text: string;
+  variant: NfcModelVariant;
+  /** Tecnologia exibida no selo, ex.: "NFC + QR Code". Omita se variar. */
+  tech?: string;
+  custom?: boolean;
+}
+
 export interface Plan {
   name: string;
   audience: string;
@@ -93,6 +108,7 @@ export interface Product {
 
   /** Preço público. Indefinido = "Solicite seu orçamento". */
   price?: { label: string; note?: string };
+  models?: { title: string; text: string; items: NfcModel[] };
   plans?: { title: string; heading?: string; note: string; items: Plan[]; link?: Cta };
 
   ctas: { primary: Cta; secondary?: Cta };
@@ -170,6 +186,21 @@ const products: Product[] = [
       { title: "A avaliação aparece", text: "O cliente cai direto na tela de avaliação do seu negócio no Google." },
       { title: "Ele avalia em segundos", text: "Dá as estrelas, comenta e pronto. Você ganha visibilidade." },
     ],
+    models: {
+      title: "Escolha o modelo certo para o seu negócio",
+      text: "Todos chegam configurados e testados. Passe o mouse nas placas para ver de perto.",
+      items: [
+        { id: "google", name: "Placa de avaliação Google", variant: "google", tech: "NFC + QR Code", custom: true, text: "O cliente aproxima o celular e cai direto na tela de avaliação do seu perfil no Google." },
+        { id: "instagram", name: "Placa de Instagram", variant: "instagram", tech: "QR Code", custom: true, text: "Leva o cliente ao seu perfil do Instagram para seguir na hora." },
+        { id: "whatsapp", name: "Placa de WhatsApp", variant: "whatsapp", tech: "QR Code", custom: true, text: "Abre uma conversa com o seu WhatsApp, sem precisar salvar o número." },
+        { id: "hibrida", name: "Placa híbrida: Google + Instagram", variant: "hibrida", custom: true, text: "Uma placa, dois destinos: avaliação no Google e o seu Instagram." },
+        { id: "tripadvisor", name: "Placa TripAdvisor", variant: "tripadvisor", custom: true, text: "Para hotéis, pousadas e restaurantes que recebem turistas." },
+        { id: "personalizada", name: "Placa QR Code personalizada", variant: "personalizada", tech: "QR Code", custom: true, text: "Com a sua marca e o link que você quiser: site, catálogo, Pix ou promoção." },
+        { id: "cardapio", name: "Placa de cardápio digital para mesa", variant: "cardapio", custom: true, text: "O cliente abre o cardápio no celular direto da mesa." },
+        { id: "cartao", name: "Cartão de visita digital NFC", variant: "cartao", tech: "NFC", custom: true, text: "Encoste no celular de quem você conhece e compartilhe seus contatos e redes." },
+        { id: "adesivo", name: "Adesivo NFC de avaliação Google", variant: "adesivo", tech: "NFC", text: "Discreto, para colar no balcão, na maquininha ou no caixa." },
+      ],
+    },
     useCases: [
       { title: "Mesa de restaurante e cafeteria", text: "O cliente avalia enquanto espera a conta." },
       { title: "Balcão de barbearia e salão", text: "No momento do pagamento, quando a experiência está fresca." },
@@ -196,7 +227,7 @@ const products: Product[] = [
     ],
     ctas: {
       primary: { label: "Quero minha placa Innovai", href: "#pedido", id: "nfc_pedido" },
-      secondary: { label: "Ver como funciona", href: "#como-funciona", id: "nfc_como_funciona" },
+      secondary: { label: "Ver os modelos", href: "#modelos", id: "nfc_ver_modelos" },
     },
     whatsapp: {
       label: "Quero uma placa personalizada",

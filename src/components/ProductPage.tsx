@@ -9,6 +9,8 @@ import { JsonLd } from "./JsonLd";
 import { LeadForm } from "./LeadForm";
 import { CategoryTag, Faq, ProductCard, SectionHeader, StatusBadge, Steps } from "./ui";
 import { ProductVisual } from "./visuals/ProductVisuals";
+import { NfcModels } from "./nfc/NfcModels";
+import { TapDemo } from "./nfc/TapDemo";
 
 /** Página padrão de produto — tudo vem de src/config/products.ts. */
 export function ProductPage({ p }: { p: Product }) {
@@ -76,14 +78,44 @@ export function ProductPage({ p }: { p: Product }) {
       {p.steps && (
         <section id="como-funciona" className="border-y border-line bg-ink-2" aria-labelledby="como">
           <div className="container-x py-20 sm:py-24">
-            <SectionHeader id="como" eyebrow="Demonstração" title={p.stepsTitle ?? "Como funciona"} />
-            <div className="mt-12"><Steps steps={p.steps} /></div>
+            {p.visual === "nfc" ? (
+              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
+                <div>
+                  <SectionHeader id="como" eyebrow="Demonstração" title="Veja a aproximação acontecer" text="Em segundos, sem aplicativo: o cliente encosta o celular na placa e já está na tela de avaliação do seu negócio." />
+                  <ol className="mt-8 space-y-4">
+                    {p.steps.map((st, i) => (
+                      <li key={st.title} className="flex gap-4">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-lime text-sm font-bold text-black">{i + 1}</span>
+                        <div><p className="font-semibold text-white">{st.title}</p><p className="text-sm text-mute">{st.text}</p></div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <TapDemo />
+              </div>
+            ) : (
+              <>
+                <SectionHeader id="como" eyebrow="Demonstração" title={p.stepsTitle ?? "Como funciona"} />
+                <div className="mt-12"><Steps steps={p.steps} /></div>
+              </>
+            )}
             {p.demoNote && (
               <p className="mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border border-line bg-black/30 p-4 text-sm leading-relaxed text-mute">
                 <Info className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden />
                 {p.demoNote}
               </p>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* MODELOS */}
+      {p.models && (
+        <section id="modelos" className="container-x py-20 sm:py-24" aria-labelledby="modelos-titulo">
+          <SectionHeader id="modelos-titulo" eyebrow="Modelos" title={p.models.title} text={p.models.text} />
+          <div className="mt-12"><NfcModels models={p.models.items} origin={p.slug} /></div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="#pedido" product={p.slug} trackLabel="modelos_pedir_orcamento">Pedir orçamento de vários modelos</Button>
           </div>
         </section>
       )}
