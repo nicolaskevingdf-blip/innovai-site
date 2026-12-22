@@ -17,6 +17,9 @@ type Props = {
   title: string;
   /** Medidas disponíveis; com mais de uma, o cliente escolhe. */
   sizes?: string[];
+  /** Tamanho controlado de fora (sincroniza com o cartão do modelo). */
+  size?: string;
+  onSizeChange?: (size: string) => void;
   className?: string;
 };
 
@@ -24,7 +27,7 @@ type Props = {
  * Visualizador 3D em tela cheia: arraste com o mouse ou o dedo para girar 360°.
  * Solte com força e a peça continua girando (inércia). Duplo clique volta à frente.
  */
-export function Viewer3D({ children, front, back, faces, standSize, title, sizes = [], className = "" }: Props) {
+export function Viewer3D({ children, front, back, faces, standSize, title, sizes = [], size, onSizeChange, className = "" }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -34,7 +37,7 @@ export function Viewer3D({ children, front, back, faces, standSize, title, sizes
           <Hand className="size-3" aria-hidden /> Girar em 3D
         </span>
       </button>
-      {open && <Stage front={front} back={back} faces={faces} standSize={standSize} title={title} sizes={sizes} onClose={() => setOpen(false)} />}
+      {open && <Stage front={front} back={back} faces={faces} standSize={standSize} title={title} sizes={sizes} initialSize={size} onSizeChange={onSizeChange} onClose={() => setOpen(false)} />}
     </>
   );
 }
@@ -57,8 +60,9 @@ export function SizeCompare({ size }: { size: string }) {
   );
 }
 
-function Stage({ front, back, faces, standSize, title, sizes, onClose }: { front: ReactNode; back: ReactNode; faces?: Record<string, { front: ReactNode; back: ReactNode }>; standSize?: string; title: string; sizes: string[]; onClose: () => void }) {
-  const [size, setSize] = useState(sizes[0] ?? "");
+function Stage({ front, back, faces, standSize, title, sizes, initialSize, onSizeChange, onClose }: { front: ReactNode; back: ReactNode; faces?: Record<string, { front: ReactNode; back: ReactNode }>; standSize?: string; title: string; sizes: string[]; initialSize?: string; onSizeChange?: (s: string) => void; onClose: () => void }) {
+  const [size, setSizeState] = useState(initialSize ?? sizes[0] ?? "");
+  const setSize = (s: string) => { setSizeState(s); onSizeChange?.(s); };
   const face = faces?.[size] ?? { front, back };
   const glued = !!standSize && size !== standSize;
   const inner = useRef<HTMLDivElement>(null);

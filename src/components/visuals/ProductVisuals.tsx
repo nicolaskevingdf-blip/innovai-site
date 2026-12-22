@@ -4,24 +4,15 @@ import type { Visual } from "@/config/products";
 import { FakeQr, IllustrativeTag, NfcWaves, Phone, Stars } from "./primitives";
 import { ScaleBox } from "./ScaleBox";
 import { Tilt } from "./Tilt";
+import { FitBox } from "@/components/nfc/FitBox";
+import { PlacaGoogle } from "@/components/nfc/designs";
 
 /* ─────────────────────────── Placa NFC ─────────────────────────── */
 
 export function NfcPlaque({ className = "" }: { className?: string }) {
   return (
-    <div
-      className={`relative flex flex-col items-center rounded-[1.4rem] border border-white/15 bg-gradient-to-b from-[#1b1b1b] to-[#0a0a0a] px-6 pb-6 pt-7 text-center shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9),inset_0_1px_0_rgb(255_255_255/0.08)] ${className}`}
-    >
-      <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-lime/60 to-transparent" aria-hidden />
-      <div className="relative text-lime">
-        <span className="ping-soft absolute inset-0 rounded-full border border-lime/50" aria-hidden />
-        <NfcWaves className="size-10" />
-      </div>
-      <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-white/60">Seu estabelecimento</p>
-      <p className="mt-1.5 text-lg font-semibold leading-tight text-white">Gostou? Avalie-nos<br />no Google</p>
-      <div className="mt-2"><Stars /></div>
-      <div className="mt-4 w-24 rounded-lg bg-white p-1.5"><FakeQr className="w-full" /></div>
-      <p className="mt-3 text-[0.6rem] text-white/45">Aproxime o celular ou escaneie</p>
+    <div className={`aspect-[324/480] ${className}`}>
+      <FitBox className="h-full w-full" pad={1} max={4}><PlacaGoogle /></FitBox>
     </div>
   );
 }
@@ -241,7 +232,7 @@ export function HeroVisual() {
           <Phone className="aspect-[9/18.5]"><FinanceScreen /></Phone>
         </div>
         {/* Placa NFC à esquerda */}
-        <NfcPlaque className="absolute -left-[1%] top-[10%] z-10 w-[31%] -rotate-6 px-3 pb-4 pt-5 [&_p]:text-[0.5rem] [&_p:nth-of-type(2)]:text-[0.72rem]" />
+        <NfcPlaque className="absolute -left-[1%] top-[10%] z-10 w-[31%] -rotate-6" />
         {/* Fila / TV à direita */}
         <TvCard className="absolute -right-[1%] top-[8%] z-10 w-[31%] rotate-3 [&_p:nth-of-type(2)]:text-2xl" />
         <NoteReadCard className="absolute bottom-[4%] right-0 z-30 w-[44%] min-w-[168px]" />

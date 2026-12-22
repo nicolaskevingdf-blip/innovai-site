@@ -32,16 +32,13 @@ export interface Cta {
   external?: boolean;
 }
 
-export type NfcModelVariant =
-  | "google" | "instagram" | "whatsapp" | "hibrida" | "tripadvisor"
-  | "personalizada" | "cardapio" | "cartao" | "adesivo";
-
 /** Modelo do catálogo de placas (seção "Modelos"). */
 export interface NfcModel {
   id: string;
   name: string;
   text: string;
-  variant: NfcModelVariant;
+  /** Id da arte em src/components/nfc/designs.tsx (define desenho e tamanhos). */
+  design: string;
   /** Tecnologia exibida no selo, ex.: "NFC + QR Code". Omita se variar. */
   tech?: string;
   custom?: boolean;
@@ -187,18 +184,21 @@ const products: Product[] = [
       { title: "Ele avalia em segundos", text: "Dá as estrelas, comenta e pronto. Você ganha visibilidade." },
     ],
     models: {
-      title: "Escolha o modelo certo para o seu negócio",
-      text: "Todos chegam configurados e testados. Passe o mouse nas placas para ver de perto.",
+      title: "Escolha o modelo e o tamanho",
+      text: "Todos chegam com a sua logo, configurados e testados. Toque em qualquer peça para ver em tela cheia e girar em 360°.",
       items: [
-        { id: "google", name: "Placa de avaliação Google", variant: "google", tech: "NFC + QR Code", custom: true, text: "O cliente aproxima o celular e cai direto na tela de avaliação do seu perfil no Google." },
-        { id: "instagram", name: "Placa de Instagram", variant: "instagram", tech: "QR Code", custom: true, text: "Leva o cliente ao seu perfil do Instagram para seguir na hora." },
-        { id: "whatsapp", name: "Placa de WhatsApp", variant: "whatsapp", tech: "QR Code", custom: true, text: "Abre uma conversa com o seu WhatsApp, sem precisar salvar o número." },
-        { id: "hibrida", name: "Placa híbrida: Google + Instagram", variant: "hibrida", custom: true, text: "Uma placa, dois destinos: avaliação no Google e o seu Instagram." },
-        { id: "tripadvisor", name: "Placa TripAdvisor", variant: "tripadvisor", custom: true, text: "Para hotéis, pousadas e restaurantes que recebem turistas." },
-        { id: "personalizada", name: "Placa QR Code personalizada", variant: "personalizada", tech: "QR Code", custom: true, text: "Com a sua marca e o link que você quiser: site, catálogo, Pix ou promoção." },
-        { id: "cardapio", name: "Placa de cardápio digital para mesa", variant: "cardapio", custom: true, text: "O cliente abre o cardápio no celular direto da mesa." },
-        { id: "cartao", name: "Cartão de visita digital NFC", variant: "cartao", tech: "NFC", custom: true, text: "Encoste no celular de quem você conhece e compartilhe seus contatos e redes." },
-        { id: "adesivo", name: "Adesivo NFC de avaliação Google", variant: "adesivo", tech: "NFC", text: "Discreto, para colar no balcão, na maquininha ou no caixa." },
+        { id: "google", design: "01-placa-avaliacao-google", name: "Placa de avaliação Google", tech: "NFC + QR Code", custom: true, text: "O cliente aproxima o celular ou escaneia e cai direto na tela de avaliação do seu perfil no Google." },
+        { id: "instagram", design: "02-placa-instagram", name: "Placa de Instagram", tech: "NFC + QR Code", custom: true, text: "Leva o cliente ao seu perfil do Instagram para seguir na hora." },
+        { id: "whatsapp", design: "03-placa-whatsapp", name: "Placa de WhatsApp", tech: "NFC + QR Code", custom: true, text: "Abre uma conversa com o seu WhatsApp, sem precisar salvar o número." },
+        { id: "hibrida", design: "04-placa-hibrida-google-instagram", name: "Placa híbrida Google + Instagram", tech: "NFC + 2 QR Codes", custom: true, text: "Uma placa, dois destinos: avaliação no Google pela aproximação e QR Codes para o Google e o Instagram." },
+        { id: "tripadvisor", design: "05-placa-tripadvisor", name: "Placa Tripadvisor", tech: "NFC + QR Code", custom: true, text: "Para hotéis, pousadas e restaurantes que recebem turistas." },
+        { id: "personalizada", design: "06-placa-personalizada", name: "Placa personalizada", tech: "NFC + QR Code", custom: true, text: "Com as cores da sua marca e o link que você quiser: site, cardápio, Pix, Wi-Fi ou promoção." },
+        { id: "cardapio", design: "07-placa-cardapio-mesa", name: "Placa de mesa: cardápio digital", tech: "NFC + QR Code", custom: true, text: "O cliente abre o cardápio no celular direto da mesa, com o número da mesa na placa." },
+        { id: "bolinha", design: "12-bolinha-mesa-cardapio", name: "Bolinha NFC de mesa: cardápio digital", tech: "NFC", custom: true, text: "Discreta, 5 cm, colada na mesa: o cliente aproxima e abre o cardápio." },
+        { id: "cartao", design: "08-cartao-visita-nfc", name: "Cartão de visita digital NFC", tech: "NFC + QR Code", custom: true, text: "Encoste no celular de quem você conhece e compartilhe contatos, WhatsApp e redes." },
+        { id: "cartao-google", design: "09-cartao-avaliacao-google", name: "Cartão de avaliação Google", tech: "NFC + QR Code", custom: true, text: "Para a equipe entregar ao cliente no fim do atendimento." },
+        { id: "adesivo", design: "10-adesivo-nfc-google", name: "Adesivo NFC de avaliação Google", tech: "NFC + QR Code", text: "Para colar no balcão, na maquininha ou no caixa." },
+        { id: "chaveiro", design: "11-chaveiro-nfc", name: "Chaveiro NFC", tech: "NFC", custom: true, text: "Seus contatos e redes no chaveiro: é só aproximar o celular." },
       ],
     },
     useCases: [

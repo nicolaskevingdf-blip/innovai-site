@@ -19,7 +19,7 @@ export function TapDemo() {
           {/* Placa */}
           <div className="absolute left-[40px] top-[40px] w-[230px]">
             <NfcPlaque />
-            <span className="tap-burst absolute left-1/2 top-[64px] size-16 -translate-x-1/2 rounded-full border-2 border-lime" />
+            <span className="tap-burst absolute left-[30%] top-[60%] size-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-lime" />
           </div>
 
           {/* Celular */}
