@@ -174,26 +174,38 @@ export function ProductVisual({ visual, image, alt }: { visual: Visual; image?: 
 
 /* ─────────────────────────── Hero: o ecossistema ─────────────────────────── */
 
+function HeroChip({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span className={`absolute z-30 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-black/85 px-3 py-1.5 text-[0.68rem] font-semibold text-white/85 backdrop-blur ${className}`}>
+      <span className="size-1.5 rounded-full bg-lime" aria-hidden />{children}
+    </span>
+  );
+}
+
 export function HeroVisual() {
   return (
     <figure className="flex w-full flex-col items-center gap-4">
       <ScaleBox width={560} height={470}>
       <div className="relative h-[470px] w-[560px]">
-        <div className="absolute inset-[12%] rounded-full bg-lime/10 blur-3xl" aria-hidden />
-        {/* Finance no centro */}
-        <div className="absolute left-1/2 top-0 z-20 w-[38%] -translate-x-1/2"><PhoneShot src={FINANCE_SHOTS.inicio.src} alt={FINANCE_SHOTS.inicio.alt} priority sizes="220px" /></div>
-        {/* Placa NFC à esquerda */}
-        <NfcPlaque className="absolute -left-[1%] top-[10%] z-10 w-[31%] -rotate-6" />
-        {/* Fila / TV à direita */}
-        <TvCard className="absolute -right-[1%] top-[8%] z-10 w-[31%] rotate-3 [&_p:nth-of-type(2)]:text-2xl" />
-        <NoteReadCard className="absolute bottom-[4%] right-0 z-30 w-[44%] min-w-[168px]" />
-        <div className="absolute bottom-[10%] left-0 z-30 flex items-center gap-2 rounded-full border border-white/10 bg-black/85 px-3 py-2 text-[0.62rem] text-white/80 backdrop-blur">
-          <span className="relative flex size-2"><span className="ping-soft absolute inset-0 rounded-full bg-lime" /><span className="relative size-2 rounded-full bg-lime" /></span>
-          Senha A-027 · 3º na fila
+        <div className="absolute inset-[14%] rounded-full bg-lime/10 blur-3xl" aria-hidden />
+        {/* Placa NFC (arte aprovada) à esquerda */}
+        <div className="absolute left-[1.5%] top-[17%] z-10 h-[252px] w-[154px] -rotate-[7deg]">
+          <div className="absolute left-0 top-0 origin-top-left scale-[0.5] drop-shadow-[0_24px_40px_rgb(0_0_0/0.7)]"><PlacaGoogle /></div>
         </div>
+        <HeroChip className="left-[3%] top-[73%]">Placa NFC</HeroChip>
+        {/* Finance no centro */}
+        <div className="absolute left-[31.5%] top-0 z-20 w-[37%]">
+          <PhoneShot src={FINANCE_SHOTS.inicio.src} alt={FINANCE_SHOTS.inicio.alt} priority sizes="210px" />
+        </div>
+        <HeroChip className="bottom-[1%] left-1/2 -translate-x-1/2">Innovai Finance</HeroChip>
+        {/* Fila Virtual à direita */}
+        <div className="absolute right-[0.5%] top-[14%] z-10 w-[30%] rotate-[6deg]">
+          <PhoneShot src="/prints/fila/cliente-chamado.webp" alt="Fila Virtual no celular do cliente: é a sua vez, vá até a recepção" w={1179} h={1878} sizes="170px" />
+        </div>
+        <HeroChip className="right-[4%] top-[78%]">Fila Virtual</HeroChip>
       </div>
       </ScaleBox>
-      <figcaption><IllustrativeTag /></figcaption>
+      <figcaption><span className="pointer-events-none select-none rounded-full border border-white/10 bg-black/60 px-2.5 py-1 text-[0.6rem] font-medium uppercase tracking-[0.16em] text-white/50">Telas reais dos apps · dados de demonstração</span></figcaption>
     </figure>
   );
 }
