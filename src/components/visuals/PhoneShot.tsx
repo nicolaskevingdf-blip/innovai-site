@@ -1,10 +1,10 @@
 import Image from "next/image";
 
 /** Print real de um app dentro de uma moldura de celular. */
-export function PhoneShot({ src, alt, className = "", priority = false, sizes = "(max-width: 640px) 60vw, 260px" }: { src: string; alt: string; className?: string; priority?: boolean; sizes?: string }) {
+export function PhoneShot({ src, alt, className = "", priority = false, sizes = "(max-width: 640px) 60vw, 260px", w = 780, h = 1688 }: { src: string; alt: string; className?: string; priority?: boolean; sizes?: string; w?: number; h?: number }) {
   return (
     <div className={`relative rounded-[2.2rem] border border-white/15 bg-[#050505] p-[7px] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_255_255/0.04)] ${className}`}>
-      <div className="relative aspect-[780/1688] overflow-hidden rounded-[1.8rem] bg-ink-2">
+      <div className="relative overflow-hidden rounded-[1.8rem] bg-ink-2" style={{ aspectRatio: `${w}/${h}` }}>
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
       </div>
     </div>

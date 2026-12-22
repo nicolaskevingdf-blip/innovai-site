@@ -4,7 +4,7 @@ import type { Visual } from "@/config/products";
 import { FakeQr, IllustrativeTag, NfcWaves, Phone, Stars } from "./primitives";
 import { ScaleBox } from "./ScaleBox";
 import { Tilt } from "./Tilt";
-import { BrowserShot, PhoneShot, TabletShot } from "./PhoneShot";
+import { BrowserShot, PhoneShot } from "./PhoneShot";
 import { FitBox } from "@/components/nfc/FitBox";
 import { PlacaGoogle } from "@/components/nfc/designs";
 
@@ -109,8 +109,8 @@ export function FilaVisual() {
       <div className="absolute left-0 top-[8%] w-[80%] -rotate-[1.5deg]">
         <BrowserShot src="/prints/fila/fila-ao-vivo.webp" alt="Fila Virtual: painel da recepção com a fila ao vivo, senhas chamadas e aguardando" w={2000} h={1571} priority sizes="420px" />
       </div>
-      <div className="absolute bottom-0 right-0 z-10 w-[34%] rotate-[3deg]">
-        <TabletShot src="/prints/fila/visao-geral.webp" alt="Fila Virtual: visão geral da loja com grupos na fila, espera média e atendidos do dia" w={1179} h={1979} sizes="180px" />
+      <div className="absolute bottom-0 right-[2%] z-10 w-[31%] rotate-[3deg]">
+        <PhoneShot src="/prints/fila/cliente-aguardando.webp" alt="Fila Virtual no celular do cliente: senha 78, 6º lugar e previsão de espera" w={1159} h={2000} sizes="170px" />
       </div>
     </div>
   );

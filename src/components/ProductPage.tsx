@@ -128,24 +128,32 @@ export function ProductPage({ p }: { p: Product }) {
             <ul className="-mx-4 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
               {p.screens.items.map((s) => (
                 <li key={s.src} className="w-[64vw] max-w-[260px] shrink-0 snap-center sm:w-auto sm:max-w-none">
-                  <PhoneShot src={s.src} alt={s.alt} sizes="(max-width: 640px) 64vw, (max-width: 1024px) 45vw, 280px" />
+                  <PhoneShot src={s.src} alt={s.alt} w={s.w} h={s.h} sizes="(max-width: 640px) 64vw, (max-width: 1024px) 45vw, 280px" />
                   <p className="mt-4 text-sm leading-relaxed text-mute">{s.caption}</p>
                 </li>
               ))}
             </ul>
           ) : (
-            <ul className="mt-12 grid items-start gap-8 lg:grid-cols-[1.75fr_1fr]">
-              {p.screens.items.map((s) => (
-                <li key={s.src} className={s.frame === "tablet" ? "mx-auto w-full max-w-[380px]" : ""}>
-                  {s.frame === "browser"
-                    ? <BrowserShot src={s.src} alt={s.alt} w={s.w ?? 16} h={s.h ?? 10} sizes="(max-width: 1024px) 92vw, 760px" />
-                    : s.frame === "tablet"
-                      ? <TabletShot src={s.src} alt={s.alt} w={s.w ?? 3} h={s.h ?? 4} sizes="(max-width: 1024px) 80vw, 380px" />
-                      : <PhoneShot src={s.src} alt={s.alt} />}
-                  <p className="mt-4 text-sm leading-relaxed text-mute">{s.caption}</p>
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="mt-12 grid items-start gap-8 lg:grid-cols-[1.75fr_1fr]">
+                {p.screens.items.filter((s) => s.frame === "browser" || s.frame === "tablet").map((s) => (
+                  <li key={s.src} className={s.frame === "tablet" ? "mx-auto w-full max-w-[280px] sm:max-w-[380px]" : ""}>
+                    {s.frame === "browser"
+                      ? <BrowserShot src={s.src} alt={s.alt} w={s.w ?? 16} h={s.h ?? 10} sizes="(max-width: 1024px) 92vw, 760px" />
+                      : <TabletShot src={s.src} alt={s.alt} w={s.w ?? 3} h={s.h ?? 4} sizes="(max-width: 1024px) 80vw, 380px" />}
+                    <p className="mt-4 text-sm leading-relaxed text-mute">{s.caption}</p>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-12 grid grid-cols-2 items-start gap-4 sm:mx-auto sm:max-w-[600px] sm:gap-8">
+                {p.screens.items.filter((s) => !s.frame || s.frame === "phone").map((s) => (
+                  <li key={s.src}>
+                    <PhoneShot src={s.src} alt={s.alt} w={s.w} h={s.h} sizes="(max-width: 640px) 45vw, 280px" />
+                    <p className="mt-4 text-sm leading-relaxed text-mute">{s.caption}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </section>
       )}

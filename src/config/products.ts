@@ -368,6 +368,8 @@ const products: Product[] = [
       items: [
         { src: "/prints/fila/fila-ao-vivo.webp", frame: "browser", w: 2000, h: 1571, alt: "Painel da recepção da Fila Virtual com a fila ao vivo", caption: "Fila ao vivo: chame a próxima senha, veja quem está a caminho e quem aguarda." },
         { src: "/prints/fila/visao-geral.webp", frame: "tablet", w: 1179, h: 1979, alt: "Visão geral da loja na Fila Virtual com números do dia", caption: "Visão geral: quantos aguardam, espera média e movimento da semana." },
+        { src: "/prints/fila/cliente-aguardando.webp", w: 1159, h: 2000, alt: "Celular do cliente na Fila Virtual mostrando a senha, a posição e a previsão", caption: "No celular do cliente: senha, posição e previsão, atualizando sozinho." },
+        { src: "/prints/fila/cliente-chamado.webp", w: 1179, h: 1878, alt: "Celular do cliente na Fila Virtual avisando que é a vez dele", caption: "Quando chega a vez, o celular avisa e mostra o tempo para chegar." },
       ],
     },
     tagline: "Sua fila organizada. Seu cliente livre para esperar onde quiser.",
