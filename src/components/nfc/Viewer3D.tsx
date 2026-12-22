@@ -47,7 +47,7 @@ export function SizeCompare({ size }: { size: string }) {
   const [w, h] = d, k = 4, round = /Ø/.test(size);
   const H = Math.max(15, h) * k + 4;
   return (
-    <svg viewBox={`0 0 ${(7 + w) * k + 18} ${H}`} className="h-11 sm:h-16" aria-label={`Comparação: ${size} ao lado de um celular`}>
+    <svg viewBox={`0 0 ${(7 + w) * k + 18} ${H}`} className="h-8 shrink-0 sm:h-16" aria-label={`Comparação: ${size} ao lado de um celular`}>
       <rect x="1" y={H - 15 * k - 1} width={7 * k} height={15 * k} rx="5" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="1.2" strokeDasharray="3 2" />
       <text x={3.5 * k + 1} y={H - 7.5 * k} textAnchor="middle" fontSize="6" fill="rgba(255,255,255,.4)">celular</text>
       {round
@@ -71,6 +71,7 @@ function Stage({ front, back, faces, standSize, title, sizes, onClose }: { front
   const raf = useRef(0);
   const [scale, setScale] = useState(1);
   const [hint, setHint] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setHint(false), 3500); return () => clearTimeout(t); }, []);
 
   const apply = () => {
     if (inner.current) inner.current.style.transform = `rotateX(${rot.current.x}deg) rotateY(${rot.current.y}deg)`;
@@ -82,15 +83,9 @@ function Stage({ front, back, faces, standSize, title, sizes, onClose }: { front
       const el = frontRef.current, st = stageRef.current;
       if (!el || !st) return;
       const w = el.offsetWidth, h = el.offsetHeight;
-      const dims = sizes.map(parseSize).filter((d): d is [number, number] => !!d);
-      const cur = parseSize(size);
-      if (cur && dims.length > 1) {
-        // px por cm comum a todas as medidas → cada tamanho aparece na proporção real.
-        const k = Math.min(...dims.map(([dw, dh]) => Math.min((st.clientWidth * 0.84) / dw, (st.clientHeight * 0.72) / dh)));
-        setScale(Math.min((k * cur[0]) / (w - 24), (st.clientWidth * 0.84) / w, (st.clientHeight * 0.85) / h));
-      } else {
-        setScale(Math.min((st.clientWidth * 0.84) / w, (st.clientHeight * 0.8) / h, 2.4));
-      }
+      // Sempre o maior possível na tela; a diferença de medida aparece no desenho ao lado do celular.
+      const small = st.clientWidth < 640;
+      setScale(Math.min((st.clientWidth * (small ? 0.94 : 0.84)) / w, (st.clientHeight * (small ? 0.94 : 0.86)) / h, 3));
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -169,21 +164,21 @@ function Stage({ front, back, faces, standSize, title, sizes, onClose }: { front
 
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`${title} em 3D`} className="fixed inset-0 z-[100] flex flex-col bg-[radial-gradient(70%_60%_at_50%_45%,#26301a_0%,#070707_70%)]">
-      <div className="flex items-start justify-between gap-4 p-4 sm:p-6">
-        <div>
-          <p className="text-base font-semibold text-white sm:text-lg">{title}</p>
-          {sizes.length > 1 && <p className="mt-2 text-xs font-medium text-white/55">Escolha o tamanho:</p>}
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
+      <div className="flex items-start justify-between gap-3 px-3 pb-1 pt-3 sm:p-6">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold text-white sm:text-lg">{title}</p>
+          {sizes.length > 1 && <p className="mt-1 hidden text-xs font-medium text-white/55 sm:mt-2 sm:block">Escolha o tamanho:</p>}
+          <div className="-mx-3 mt-1.5 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
             {sizes.map((s) => (
               <button key={s} type="button" onClick={() => setSize(s)} aria-pressed={s === size} disabled={sizes.length === 1}
-                className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors ${s === size ? "border-lime bg-lime/15 text-lime" : "border-white/15 text-white/70 hover:border-white/40"}`}>
+                className={`shrink-0 whitespace-nowrap rounded-full border px-2.5 py-1 text-[0.7rem] font-semibold transition-colors sm:text-xs ${s === size ? "border-lime bg-lime/15 text-lime" : "border-white/15 text-white/70 hover:border-white/40"}`}>
                 {s}
               </button>
             ))}
           </div>
-          {size && <div className="mt-2 flex items-end gap-3"><SizeCompare size={size} />{glued && <span className="pb-1 text-[0.7rem] font-medium text-white/55">Vai colada: sem base</span>}</div>}
+          {size && <div className="mt-1.5 flex items-end gap-2 sm:mt-2 sm:gap-3"><SizeCompare size={size} /><span className="pb-0.5 text-[0.65rem] font-medium leading-tight text-white/55 sm:text-[0.7rem]">{size.split(" ·")[0]}{glued ? " · vai colada, sem base" : ""}</span></div>}
         </div>
-        <button type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-white hover:border-lime/50 hover:text-lime" aria-label="Fechar">
+        <button type="button" onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full sm:size-11 border border-white/15 bg-white/5 text-white hover:border-lime/50 hover:text-lime" aria-label="Fechar">
           <X className="size-5" aria-hidden />
         </button>
       </div>
@@ -205,16 +200,16 @@ function Stage({ front, back, faces, standSize, title, sizes, onClose }: { front
           </div>
         </div>
         {hint && (
-          <p className="pointer-events-none absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-black/60 px-4 py-2 text-xs font-medium text-white/80 backdrop-blur">
+          <p className="pointer-events-none absolute bottom-2 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-black/60 px-4 py-2 text-xs font-medium text-white/80 backdrop-blur">
             <Hand className="size-4 text-lime" aria-hidden /> Arraste para girar em 360°
           </p>
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-2 p-4 pb-6">
-        <button type="button" onClick={() => goTo(0)} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime">Frente</button>
-        <button type="button" onClick={() => goTo(180)} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime">Verso</button>
-        <button type="button" onClick={() => { touched.current = false; }} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime"><RotateCcw className="size-4" aria-hidden /> Girar sozinho</button>
+      <div className="flex items-center justify-center gap-1.5 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-1 sm:gap-2 sm:p-4 sm:pb-6">
+        <button type="button" onClick={() => goTo(0)} className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-sm text-white hover:border-lime/50 hover:text-lime">Frente</button>
+        <button type="button" onClick={() => goTo(180)} className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-sm text-white hover:border-lime/50 hover:text-lime">Verso</button>
+        <button type="button" onClick={() => { touched.current = false; }} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-sm text-white hover:border-lime/50 hover:text-lime"><RotateCcw className="size-4" aria-hidden /> Girar sozinho</button>
       </div>
     </div>,
     document.body,
