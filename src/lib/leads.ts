@@ -87,7 +87,7 @@ export const leadForms: Record<LeadKind, { label: string; submit: string; fields
       nome,
       whatsapp,
       email(),
-      { name: "assunto", label: "Assunto", type: "select", required: true, options: ["Placa NFC", "Innovai Finance", "Fila Virtual", "Projeto personalizado", "Outro assunto"] },
+      { name: "assunto", label: "Assunto", type: "select", required: true, options: ["Placa NFC", "Innovai Finance", "Fila Virtual", "Projeto personalizado", "Privacidade e dados pessoais (LGPD)", "Outro assunto"] },
       { name: "mensagem", label: "Mensagem", type: "textarea", required: true, max: 2000, full: true },
     ],
   },

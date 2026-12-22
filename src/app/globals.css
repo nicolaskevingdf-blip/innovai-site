@@ -76,7 +76,7 @@ body {
   mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
 }
 
-/* Faixa diagonal verde-lima — assinatura visual das peças da marca */
+/* Faixa diagonal verde-lima: assinatura visual das peças da marca */
 @utility streak {
   background: linear-gradient(115deg, transparent 0%, transparent 42%, rgb(166 255 0 / 0.0) 44%, rgb(166 255 0 / 0.55) 50%, rgb(166 255 0 / 0) 56%, transparent 58%);
   filter: blur(18px);

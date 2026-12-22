@@ -82,7 +82,7 @@ function Qr({ size, pad = 6, radius = 10 }: { size: number; pad?: number; radius
   );
 }
 
-/** Bloco duplo APROXIME | ESCANEIE — o coração de toda placa. */
+/** Bloco duplo APROXIME | ESCANEIE: o coração de toda placa. */
 function TapQr({ tone = "light", accent = "#0b0b0b", qr = 116, label = "o celular" }: { tone?: "light" | "dark"; accent?: string; qr?: number; label?: string }) {
   const light = tone === "light";
   const ink = light ? "#0b0b0b" : "#ffffff";
@@ -420,7 +420,7 @@ export function AdesivoVerso() {
   return <div className="rounded-full" style={{ width: 300, height: 300, background: "radial-gradient(circle at 35% 30%, #f4f4f4, #d6d6d6)", boxShadow: "0 30px 50px -25px rgba(0,0,0,.8)" }} />;
 }
 
-/* 12 · Bolinha NFC de mesa: cardápio digital (Ø 5 cm) — colada na mesa, só tem frente */
+/* 12 · Bolinha NFC de mesa: cardápio digital (Ø 5 cm), colada na mesa, só tem frente */
 export function BolinhaMesa(_: FaceProps = {}) {
   return (
     <div className="relative grid place-items-center rounded-full" style={{ width: 240, height: 240, background: "radial-gradient(circle at 35% 28%, #262626, #050505 75%)", boxShadow: "0 0 0 5px #A6FF00, 0 0 0 6px rgba(0,0,0,.4), 0 30px 50px -25px rgba(0,0,0,.85)" }}>
@@ -483,7 +483,7 @@ export type Design = {
 };
 
 
-/** Medidas de referência — confirmar com o fornecedor. Só a de pé tem base e verso; as outras são coladas. */
+/** Medidas de referência; confirmar com o fornecedor. Só a de pé tem base e verso; as outras são coladas. */
 export const DE_PE = "10 × 15 cm · de pé, com base";
 const PLACA = [DE_PE, "10 × 10 cm · para colar", "15 × 20 cm · para colar"];
 export const isStanding = (size: string) => size === DE_PE;

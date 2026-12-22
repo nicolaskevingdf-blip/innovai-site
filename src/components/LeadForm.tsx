@@ -109,7 +109,7 @@ export function LeadForm({
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p id={`${kind}-legal`} className="text-xs leading-relaxed text-dim sm:max-w-sm">
-          Usamos seus dados apenas para responder a esta solicitação. Veja a <a href="/privacidade" className="text-mute underline underline-offset-2 hover:text-white">política de privacidade</a>.
+          Usamos seus dados apenas para responder a esta solicitação. Ao enviar, você concorda com os <a href="/termos" className="text-mute underline underline-offset-2 hover:text-white">termos de uso</a> e declara ter lido a <a href="/privacidade" className="text-mute underline underline-offset-2 hover:text-white">política de privacidade</a>.
         </p>
         <button
           type="submit"

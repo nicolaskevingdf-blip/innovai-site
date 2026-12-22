@@ -1,9 +1,9 @@
 /**
- * POST /api/lead — recebe os formulários do site.
+ * POST /api/lead: recebe os formulários do site.
  *
  * Entrega: e-mail via Resend (RESEND_API_KEY + LEADS_TO_EMAIL + LEADS_FROM_EMAIL)
  * e/ou webhook (LEADS_WEBHOOK_URL). Se nenhum estiver configurado, responde 503
- * com `fallback: true` e o resumo do pedido — a interface então oferece enviar
+ * com `fallback: true` e o resumo do pedido; a interface então oferece enviar
  * pelo WhatsApp/Instagram, sem perder o que o visitante digitou.
  */
 import { NextResponse } from "next/server";
@@ -87,7 +87,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           from: LEADS_FROM_EMAIL,
           to: LEADS_TO_EMAIL.split(",").map((s) => s.trim()),
-          subject: `[Site] ${leadForms[kind].label} — ${data.nome}${data.empresa ? ` (${data.empresa})` : ""}`,
+          subject: `[Site] ${leadForms[kind].label}: ${data.nome}${data.empresa ? ` (${data.empresa})` : ""}`,
           html,
           text: summary.replace(/\*/g, ""),
           ...(data.email ? { reply_to: data.email } : {}),

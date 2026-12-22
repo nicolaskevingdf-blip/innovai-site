@@ -20,7 +20,7 @@ export default function Page() {
       <PageHero
         eyebrow="Produtos Innovai"
         title={<>Produtos inteligentes, <span className="text-lime">feitos com a sua marca.</span></>}
-        text="Peças físicas que conectam o mundo real ao digital — personalizadas, configuradas e testadas pela Innovai."
+        text="Peças físicas que conectam o mundo real ao digital, personalizadas, configuradas e testadas pela Innovai."
       />
 
       {physical.map((p) => (

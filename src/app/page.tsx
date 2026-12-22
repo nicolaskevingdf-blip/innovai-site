@@ -132,13 +132,13 @@ export default function Home() {
             id="principios"
             eyebrow="Como a Innovai trabalha"
             title="Tecnologia precisa ser útil, simples e acessível."
-            text="Acreditamos que a tecnologia transforma problemas do dia a dia em experiências mais inteligentes — quando é feita com clareza e honestidade."
+            text="Acreditamos que a tecnologia transforma problemas do dia a dia em experiências mais inteligentes, quando é feita com clareza e honestidade."
           />
           <ul className="grid gap-4 sm:grid-cols-2">
             {[
               { t: "Útil antes de tudo", d: "Começamos pelo problema, não pela ferramenta." },
               { t: "Simples de usar", d: "Interfaces claras, sem instalar nada quando possível." },
-              { t: "Transparente", d: "Mostramos o que o produto faz hoje — sem promessas vazias." },
+              { t: "Transparente", d: "Mostramos o que o produto faz hoje, sem promessas vazias." },
               { t: "Em evolução", d: "Um ecossistema que cresce com novas soluções." },
             ].map((x, i) => (
               <li key={x.t} className="card p-6">

@@ -27,7 +27,7 @@ function ReviewScreen() {
       <p className="mt-5 text-[0.7rem] text-white/50">Avaliar</p>
       <p className="text-sm font-semibold text-white">Seu estabelecimento</p>
       <div className="mt-4 flex justify-center"><Stars className="size-6" /></div>
-      <div className="mt-4 h-16 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-[0.6rem] leading-relaxed text-white/40">
+      <div className="mt-4 h-16 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-[0.6rem] leading-relaxed text-white/60">
         Atendimento excelente, voltarei com certeza!
       </div>
       <div className="mt-auto rounded-full bg-lime py-2 text-center text-[0.7rem] font-semibold text-black">Publicar</div>
@@ -90,7 +90,7 @@ export function TvCard({ className = "" }: { className?: string }) {
   return (
     <div className={`rounded-xl border border-white/12 bg-[#0d0d0d] p-1.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] ${className}`}>
       <div className="rounded-lg bg-gradient-to-br from-[#161616] to-black p-4">
-        <p className="text-[0.55rem] uppercase tracking-[0.2em] text-white/45">Chamando agora</p>
+        <p className="text-[0.55rem] uppercase tracking-[0.2em] text-white/60">Chamando agora</p>
         <p className="text-3xl font-bold text-lime">A-024</p>
         <div className="mt-3 flex gap-2 text-[0.6rem] text-white/50">
           <span className="rounded bg-white/[0.06] px-2 py-1">A-023</span>
@@ -130,18 +130,18 @@ export function ProjetosVisual() {
       <div className="rounded-2xl border border-white/12 bg-[#0d0d0d] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
         <div className="flex items-center gap-1.5 border-b border-white/8 px-4 py-3">
           <span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-white/15" /><span className="size-2.5 rounded-full bg-lime/70" />
-          <span className="ml-3 text-[0.65rem] text-white/40">painel-da-operacao</span>
+          <span className="ml-3 text-[0.65rem] text-white/60">painel-da-operacao</span>
         </div>
         <div className="grid grid-cols-3 gap-2 p-4">
           {[["Pedidos hoje", "128"], ["Em rota", "34"], ["Concluídos", "91%"]].map(([a, b], i) => (
             <div key={a} className="rounded-xl bg-white/[0.04] p-3">
-              <p className="text-[0.55rem] text-white/45">{a}</p>
+              <p className="text-[0.55rem] text-white/60">{a}</p>
               <p className={`mt-1 text-lg font-semibold ${i === 2 ? "text-lime" : "text-white"}`}>{b}</p>
             </div>
           ))}
         </div>
         <div className="px-4 pb-5">
-          <p className="mb-2.5 text-[0.6rem] uppercase tracking-[0.16em] text-white/40">Fluxo automatizado</p>
+          <p className="mb-2.5 text-[0.6rem] uppercase tracking-[0.16em] text-white/60">Fluxo automatizado</p>
           <ol className="grid grid-cols-2 gap-2">
             {nodes.map((n, i) => (
               <li key={n.label} className={`flex items-center gap-2.5 rounded-xl border p-3 text-[0.7rem] ${i === 1 ? "border-lime/40 bg-lime/[0.07] text-white" : "border-white/10 bg-white/[0.03] text-white/75"}`}>

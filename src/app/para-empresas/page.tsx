@@ -31,7 +31,7 @@ export default function Page() {
       <PageHero
         eyebrow="Para empresas"
         title={<>Tecnologia que encaixa <span className="text-lime">na rotina do seu negócio.</span></>}
-        text="Escolha o seu segmento e veja por onde começar. As soluções se combinam — você pode adotar uma de cada vez."
+        text="Escolha o seu segmento e veja por onde começar. As soluções se combinam: você pode adotar uma de cada vez."
       />
 
       <section className="container-x py-16 sm:py-20" aria-labelledby="segmentos">

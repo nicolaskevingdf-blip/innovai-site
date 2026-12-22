@@ -31,12 +31,12 @@ export default function Page() {
               produtos físicos que conectam o mundo real ao digital, aplicativos para organizar finanças e atendimento, e projetos sob medida
               para quem precisa de algo específico.
             </p>
-            <p>Cada solução começa pelo problema. Mostramos o que o produto faz hoje — e evoluímos a partir do uso real.</p>
+            <p>Cada solução começa pelo problema. Mostramos o que o produto faz hoje e evoluímos a partir do uso real.</p>
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-sm">
           <div className="absolute inset-6 rounded-full bg-lime/15 blur-3xl" aria-hidden />
-          <Image src="/brand/innovai-logo-circular.webp" alt="Logo oficial da Innovai — Soluções digitais e automação" width={480} height={480} className="relative h-auto w-full" />
+          <Image src="/brand/innovai-logo-circular.webp" alt="Logo oficial da Innovai: soluções digitais e automação" width={480} height={480} className="relative h-auto w-full" />
         </div>
       </section>
 

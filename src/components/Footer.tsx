@@ -5,6 +5,7 @@ import { site } from "@/config/site";
 import { getPublishedProducts, productPath } from "@/config/products";
 import { whatsappHref } from "@/lib/contact";
 import { Logo } from "./Logo";
+import { legal } from "@/config/legal";
 
 export function Footer() {
   const products = getPublishedProducts();
@@ -27,7 +28,6 @@ export function Footer() {
             { label: "Produtos", href: "/produtos" },
             { label: "Para empresas", href: "/para-empresas" },
             { label: "Sobre a Innovai", href: "/sobre" },
-            { label: "Privacidade", href: "/privacidade" },
           ]}
         />
         <div>
@@ -46,8 +46,15 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
-          <p>Soluções digitais e automação</p>
+          <div className="space-y-1">
+            <p>© {new Date().getFullYear()} {legal.legalName || site.name}. Todos os direitos reservados.</p>
+            {(legal.cnpj || legal.address) && <p>{[legal.cnpj && `CNPJ ${legal.cnpj}`, legal.address].filter(Boolean).join(" · ")}</p>}
+          </div>
+          <nav aria-label="Documentos legais" className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/privacidade" className="hover:text-white">Privacidade</Link>
+            <Link href="/termos" className="hover:text-white">Termos de uso</Link>
+            <Link href="/cookies" className="hover:text-white">Cookies</Link>
+          </nav>
         </div>
       </div>
     </footer>

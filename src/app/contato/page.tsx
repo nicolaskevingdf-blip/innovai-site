@@ -30,7 +30,7 @@ export default function Page() {
       <PageHero
         eyebrow="Central de contato"
         title={<>Vamos conversar sobre <span className="text-lime">o que você precisa.</span></>}
-        text="Escolha o canal que preferir. Se o assunto for um produto específico, use o atalho — a mensagem já chega identificada."
+        text="Escolha o canal que preferir. Se o assunto for um produto específico, use o atalho: a mensagem já chega identificada."
       />
 
       <section className="container-x py-16 sm:py-20" aria-labelledby="canais">

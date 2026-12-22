@@ -152,7 +152,7 @@ const products: Product[] = [
     summary:
       "Placas personalizadas com NFC e QR Code que levam o cliente direto para a avaliação do seu negócio.",
     description:
-      "A placa Innovai NFC é uma peça personalizada com a identidade do seu estabelecimento. O cliente aproxima o celular (ou aponta a câmera para o QR Code) e abre na hora a página configurada — começando pela avaliação no Google.",
+      "A placa Innovai NFC é uma peça personalizada com a identidade do seu estabelecimento. O cliente aproxima o celular (ou aponta a câmera para o QR Code) e abre na hora a página configurada, começando pela avaliação no Google.",
     problem: "Clientes satisfeitos raramente avaliam porque dá trabalho procurar o seu negócio no Google.",
     pains: [
       "Poucos clientes deixam avaliação, mesmo quando gostaram do atendimento.",
@@ -173,7 +173,7 @@ const products: Product[] = [
     features: [
       { icon: "nfc", title: "Chip NFC", text: "Leitura por aproximação em celulares com NFC ativado." },
       { icon: "qr", title: "QR Code impresso", text: "Alternativa universal: funciona com a câmera de praticamente qualquer smartphone." },
-      { icon: "link", title: "Link de destino", text: "Avaliação no Google por padrão — também pode apontar para Instagram, cardápio, site ou WhatsApp." },
+      { icon: "link", title: "Link de destino", text: "Avaliação no Google por padrão. Também pode apontar para Instagram, cardápio, site ou WhatsApp." },
       { icon: "palette", title: "Personalização", text: "Arte com logo, cores e textos do seu negócio." },
       { icon: "store", title: "Para balcão e mesa", text: "Modelos pensados para ficar visíveis onde o cliente está." },
       { icon: "shield", title: "Configuração assistida", text: "A Innovai grava o link e confere o funcionamento antes do envio." },
@@ -220,10 +220,10 @@ const products: Product[] = [
     demoNote:
       "A leitura por aproximação depende de o celular ter NFC e de o recurso estar ativado. Por isso toda placa também traz QR Code, que funciona com a câmera de praticamente qualquer smartphone.",
     faq: [
-      { q: "Funciona em qualquer celular?", a: "O NFC funciona em aparelhos compatíveis e com o recurso ativado — a maioria dos smartphones recentes tem. Para os demais, a placa traz um QR Code, que abre o mesmo link pela câmera." },
+      { q: "Funciona em qualquer celular?", a: "O NFC funciona em aparelhos compatíveis e com o recurso ativado, e a maioria dos smartphones recentes tem. Para os demais, a placa traz um QR Code, que abre o mesmo link pela câmera." },
       { q: "O cliente precisa instalar algum aplicativo?", a: "Não. O link abre no navegador do próprio celular." },
       { q: "Posso usar para outra coisa além do Google?", a: "Sim. O destino pode ser o seu Instagram, cardápio digital, site, WhatsApp ou outra página. A avaliação no Google é o uso mais comum." },
-      { q: "A placa garante avaliações positivas?", a: "Não — e nenhuma ferramenta honesta garante. A placa facilita que clientes satisfeitos avaliem; o que eles dizem depende da experiência que você oferece." },
+      { q: "A placa garante avaliações positivas?", a: "Não, e nenhuma ferramenta honesta garante. A placa facilita que clientes satisfeitos avaliem; o que eles dizem depende da experiência que você oferece." },
       { q: "Preciso enviar minha logo?", a: "Se quiser a placa com a sua marca, sim. Você pode anexar no formulário ou enviar depois pelo WhatsApp." },
       { q: "Quanto custa?", a: "O valor depende do modelo, da quantidade e da personalização. Envie sua solicitação e a Innovai retorna com o orçamento." },
     ],
@@ -376,7 +376,7 @@ const products: Product[] = [
     summary:
       "Sistema de fila virtual: o cliente entra pelo QR Code, acompanha a posição no celular e é avisado quando chega a vez.",
     description:
-      "A Fila Virtual substitui a prancheta e o aglomerado na porta. O cliente escaneia um QR Code, entra na fila pelo celular — sem instalar nada — e acompanha sua posição em tempo real. O estabelecimento chama, organiza e mede o atendimento por um painel simples.",
+      "A Fila Virtual substitui a prancheta e o aglomerado na porta. O cliente escaneia um QR Code, entra na fila pelo celular, sem instalar nada, e acompanha sua posição em tempo real. O estabelecimento chama, organiza e mede o atendimento por um painel simples.",
     problem: "Filas presenciais geram desorganização, desistência e uma primeira impressão ruim.",
     pains: [
       "Clientes amontoados na entrada ou desistindo da espera.",

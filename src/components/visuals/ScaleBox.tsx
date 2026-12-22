@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Desenha a demonstração numa "prancheta" de tamanho fixo e reduz tudo
- * proporcionalmente no celular — textos e proporções nunca se deformam.
+ * proporcionalmente no celular: textos e proporções nunca se deformam.
  * Antes da hidratação, a escala aproximada vem do CSS (classe .scalebox).
  */
 export function ScaleBox({ width, height, children, className = "" }: { width: number; height: number; children: ReactNode; className?: string }) {

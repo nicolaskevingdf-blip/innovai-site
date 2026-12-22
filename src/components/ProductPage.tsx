@@ -13,7 +13,7 @@ import { BrowserShot, PhoneShot, TabletShot } from "./visuals/PhoneShot";
 import { NfcModels } from "./nfc/NfcModels";
 import { TapDemo } from "./nfc/TapDemo";
 
-/** Página padrão de produto — tudo vem de src/config/products.ts. */
+/** Página padrão de produto: tudo vem de src/config/products.ts. */
 export function ProductPage({ p }: { p: Product }) {
   const others = getPublishedProducts().filter((x) => x.slug !== p.slug);
   const url = `${site.url}${productPath(p)}`;
@@ -56,7 +56,7 @@ export function ProductPage({ p }: { p: Product }) {
               <ContactButton label={p.whatsapp.label} message={p.whatsapp.message} origin={p.slug} assunto={p.name} variant="link" />
             </div>
           </div>
-          <ProductVisual visual={p.visual} image={p.image} alt={`${p.name} — demonstração`} />
+          <ProductVisual visual={p.visual} image={p.image} alt={`${p.name}: demonstração`} />
         </div>
       </section>
 

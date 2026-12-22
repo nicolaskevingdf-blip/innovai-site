@@ -3,7 +3,7 @@
  * Métricas sem rastreamento invasivo.
  * - Vercel Web Analytics (sem cookies) quando NEXT_PUBLIC_ANALYTICS_PROVIDER=vercel.
  * - window.dataLayer recebe os mesmos eventos, pronto para um Google Tag Manager
- *   futuro (que só deve ser instalado com banner de consentimento — ver docs).
+ *   futuro (que só deve ser instalado com banner de consentimento; ver docs).
  *
  * Eventos: cta_click, whatsapp_click, external_app_click, lead_submit, lead_fallback.
  */
