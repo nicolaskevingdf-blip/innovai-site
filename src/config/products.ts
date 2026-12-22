@@ -37,8 +37,17 @@ export interface Plan {
   audience: string;
   /** null = valor ainda não definido ("Em definição"). */
   price: string | null;
+  /** Período exibido após o preço, ex.: "/mês". */
+  period?: string;
+  /** Preço cheio riscado (quando há promoção, ex.: preço de fundador). */
+  oldPrice?: string;
+  /** Linha abaixo do preço, ex.: "ou R$ 99/ano". */
+  priceNote?: string;
+  /** Agrupamento exibido no card, ex.: "Para você". */
+  group?: string;
   highlights: string[];
   featured?: boolean;
+  cta?: Cta;
 }
 
 export interface Product {
@@ -84,7 +93,7 @@ export interface Product {
 
   /** Preço público. Indefinido = "Solicite seu orçamento". */
   price?: { label: string; note?: string };
-  plans?: { title: string; note: string; items: Plan[] };
+  plans?: { title: string; heading?: string; note: string; items: Plan[]; link?: Cta };
 
   ctas: { primary: Cta; secondary?: Cta };
   whatsapp: { label: string; message: string };
@@ -208,21 +217,23 @@ const products: Product[] = [
   },
 
   /* ─────────────────────────── INNOVAI FINANCE ─────────────────────────── */
+  // Preços conferidos em innovaifinance.com.br/precos (22/12/2026). Se mudarem lá, atualize aqui.
   {
     slug: "innovai-finance",
     name: "Innovai Finance",
     shortName: "Finance",
     category: "aplicativo",
-    status: "beta",
+    status: "disponivel",
     published: true,
     order: 2,
     visual: "finance",
     externalUrl: FINANCE_URL,
+    price: { label: "Grátis ou a partir de R$ 9,90/mês", note: "preço de fundador · 7 dias grátis" },
     tagline: "Seu dinheiro organizado, com inteligência.",
     summary:
-      "Aplicativo de gestão financeira para a vida pessoal e para pequenas empresas, com leitura de notas por foto.",
+      "Aplicativo de gestão financeira para a vida pessoal e para pequenas empresas, com leitura de notas por foto. Teste 7 dias grátis, sem cartão.",
     description:
-      "O Innovai Finance reúne contas, cartões, receitas, despesas, planejamento e relatórios em um só lugar. Funciona para finanças pessoais e empresariais, em ambientes separados, e usa inteligência para registrar movimentações e explicar para onde o dinheiro está indo.",
+      "O Innovai Finance reúne contas, cartões, receitas, despesas, contas do mês, planejamento e relatórios em um só lugar. Funciona para finanças pessoais e empresariais, em ambientes separados, e usa inteligência artificial para registrar movimentações por foto, áudio ou texto. Comece grátis ou teste o Premium por 7 dias, sem cartão.",
     problem: "É difícil decidir bem quando você não sabe exatamente para onde o dinheiro está indo.",
     pains: [
       "Falta de controle sobre as despesas do mês.",
@@ -234,66 +245,65 @@ const products: Product[] = [
     audience: ["Pessoas e famílias", "Casais", "MEI e autônomos", "Restaurantes", "Barbearias", "Lojas", "Prestadores de serviço"],
     benefits: [
       { icon: "chart", title: "Clareza", text: "Saldo, compromissos e previsão explicados de forma simples." },
-      { icon: "camera", title: "Menos digitação", text: "Fotografe a nota ou escreva uma frase — o app sugere o lançamento." },
-      { icon: "target", title: "Planejamento real", text: "Orçamento com alertas, metas e estratégia para dívidas." },
+      { icon: "camera", title: "Menos digitação", text: "Fotografe a nota, mande um áudio ou escreva uma frase: o app sugere o lançamento." },
+      { icon: "target", title: "Planejamento real", text: "Orçamento com alertas, metas e as contas do mês em uma tela." },
       { icon: "building", title: "Pessoal e empresa", text: "Ambientes separados no mesmo aplicativo." },
     ],
     features: [
       { icon: "layout", title: "Dashboard financeiro", text: "Saldo, compromissos e previsão em uma tela." },
       { icon: "wallet", title: "Receitas, despesas e contas", text: "Categorias, transferências, recorrências e ajustes auditáveis." },
       { icon: "card", title: "Cartões de crédito", text: "Faturas, parcelamentos, limite comprometido e pagamento." },
+      { icon: "list", title: "Contas do mês", text: "Todos os vencimentos do mês em uma lista, com as já pagas separadas." },
       { icon: "target", title: "Planejamento e metas", text: "Orçamento por categoria com alertas, metas e plano para dívidas." },
-      { icon: "file", title: "Relatórios", text: "Relatórios por período, exportação em CSV e impressão em PDF." },
-      { icon: "camera", title: "Leitura de notas por foto", text: "A IA lê notas fiscais e comprovantes e sugere o lançamento para você confirmar." },
-      { icon: "mic", title: "Lançamento por texto e voz", text: "\"Gastei 85 reais de gasolina hoje\" vira um lançamento, sempre com confirmação." },
+      { icon: "camera", title: "Caixa de Entrada com IA", text: "Foto de nota fiscal, comprovante, áudio ou texto viram lançamentos para você confirmar." },
+      { icon: "file", title: "Relatórios e extratos", text: "Relatórios por período e importação de extratos bancários com conciliação." },
       { icon: "sparkles", title: "Inteligência Innovai", text: "Insights, resumos e um assistente que responde com base nos seus números." },
       { icon: "building", title: "Gestão empresarial", text: "Contas a pagar e receber, fluxo de caixa, fechamento de caixa, clientes e fornecedores." },
-      { icon: "users", title: "Compartilhamento", text: "Convide pessoas para um ambiente, com perfis de permissão." },
-      { icon: "lock", title: "Segurança", text: "Dados isolados por ambiente e documentos em armazenamento privado." },
-      { icon: "smartphone", title: "Instalável no celular", text: "Funciona no navegador e pode ser instalado como aplicativo (PWA)." },
+      { icon: "users", title: "Compartilhamento", text: "Use em família ou com a equipe, com perfis de permissão." },
+      { icon: "lock", title: "Segurança e LGPD", text: "Dados isolados por ambiente, documentos em armazenamento privado e exclusão de conta quando quiser." },
+      { icon: "smartphone", title: "Instalável no celular", text: "Funciona no navegador, pode ser instalado como aplicativo e tem guia com vídeos." },
     ],
-    stepsTitle: "Do registro à decisão",
+    stepsTitle: "Do cadastro à decisão",
     steps: [
-      { title: "Crie seu ambiente", text: "Pessoal, empresarial ou os dois — cada um com seus dados." },
-      { title: "Registre do jeito mais fácil", text: "Digitando, por voz ou com a foto da nota." },
+      { title: "Crie sua conta grátis", text: "Em minutos, sem cartão de crédito." },
+      { title: "Registre do jeito mais fácil", text: "Digitando, por áudio ou com a foto da nota." },
       { title: "Confirme as sugestões", text: "A IA sugere; nada é gravado sem a sua confirmação." },
-      { title: "Acompanhe e planeje", text: "Dashboard, alertas e relatórios mostram o caminho." },
+      { title: "Acompanhe e planeje", text: "Painel, contas do mês e relatórios mostram o caminho." },
     ],
     demoNote: "Valores e telas desta página são ilustrativos.",
     faq: [
+      { q: "Quanto custa?", a: "Há um plano gratuito para sempre. O Premium pessoal custa R$ 9,90/mês no preço de fundador (R$ 14,90 no preço normal) e os planos para empresas começam em R$ 29,90/mês. Também há opção anual, em até 12x no cartão." },
+      { q: "Posso testar antes de pagar?", a: "Sim. Você testa os recursos pagos por 7 dias, sem cadastrar cartão. Depois escolhe se quer assinar ou continuar no plano grátis." },
+      { q: "Como pago?", a: "Com Pix ou cartão, pelo Mercado Pago. Não há renovação automática: você renova quando quiser." },
+      { q: "E se eu não gostar?", a: "Você pode pedir reembolso em até 7 dias após o pagamento. Se o plano vencer, seus dados não são apagados: o app volta ao plano grátis." },
       { q: "Serve para pessoa física e para empresa?", a: "Sim. Você pode ter um ambiente pessoal e um empresarial, com dados totalmente separados." },
       { q: "A inteligência artificial grava dados sozinha?", a: "Não. A IA interpreta e sugere; os lançamentos só são salvos depois que você confirma. Os cálculos financeiros seguem regras fixas e testadas." },
-      { q: "Preciso instalar alguma coisa?", a: "Não. O Finance funciona no navegador e pode ser instalado na tela inicial do celular." },
-      { q: "Quanto custa?", a: "O Finance está em fase de acesso antecipado. Os planos (Gratuito, Premium e Empresarial) serão divulgados aqui quando os valores estiverem definidos." },
-      { q: "Ele se conecta ao meu banco?", a: "Ainda não. Hoje os registros são feitos por você — de forma manual, por voz, texto ou foto da nota." },
+      { q: "Ele se conecta ao meu banco?", a: "Ainda não há conexão automática com bancos. Você registra por foto, áudio ou texto e pode importar extratos para conciliar." },
     ],
     plans: {
       title: "Planos",
-      note: "Os planos estão em definição. Durante o acesso antecipado, você pode criar sua conta e conhecer o aplicativo.",
+      heading: "Comece grátis. Assine quando fizer sentido.",
+      note: "Preço de Fundador: valor especial travado enquanto você mantiver o plano, por tempo limitado. Teste 7 dias grátis, sem cartão. Pix ou cartão, sem renovação automática.",
       items: [
-        // Preencha `price` e `highlights` quando a estratégia comercial estiver definida.
-        { name: "Gratuito", audience: "Para começar a organizar a vida financeira pessoal.", price: null, highlights: [] },
-        { name: "Premium", audience: "Para quem quer mais automação e inteligência no dia a dia.", price: null, highlights: [], featured: true },
-        { name: "Empresarial", audience: "Para MEI e pequenas empresas que precisam de controle e caixa.", price: null, highlights: [] },
+        { group: "Para você", name: "Pessoal Gratuito", audience: "Para começar a organizar suas finanças.", price: "R$ 0", highlights: ["Lançamentos, categorias e painel", "Planejamento e orçamento do mês", "Até 3 contas e 2 metas"], cta: { label: "Começar grátis", href: `${FINANCE_URL}/cadastro`, id: "finance_plano_gratis", external: true } },
+        { group: "Para você", name: "Pessoal Premium", audience: "IA, cartões, relatórios e contas ilimitadas.", price: "R$ 9,90", period: "/mês", oldPrice: "R$ 14,90", priceNote: "ou R$ 99,00/ano, em até 12x", highlights: ["Contas e metas sem limite", "Caixa de Entrada com IA: foto, áudio e texto", "Cartões, faturas e parcelas", "Relatórios avançados e extratos", "Compartilhar com a família"], featured: true, cta: { label: "Testar 7 dias grátis", href: `${FINANCE_URL}/cadastro`, id: "finance_plano_premium", external: true } },
+        { group: "Para empresas", name: "Empresas Inicial", audience: "Para MEI e autônomos.", price: "R$ 29,90", period: "/mês", oldPrice: "R$ 39,90", priceNote: "ou R$ 299,00/ano, em até 12x", highlights: ["Contas a pagar e a receber", "Fluxo de caixa", "Contas do mês da empresa", "Até 2 usuários"], cta: { label: "Testar 7 dias grátis", href: `${FINANCE_URL}/cadastro`, id: "finance_plano_empresas_inicial", external: true } },
+        { group: "Para empresas", name: "Empresas Profissional", audience: "Para pequenas empresas com equipe.", price: "R$ 59,90", period: "/mês", oldPrice: "R$ 79,90", priceNote: "ou R$ 599,00/ano, em até 12x", highlights: ["Tudo do Inicial", "Caixa de Entrada com IA", "Projeções e relatórios avançados", "Fechamento de caixa e documentos", "Até 10 usuários"], featured: true, cta: { label: "Testar 7 dias grátis", href: `${FINANCE_URL}/cadastro`, id: "finance_plano_empresas_pro", external: true } },
       ],
+      link: { label: "Ver detalhes na página de preços", href: `${FINANCE_URL}/precos`, id: "finance_precos", external: true },
     },
     ctas: {
-      primary: { label: "Comece a organizar suas finanças", href: `${FINANCE_URL}/cadastro`, id: "finance_cadastro", external: true },
-      secondary: { label: "Acessar o aplicativo", href: FINANCE_URL, id: "finance_app", external: true },
+      primary: { label: "Testar 7 dias grátis", href: `${FINANCE_URL}/cadastro`, id: "finance_cadastro", external: true },
+      secondary: { label: "Ver planos e preços", href: "#planos", id: "finance_ver_planos" },
     },
     whatsapp: {
-      label: "Quero conhecer os planos",
-      message: "Olá, Innovai! Vim pelo site e quero conhecer os planos do Innovai Finance.",
-    },
-    form: {
-      kind: "finance",
-      title: "Receba novidades e condições de lançamento",
-      text: "Cadastre-se para ser avisado quando os planos forem lançados.",
+      label: "Tirar dúvidas no WhatsApp",
+      message: "Olá, Innovai! Vim pelo site e tenho dúvidas sobre o Innovai Finance.",
     },
     seo: {
-      title: "Innovai Finance | Aplicativo de controle financeiro com inteligência artificial",
+      title: "Innovai Finance | Aplicativo de controle financeiro com IA, a partir de R$ 0",
       description:
-        "Aplicativo de gestão financeira pessoal e empresarial: contas, cartões, planejamento, metas, relatórios e leitura de notas fiscais por foto com IA.",
+        "Controle financeiro pessoal e empresarial com IA: contas, cartões, contas do mês, metas e leitura de notas por foto. Plano grátis e Premium com 7 dias de teste.",
       keywords: ["aplicativo de controle financeiro", "gestão financeira com inteligência artificial", "controle financeiro empresa"],
     },
   },

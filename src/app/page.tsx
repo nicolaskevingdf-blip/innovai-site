@@ -19,6 +19,17 @@ export default function Home() {
         <div className="streak absolute -right-48 -top-10 h-[520px] w-[900px] opacity-60" aria-hidden />
         <div className="container-x relative grid grid-cols-1 items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pb-24 lg:pt-20">
           <div>
+            <Link
+              href="/solucoes/innovai-finance"
+              data-track="cta_click"
+              data-track-label="hero_aviso_finance"
+              data-track-product="innovai-finance"
+              className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-lime/40 bg-lime/[0.08] py-1.5 pl-1.5 pr-4 text-xs font-medium text-white transition-colors hover:border-lime"
+            >
+              <span className="shrink-0 rounded-full bg-lime px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-black">Novo</span>
+              <span className="truncate">Innovai Finance já disponível · 7 dias grátis</span>
+              <ArrowRight className="size-3.5 shrink-0 text-lime" aria-hidden />
+            </Link>
             <p className="eyebrow">Innovai Soluções · Tecnologia para pessoas e empresas</p>
             <h1 className="mt-5 text-balance text-[2.35rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-[3.4rem] lg:text-[3.85rem]">
               Inteligência e tecnologia para <span className="text-lime">simplificar</span> o seu dia a dia.
@@ -168,13 +179,16 @@ function Showcase({ p, flip }: { p: Product; flip: boolean }) {
               </li>
             ))}
           </ul>
+          {p.price && <p className="mt-6 text-sm font-semibold text-white">{p.price.label}{p.price.note && <span className="ml-2 text-xs font-normal text-mute">{p.price.note}</span>}</p>}
           <p className="mt-6 text-xs text-dim">
             <span className="font-semibold text-white/70">Para:</span> {p.audience.slice(0, 6).join(" · ")}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href={productPath(p)} product={p.slug} trackLabel={`home_conhecer_${p.slug}`}>Conhecer {p.shortName}</Button>
             {p.externalUrl ? (
-              <Button href={p.externalUrl} variant="secondary" track="external_app_click" product={p.slug}>Acessar o aplicativo</Button>
+              p.ctas.primary.external
+                ? <Button href={p.ctas.primary.href} variant="secondary" track="external_app_click" product={p.slug} trackLabel={`home_${p.ctas.primary.id}`}>{p.ctas.primary.label}</Button>
+                : <Button href={p.externalUrl} variant="secondary" track="external_app_click" product={p.slug}>Acessar o aplicativo</Button>
             ) : (
               <ContactButton label={p.whatsapp.label} message={p.whatsapp.message} origin={p.slug} assunto={p.shortName} />
             )}

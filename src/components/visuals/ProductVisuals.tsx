@@ -61,7 +61,7 @@ function FinanceScreen() {
     <div className="flex h-full flex-col gap-3 px-4 pb-4 text-white">
       <div className="flex items-center justify-between">
         <span className="text-[0.65rem] text-white/50">Ambiente pessoal</span>
-        <span className="rounded-full bg-lime/15 px-2 py-0.5 text-[0.55rem] font-semibold text-lime">Novembro</span>
+        <span className="rounded-full bg-lime/15 px-2 py-0.5 text-[0.55rem] font-semibold text-lime">Este mês</span>
       </div>
       <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-3">
         <p className="text-[0.6rem] text-white/50">Saldo disponível estimado</p>

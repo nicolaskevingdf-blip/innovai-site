@@ -147,25 +147,48 @@ export function ProductPage({ p }: { p: Product }) {
 
       {/* PLANOS */}
       {p.plans && (
-        <section className="border-t border-line" aria-labelledby="planos">
+        <section id="planos" className="border-t border-line" aria-labelledby="planos-titulo">
           <div className="container-x py-20 sm:py-24">
-            <SectionHeader id="planos" eyebrow={p.plans.title} title="Um plano para cada momento" text={p.plans.note} />
-            <ul className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <SectionHeader id="planos-titulo" eyebrow={p.plans.title} title={p.plans.heading ?? "Um plano para cada momento"} text={p.plans.note} />
+            <ul className={`mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 ${p.plans.items.length >= 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
               {p.plans.items.map((plan) => (
-                <li key={plan.name} className={`relative flex flex-col rounded-[1.25rem] border p-7 ${plan.featured ? "border-lime/50 bg-lime/[0.04]" : "border-line bg-white/[0.02]"}`}>
-                  <p className="text-lg font-semibold text-white">{plan.name}</p>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-mute">{plan.audience}</p>
-                  <p className="mt-6 text-2xl font-semibold text-white">{plan.price ?? <span className="text-base font-medium text-white/60">Valores em definição</span>}</p>
+                <li key={plan.name} className={`relative flex flex-col rounded-[1.25rem] border p-6 ${plan.featured ? "border-lime/50 bg-lime/[0.04]" : "border-line bg-white/[0.02]"}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    {plan.group && <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-dim">{plan.group}</span>}
+                    {plan.featured && <span className="rounded-full bg-lime/15 px-2.5 py-0.5 text-[0.68rem] font-semibold text-lime">Recomendado</span>}
+                  </div>
+                  <p className="mt-3 text-lg font-semibold text-white">{plan.name}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-mute">{plan.audience}</p>
+                  <div className="mt-5">
+                    {plan.price ? (
+                      <p className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="text-3xl font-semibold tracking-tight text-white">{plan.price}</span>
+                        {plan.period && <span className="text-sm text-mute">{plan.period}</span>}
+                        {plan.oldPrice && <span className="text-sm text-dim line-through">{plan.oldPrice}</span>}
+                      </p>
+                    ) : (
+                      <p className="text-base font-medium text-white/60">Valores em definição</p>
+                    )}
+                    {plan.priceNote && <p className="mt-1 text-xs text-mute">{plan.priceNote}</p>}
+                  </div>
                   {plan.highlights.length > 0 && (
-                    <ul className="mt-5 space-y-2 text-sm text-white/80">
-                      {plan.highlights.map((h) => <li key={h} className="flex gap-2"><span className="text-lime">✓</span>{h}</li>)}
+                    <ul className="mt-5 flex-1 space-y-2 text-sm text-white/80">
+                      {plan.highlights.map((h) => <li key={h} className="flex gap-2"><span className="text-lime" aria-hidden>✓</span>{h}</li>)}
                     </ul>
+                  )}
+                  {plan.cta && (
+                    <Button href={plan.cta.href} external={plan.cta.external} variant={plan.featured ? "primary" : "secondary"} className="mt-6 w-full" product={p.slug} trackLabel={plan.cta.id} track={plan.cta.external ? "external_app_click" : "cta_click"}>
+                      {plan.cta.label}
+                    </Button>
                   )}
                 </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ContactButton label={p.whatsapp.label} message={p.whatsapp.message} origin={`${p.slug}_planos`} assunto={p.name} />
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              {p.plans.link && (
+                <Button href={p.plans.link.href} external={p.plans.link.external} variant="ghost" product={p.slug} trackLabel={p.plans.link.id} track="external_app_click">{p.plans.link.label}</Button>
+              )}
+              <ContactButton label={p.whatsapp.label} message={p.whatsapp.message} origin={`${p.slug}_planos`} assunto={p.name} variant="link" />
             </div>
           </div>
         </section>
