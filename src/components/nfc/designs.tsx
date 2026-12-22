@@ -156,135 +156,177 @@ function Plaque({ children, w = 300, h = 450, bg, border = "rgba(255,255,255,.14
 
 
 /** Props comuns das peças: `blank` desenha só o material (verso sem impressão). */
-export type FaceProps = { stand?: boolean; blank?: boolean };
+export type FaceProps = { stand?: boolean; blank?: boolean; /** Altura ÷ largura da medida escolhida. */ ratio?: number };
 
 /* ════════════════════════════ AS PEÇAS ════════════════════════════ */
 
-/* 01 · Placa de avaliação Google */
-export function PlacaGoogle({ stand = true, blank = false }: FaceProps = {}) {
+/* Arte das placas que se adapta à medida: mais quadrada no 10 × 10, mais alta no 10 × 15. */
+type PlaqueArt = {
+  bg: string;
+  border?: string;
+  ink?: "light" | "dark";
+  accent: string;
+  stripe?: ReactNode;
+  /** Ícone/marca grande (formatos altos). */
+  icon: ReactNode;
+  /** Ícone/marca pequeno (formato quadrado). */
+  iconSmall: ReactNode;
+  title: ReactNode;
+  /** Título em uma linha para o formato quadrado. */
+  titleShort: ReactNode;
+  subtitle?: ReactNode;
+  footer?: ReactNode;
+};
+
+const W = 300;
+
+function StdPlaque({ art, stand = true, blank = false, ratio = 1.5 }: FaceProps & { art: PlaqueArt }) {
+  const h = Math.round(W * ratio);
+  const sq = ratio < 1.2;
+  const mid = !sq && ratio < 1.45;
+  const dark = art.ink === "dark";
+  const ink = dark ? "text-black" : "text-white";
+  const sub = dark ? "text-black/60" : "text-white/65";
   return (
-    <Plaque stand={stand} blank={blank} bg="linear-gradient(180deg,#151515 0%,#070707 100%)">
-      <div className="flex h-1.5 w-full" aria-hidden>{["#4285F4", "#EA4335", "#FBBC05", "#34A853"].map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</div>
-      <div className="flex flex-1 flex-col px-6 pb-5 pt-6 text-center">
-        <div className="flex justify-center"><GoogleWord size={38} /></div>
-        <div className="mt-2 flex justify-center"><GoldStars size={20} /></div>
-        <p className="mt-4 text-[23px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white">Gostou?<br />Avalie a gente!</p>
-        <p className="mt-2 text-[11.5px] font-medium text-white/60">Leva menos de 30 segundos</p>
-        <div className="mt-6"><TapQr accent="#34A853" /></div>
-        <Footer />
+    <Plaque w={W} h={h} stand={stand} blank={blank} bg={art.bg} border={art.border}>
+      {art.stripe}
+      <div className={`flex flex-1 flex-col text-center ${sq ? "px-5 pb-4 pt-4" : "px-6 pb-5 pt-6"}`}>
+        {sq ? (
+          <div className="flex items-center justify-center gap-3">
+            <span className="shrink-0">{art.iconSmall}</span>
+            <p className={`text-left text-[17px] font-extrabold leading-[1.08] tracking-[-0.02em] ${ink}`}>{art.titleShort}</p>
+          </div>
+        ) : (
+          <>
+            <div className="flex justify-center">{art.icon}</div>
+            <p className={`${mid ? "mt-3 text-[21px]" : "mt-4 text-[23px]"} font-extrabold leading-[1.08] tracking-[-0.02em] ${ink}`}>{art.title}</p>
+            {art.subtitle && <div className={`mt-2 text-[11.5px] font-semibold ${sub}`}>{art.subtitle}</div>}
+          </>
+        )}
+        <div className="flex flex-1 items-center py-3">
+          <div className="w-full"><TapQr accent={art.accent} qr={sq ? 98 : mid ? 106 : 116} /></div>
+        </div>
+        {art.footer ?? <Footer tone={dark ? "dark" : "light"} />}
       </div>
     </Plaque>
   );
+}
+
+const googleStripe = <div className="flex h-1.5 w-full shrink-0" aria-hidden>{["#4285F4", "#EA4335", "#FBBC05", "#34A853"].map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</div>;
+
+const IgGlyph = ({ s = 58 }: { s?: number }) => (
+  <span className="grid place-items-center border-white" style={{ width: s, height: s, borderRadius: s * 0.31, borderWidth: s * 0.052 }}>
+    <span className="relative block rounded-full border-white" style={{ width: s * 0.41, height: s * 0.41, borderWidth: s * 0.052 }}>
+      <span className="absolute rounded-full bg-white" style={{ width: s * 0.1, height: s * 0.1, right: -s * 0.19, top: -s * 0.19 }} />
+    </span>
+  </span>
+);
+const WaGlyph = ({ s = 56 }: { s?: number }) => (
+  <svg viewBox="0 0 24 24" style={{ width: s, height: s }} fill="#fff" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" /></svg>
+);
+const TripDots = ({ s = 18 }: { s?: number }) => <span className="flex justify-center gap-1.5" aria-hidden>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="rounded-full bg-black" style={{ width: s, height: s }} />)}</span>;
+const Cutlery = ({ s = 26 }: { s?: number }) => (
+  <svg viewBox="0 0 24 24" style={{ width: s, height: s }} fill="none" stroke="#f5c26b" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2.5 5-2 8h2v10" /></svg>
+);
+
+/* 01 · Placa de avaliação Google */
+export function PlacaGoogle(p: FaceProps = {}) {
+  return <StdPlaque {...p} art={{
+    bg: "linear-gradient(180deg,#151515 0%,#070707 100%)", accent: "#34A853", stripe: googleStripe,
+    icon: <div className="flex flex-col items-center gap-2"><GoogleWord size={38} /><GoldStars size={20} /></div>,
+    iconSmall: <div className="flex flex-col items-center gap-1"><GoogleWord size={24} /><GoldStars size={11} gap={2} /></div>,
+    title: <>Gostou?<br />Avalie a gente!</>, titleShort: <>Gostou?<br />Avalie a gente!</>,
+    subtitle: "Leva menos de 30 segundos",
+  }} />;
 }
 
 /* 02 · Placa de Instagram */
-export function PlacaInstagram({ stand = true, blank = false }: FaceProps = {}) {
-  return (
-    <Plaque stand={stand} blank={blank} bg="radial-gradient(120% 90% at 0% 100%, #feda75 0%, #fa7e1e 22%, #d62976 48%, #962fbf 74%, #4f5bd5 100%)" border="rgba(255,255,255,.25)">
-      <div className="flex flex-1 flex-col px-6 pb-5 pt-7 text-center">
-        <div className="mx-auto grid size-[58px] place-items-center rounded-[18px] border-[3px] border-white">
-          <span className="relative block size-[24px] rounded-full border-[3px] border-white"><span className="absolute -right-[11px] -top-[11px] size-[6px] rounded-full bg-white" /></span>
-        </div>
-        <p className="mt-4 text-[23px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white">Siga a gente<br />no Instagram</p>
-        <span className="mx-auto mt-3 rounded-full bg-white/20 px-3.5 py-1 text-[13px] font-bold text-white backdrop-blur">@seunegocio</span>
-        <div className="mt-6"><TapQr accent="#d62976" /></div>
-        <Footer />
-      </div>
-    </Plaque>
-  );
+export function PlacaInstagram(p: FaceProps = {}) {
+  return <StdPlaque {...p} art={{
+    bg: "radial-gradient(120% 90% at 0% 100%, #feda75 0%, #fa7e1e 22%, #d62976 48%, #962fbf 74%, #4f5bd5 100%)", border: "rgba(255,255,255,.25)", accent: "#d62976",
+    icon: <IgGlyph />, iconSmall: <IgGlyph s={40} />,
+    title: <>Siga a gente<br />no Instagram</>, titleShort: <>Siga a gente<br />no Instagram</>,
+    subtitle: <span className="inline-block rounded-full bg-white/20 px-3.5 py-1 text-[13px] font-bold text-white">@seunegocio</span>,
+  }} />;
 }
 
 /* 03 · Placa de WhatsApp */
-export function PlacaWhatsapp({ stand = true, blank = false }: FaceProps = {}) {
-  return (
-    <Plaque stand={stand} blank={blank} bg="linear-gradient(160deg,#2fe27a 0%,#13a650 55%,#0b7d3b 100%)" border="rgba(255,255,255,.25)">
-      <div className="flex flex-1 flex-col px-6 pb-5 pt-7 text-center">
-        <svg viewBox="0 0 24 24" className="mx-auto size-[56px]" fill="#fff" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z" /></svg>
-        <p className="mt-4 text-[23px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white">Fale com a gente<br />no WhatsApp</p>
-        <p className="mt-2 text-[11.5px] font-semibold text-white/85">Pedidos, dúvidas e orçamentos</p>
-        <div className="mt-6"><TapQr accent="#13a650" /></div>
-        <Footer />
-      </div>
-    </Plaque>
-  );
-}
-
-/* 04 · Placa híbrida Google + Instagram */
-export function PlacaHibrida({ stand = true, blank = false }: FaceProps = {}) {
-  return (
-    <Plaque stand={stand} blank={blank} bg="linear-gradient(180deg,#151515 0%,#070707 100%)">
-      <div className="flex h-1.5 w-full" aria-hidden>
-        <span className="flex-1" style={{ background: "linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853)" }} />
-        <span className="flex-1" style={{ background: "linear-gradient(90deg,#fa7e1e,#d62976,#962fbf)" }} />
-      </div>
-      <div className="flex flex-1 flex-col px-6 pb-5 pt-6 text-center">
-        <p className="text-[22px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white">Avalie e siga<br />o nosso trabalho</p>
-        <div className="mt-4 flex items-center justify-center gap-2 rounded-full bg-white px-3 py-2">
-          <TapIcon size={26} accent="#34A853" />
-          <p className="text-left text-[11px] font-extrabold uppercase leading-tight text-[#0b0b0b]">Aproxime o celular<br /><span className="font-semibold normal-case text-black/55">abre a avaliação no Google</span></p>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-2.5">
-          {[{ t: "Avalie", sub: <GoogleWord size={17} />, }, { t: "Siga", sub: <span className="text-[15px] font-bold text-white">Instagram</span> }].map((c, i) => (
-            <div key={i} className="flex flex-col items-center gap-2 rounded-[16px] border border-white/14 bg-white/[0.05] p-3">
-              <Qr size={86} pad={5} radius={9} />
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-white/70">{c.t} no</p>
-              {c.sub}
-            </div>
-          ))}
-        </div>
-        <Footer />
-      </div>
-    </Plaque>
-  );
+export function PlacaWhatsapp(p: FaceProps = {}) {
+  return <StdPlaque {...p} art={{
+    bg: "linear-gradient(160deg,#2fe27a 0%,#13a650 55%,#0b7d3b 100%)", border: "rgba(255,255,255,.25)", accent: "#13a650",
+    icon: <WaGlyph />, iconSmall: <WaGlyph s={40} />,
+    title: <>Fale com a gente<br />no WhatsApp</>, titleShort: <>Fale com a gente<br />no WhatsApp</>,
+    subtitle: <span className="text-white/85">Pedidos, dúvidas e orçamentos</span>,
+  }} />;
 }
 
 /* 05 · Placa Tripadvisor */
-export function PlacaTripadvisor({ stand = true, blank = false }: FaceProps = {}) {
-  return (
-    <Plaque stand={stand} blank={blank} bg="linear-gradient(180deg,#34e0a1 0%,#22c587 100%)" border="rgba(0,0,0,.12)">
-      <div className="flex flex-1 flex-col px-6 pb-5 pt-7 text-center">
-        <p className="text-[13px] font-extrabold uppercase tracking-[0.22em] text-black/70">Tripadvisor</p>
-        <div className="mt-3 flex justify-center gap-1.5" aria-hidden>{[0, 1, 2, 3, 4].map((i) => <span key={i} className="size-[18px] rounded-full border-[3px] border-black bg-black" />)}</div>
-        <p className="mt-4 text-[23px] font-extrabold leading-[1.08] tracking-[-0.02em] text-black">Como foi<br />sua experiência?</p>
-        <p className="mt-2 text-[11.5px] font-semibold text-black/60">Sua avaliação ajuda outros viajantes</p>
-        <div className="mt-6"><TapQr accent="#0b0b0b" /></div>
-        <Footer tone="dark" />
-      </div>
-    </Plaque>
-  );
+export function PlacaTripadvisor(p: FaceProps = {}) {
+  return <StdPlaque {...p} art={{
+    bg: "linear-gradient(180deg,#34e0a1 0%,#22c587 100%)", border: "rgba(0,0,0,.12)", ink: "dark", accent: "#0b0b0b",
+    icon: <div className="flex flex-col items-center gap-3"><p className="text-[13px] font-extrabold uppercase tracking-[0.22em] text-black/70">Tripadvisor</p><TripDots /></div>,
+    iconSmall: <div className="flex flex-col items-center gap-1.5"><p className="text-[8.5px] font-extrabold uppercase tracking-[0.18em] text-black/70">Tripadvisor</p><TripDots s={10} /></div>,
+    title: <>Como foi<br />sua experiência?</>, titleShort: <>Como foi sua<br />experiência?</>,
+    subtitle: "Sua avaliação ajuda outros viajantes",
+  }} />;
 }
 
 /* 06 · Placa personalizada (exemplo com cores do cliente) */
-export function PlacaPersonalizada({ stand = true, blank = false }: FaceProps = {}) {
-  return (
-    <Plaque stand={stand} blank={blank} bg="linear-gradient(170deg,#1b2a4a 0%,#0c1426 100%)">
-      <div className="flex flex-1 flex-col px-6 pb-5 pt-7 text-center">
-        <div className="mx-auto"><ClientLogo w={120} h={48} label="LOGO DO CLIENTE" /></div>
-        <p className="mt-5 text-[23px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white">Sua mensagem<br />em destaque</p>
-        <p className="mt-2 text-[11.5px] font-medium text-white/60">Site, cardápio, Pix, Wi-Fi ou promoção</p>
-        <div className="mt-6"><TapQr accent="#f5b942" /></div>
-        <div className="mt-auto flex items-center justify-between pt-3" style={{ borderTop: "1px solid rgba(255,255,255,.12)" }}>
-          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45">Sua identidade</span>
-          <span style={{ opacity: 0.75 }}><InnovaiMark size={8.5} /></span>
-        </div>
+export function PlacaPersonalizada(p: FaceProps = {}) {
+  return <StdPlaque {...p} art={{
+    bg: "linear-gradient(170deg,#1b2a4a 0%,#0c1426 100%)", accent: "#f5b942",
+    icon: <ClientLogo w={120} h={48} label="LOGO DO CLIENTE" />, iconSmall: <ClientLogo w={74} h={40} label="SUA LOGO" />,
+    title: <>Sua mensagem<br />em destaque</>, titleShort: <>Sua mensagem<br />em destaque</>,
+    subtitle: <span className="font-medium">Site, cardápio, Pix, Wi-Fi ou promoção</span>,
+    footer: (
+      <div className="flex items-center justify-between pt-3" style={{ borderTop: "1px solid rgba(255,255,255,.12)" }}>
+        <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45">Sua identidade</span>
+        <span style={{ opacity: 0.75 }}><InnovaiMark size={8.5} /></span>
       </div>
-    </Plaque>
-  );
+    ),
+  }} />;
 }
 
-/* 07 · Placa quadrada de mesa: cardápio digital (10 × 10 cm) */
-export function PlacaCardapio({ stand = true, blank = false }: FaceProps = {}) {
+/* 07 · Placa de mesa: cardápio digital */
+export function PlacaCardapio(p: FaceProps = {}) {
+  const mesa = <span className="inline-block rounded-full border border-[#f5c26b]/60 px-3 py-0.5 text-[11px] font-extrabold tracking-[0.18em] text-[#f5c26b]">MESA 12</span>;
+  return <StdPlaque {...p} art={{
+    bg: "linear-gradient(180deg,#2b2016 0%,#120d08 100%)", border: "rgba(245,194,107,.3)", accent: "#c8902f",
+    icon: <div className="flex items-center gap-2"><span className="h-px w-8 bg-[#f5c26b]/50" /><Cutlery /><span className="h-px w-8 bg-[#f5c26b]/50" /></div>,
+    iconSmall: mesa,
+    title: <>Cardápio<br /><span className="text-[0.62em] font-medium italic text-[#f5c26b]">digital</span></>,
+    titleShort: <>Cardápio<br /><span className="text-[0.75em] font-medium italic text-[#f5c26b]">digital</span></>,
+    subtitle: mesa,
+  }} />;
+}
+
+/* 04 · Placa híbrida Google + Instagram */
+export function PlacaHibrida({ stand = true, blank = false, ratio = 1.5 }: FaceProps = {}) {
+  const h = Math.round(W * ratio), sq = ratio < 1.2, mid = !sq && ratio < 1.45;
+  const qr = sq ? 72 : mid ? 80 : 86;
   return (
-    <Plaque stand={stand} blank={blank} w={300} h={300} bg="linear-gradient(180deg,#2b2016 0%,#120d08 100%)" border="rgba(245,194,107,.3)">
-      <div className="flex flex-1 flex-col px-5 pb-4 pt-5 text-center">
-        <div className="flex items-center justify-between">
-          <div className="text-left">
-            <p className="text-[22px] font-extrabold leading-none tracking-[-0.02em] text-white">Cardápio</p>
-            <p className="text-[13px] font-medium italic leading-tight text-[#f5c26b]">digital</p>
-          </div>
-          <span className="rounded-full border border-[#f5c26b]/60 px-3 py-1 text-[11px] font-extrabold tracking-[0.18em] text-[#f5c26b]">MESA 12</span>
+    <Plaque w={W} h={h} stand={stand} blank={blank} bg="linear-gradient(180deg,#151515 0%,#070707 100%)">
+      <div className="flex h-1.5 w-full shrink-0" aria-hidden>
+        <span className="flex-1" style={{ background: "linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853)" }} />
+        <span className="flex-1" style={{ background: "linear-gradient(90deg,#fa7e1e,#d62976,#962fbf)" }} />
+      </div>
+      <div className={`flex flex-1 flex-col text-center ${sq ? "px-5 pb-4 pt-3" : "px-6 pb-5 pt-6"}`}>
+        <p className={`${sq ? "text-[16px]" : mid ? "text-[20px]" : "text-[22px]"} font-extrabold leading-[1.08] tracking-[-0.02em] text-white`}>{sq ? "Avalie e siga o nosso trabalho" : <>Avalie e siga<br />o nosso trabalho</>}</p>
+        <div className={`${sq ? "mt-2 py-1.5" : "mt-4 py-2"} flex items-center justify-center gap-2 rounded-full bg-white px-3`}>
+          <TapIcon size={sq ? 20 : 26} accent="#34A853" />
+          <p className="text-left text-[11px] font-extrabold uppercase leading-tight text-[#0b0b0b]">Aproxime o celular<br /><span className="font-semibold normal-case text-black/55">abre a avaliação no Google</span></p>
         </div>
-        <div className="mt-3"><TapQr accent="#c8902f" qr={98} /></div>
+        <div className="flex flex-1 items-center py-2.5">
+          <div className="grid w-full grid-cols-2 gap-2.5">
+            {[{ t: "Avalie no", sub: <GoogleWord size={15} /> }, { t: "Siga no", sub: <span className="text-[13px] font-bold text-white">Instagram</span> }].map((c, i) => (
+              <div key={i} className={`flex flex-col items-center gap-1 rounded-[16px] border border-white/14 bg-white/[0.05] ${sq ? "p-2" : "p-3"}`}>
+                <Qr size={qr} pad={5} radius={9} />
+                <p className="text-[9.5px] font-extrabold uppercase tracking-[0.06em] text-white/70">{c.t}</p>
+                {c.sub}
+              </div>
+            ))}
+          </div>
+        </div>
         <Footer />
       </div>
     </Plaque>

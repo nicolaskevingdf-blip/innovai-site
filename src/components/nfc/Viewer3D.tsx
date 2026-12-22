@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Hand, RotateCcw, X } from "lucide-react";
+import { parseSize } from "./size";
 
 type Props = {
   /** O que aparece no site (miniatura). Clicar abre o visualizador. */
   children: ReactNode;
   front: ReactNode;
   back: ReactNode;
-  /** Frente/verso na outra forma (com base x colada), trocados conforme o tamanho escolhido. */
-  frontAlt?: ReactNode;
-  backAlt?: ReactNode;
+  /** Arte de frente/verso para cada medida (a peça muda de formato conforme o tamanho). */
+  faces?: Record<string, { front: ReactNode; back: ReactNode }>;
   /** Tamanho que fica de pé, com base. */
   standSize?: string;
   title: string;
@@ -24,7 +24,7 @@ type Props = {
  * Visualizador 3D em tela cheia: arraste com o mouse ou o dedo para girar 360°.
  * Solte com força e a peça continua girando (inércia). Duplo clique volta à frente.
  */
-export function Viewer3D({ children, front, back, frontAlt, backAlt, standSize, title, sizes = [], className = "" }: Props) {
+export function Viewer3D({ children, front, back, faces, standSize, title, sizes = [], className = "" }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -34,20 +34,11 @@ export function Viewer3D({ children, front, back, frontAlt, backAlt, standSize, 
           <Hand className="size-3" aria-hidden /> Girar em 3D
         </span>
       </button>
-      {open && <Stage front={front} back={back} frontAlt={frontAlt} backAlt={backAlt} standSize={standSize} title={title} sizes={sizes} onClose={() => setOpen(false)} />}
+      {open && <Stage front={front} back={back} faces={faces} standSize={standSize} title={title} sizes={sizes} onClose={() => setOpen(false)} />}
     </>
   );
 }
 
-
-/** Lê "10 × 15 cm" / "Ø 5 cm" → [largura, altura] em cm. */
-export function parseSize(s: string): [number, number] | null {
-  const n = (x: string) => parseFloat(x.replace(",", "."));
-  const r = s.match(/Ø\s*([\d,]+)/);
-  if (r) return [n(r[1]), n(r[1])];
-  const m = s.match(/([\d,]+)\s*×\s*([\d,]+)/);
-  return m ? [n(m[1]), n(m[2])] : null;
-}
 
 /** Desenho em escala: a peça escolhida ao lado de um celular (7 × 15 cm). */
 export function SizeCompare({ size }: { size: string }) {
@@ -66,10 +57,9 @@ export function SizeCompare({ size }: { size: string }) {
   );
 }
 
-function Stage({ front, back, frontAlt, backAlt, standSize, title, sizes, onClose }: { front: ReactNode; back: ReactNode; frontAlt?: ReactNode; backAlt?: ReactNode; standSize?: string; title: string; sizes: string[]; onClose: () => void }) {
+function Stage({ front, back, faces, standSize, title, sizes, onClose }: { front: ReactNode; back: ReactNode; faces?: Record<string, { front: ReactNode; back: ReactNode }>; standSize?: string; title: string; sizes: string[]; onClose: () => void }) {
   const [size, setSize] = useState(sizes[0] ?? "");
-  // A primeira medida usa front/back; trocar entre "de pé" e "colada" usa a forma alternativa.
-  const alt = !!frontAlt && !!standSize && (size === standSize) !== (sizes[0] === standSize);
+  const face = faces?.[size] ?? { front, back };
   const glued = !!standSize && size !== standSize;
   const inner = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
@@ -92,13 +82,21 @@ function Stage({ front, back, frontAlt, backAlt, standSize, title, sizes, onClos
       const el = frontRef.current, st = stageRef.current;
       if (!el || !st) return;
       const w = el.offsetWidth, h = el.offsetHeight;
-      setScale(Math.min((st.clientWidth * 0.84) / w, (st.clientHeight * 0.8) / h, 2.4));
+      const dims = sizes.map(parseSize).filter((d): d is [number, number] => !!d);
+      const cur = parseSize(size);
+      if (cur && dims.length > 1) {
+        // px por cm comum a todas as medidas → cada tamanho aparece na proporção real.
+        const k = Math.min(...dims.map(([dw, dh]) => Math.min((st.clientWidth * 0.84) / dw, (st.clientHeight * 0.72) / dh)));
+        setScale(Math.min((k * cur[0]) / (w - 24), (st.clientWidth * 0.84) / w, (st.clientHeight * 0.85) / h));
+      } else {
+        setScale(Math.min((st.clientWidth * 0.84) / w, (st.clientHeight * 0.8) / h, 2.4));
+      }
     };
     fit();
     const ro = new ResizeObserver(fit);
     if (stageRef.current) ro.observe(stageRef.current);
     return () => ro.disconnect();
-  }, []);
+  }, [size, sizes]);
 
   // Rotação automática lenta até a pessoa tocar + inércia depois de soltar.
   useEffect(() => {
@@ -202,8 +200,8 @@ function Stage({ front, back, frontAlt, backAlt, standSize, title, sizes, onClos
       >
         <div style={{ transform: `scale(${scale})` }}>
           <div ref={inner} className="relative" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
-            <div ref={frontRef} style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>{alt ? frontAlt : front}</div>
-            <div className="absolute inset-0 flex items-start justify-center" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>{alt ? backAlt : back}</div>
+            <div ref={frontRef} style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>{face.front}</div>
+            <div className="absolute inset-0 flex items-start justify-center" style={{ transform: "rotateY(180deg)", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}>{face.back}</div>
           </div>
         </div>
         {hint && (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DE_PE, designs } from "@/components/nfc/designs";
 import { Viewer3D } from "@/components/nfc/Viewer3D";
+import { ratioOf } from "@/components/nfc/size";
 
 export const metadata: Metadata = { title: "Prévia das placas", robots: { index: false, follow: false } };
 
@@ -16,16 +17,18 @@ export default function Page() {
           return (
             <section key={id} data-design={id} className="flex flex-col items-center gap-5 overflow-hidden rounded-3xl px-2 py-8 sm:p-14" style={{ background: "radial-gradient(80% 70% at 50% 35%, #26301a 0%, #0d0d0d 70%)" }}>
               <Viewer3D
-                front={<Front stand={sizes[0] === DE_PE} />}
-                back={<Back stand={sizes[0] === DE_PE} />}
-                frontAlt={standing ? <Front stand={sizes[0] !== DE_PE} /> : undefined}
-                backAlt={standing ? <Back stand={sizes[0] !== DE_PE} /> : undefined}
+                front={<Front stand={sizes[0] === DE_PE} ratio={ratioOf(sizes[0])} />}
+                back={<Back stand={sizes[0] === DE_PE} ratio={ratioOf(sizes[0])} />}
+                faces={standing ? Object.fromEntries(sizes.map((sz) => [sz, {
+                  front: <Front stand={sz === DE_PE} ratio={ratioOf(sz)} />,
+                  back: <Back stand={sz === DE_PE} ratio={ratioOf(sz)} />,
+                }])) : undefined}
                 standSize={standing ? DE_PE : undefined}
                 title={name}
                 sizes={sizes}
                 className="flex justify-center max-sm:[zoom:0.72]"
               >
-                <div className="pb-8"><Front stand={sizes[0] === DE_PE} /></div>
+                <div className="pb-8"><Front stand={sizes[0] === DE_PE} ratio={ratioOf(sizes[0])} /></div>
               </Viewer3D>
               <div className="text-center">
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">{name}</p>
