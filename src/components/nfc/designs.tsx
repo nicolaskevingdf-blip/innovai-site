@@ -419,30 +419,25 @@ export function AdesivoVerso() {
   );
 }
 
-/* 12 · Bolinha NFC de mesa: cardápio digital (Ø 5 cm) */
+/* 12 · Bolinha NFC de mesa: cardápio digital (Ø 5 cm) — colada na mesa, só tem frente */
 export function BolinhaMesa() {
   return (
-    <div className="relative grid place-items-center rounded-full" style={{ width: 220, height: 220, background: "radial-gradient(circle at 35% 28%, #262626, #050505 75%)", boxShadow: "0 0 0 5px #A6FF00, 0 0 0 6px rgba(0,0,0,.4), 0 30px 50px -25px rgba(0,0,0,.85)" }}>
+    <div className="relative grid place-items-center rounded-full" style={{ width: 240, height: 240, background: "radial-gradient(circle at 35% 28%, #262626, #050505 75%)", boxShadow: "0 0 0 5px #A6FF00, 0 0 0 6px rgba(0,0,0,.4), 0 30px 50px -25px rgba(0,0,0,.85)" }}>
       <span className="pointer-events-none absolute inset-0 rounded-full" style={{ background: "linear-gradient(130deg, rgba(255,255,255,.18), transparent 40%)" }} aria-hidden />
       <div className="flex flex-col items-center text-center">
-        <ClientLogo w={86} h={30} />
-        <span className="mt-3"><TapIcon size={40} color="#ffffff" accent="#A6FF00" /></span>
-        <p className="mt-1 text-[15px] font-extrabold uppercase leading-none tracking-[0.04em] text-white">Aproxime</p>
-        <p className="mt-1 text-[11px] font-semibold text-[#A6FF00]">Cardápio digital</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/55">Mesa <span className="text-[15px] font-extrabold tracking-normal text-white">12</span></p>
+        <span className="mt-2"><ClientLogo w={80} h={28} /></span>
+        <span className="mt-2"><TapIcon size={34} color="#ffffff" accent="#A6FF00" /></span>
+        <p className="text-[14px] font-extrabold uppercase leading-none tracking-[0.04em] text-white">Aproxime</p>
+        <p className="mt-1 text-[10.5px] font-semibold text-[#A6FF00]">Cardápio digital</p>
       </div>
+      <span className="absolute bottom-[14px] left-1/2 -translate-x-1/2" style={{ opacity: 0.55 }}><InnovaiMark size={5.5} /></span>
     </div>
   );
 }
+/** Parte de baixo (adesiva): lisa, sem arte. */
 export function BolinhaMesaVerso() {
-  return (
-    <div className="relative grid place-items-center rounded-full" style={{ width: 220, height: 220, background: "radial-gradient(circle at 35% 28%, #1d1d1d, #050505 75%)", boxShadow: "0 0 0 5px #A6FF00, 0 30px 50px -25px rgba(0,0,0,.85)" }}>
-      <div className="flex flex-col items-center gap-2 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-white/50">Mesa</p>
-        <p className="text-[44px] font-extrabold leading-none text-white">12</p>
-        <span style={{ opacity: 0.7 }}><InnovaiMark size={7.5} /></span>
-      </div>
-    </div>
-  );
+  return <div className="rounded-full" style={{ width: 240, height: 240, background: "radial-gradient(circle at 35% 30%, #efefef, #cfcfcf)", boxShadow: "0 0 0 5px #A6FF00" }} />;
 }
 
 /* 11 · Chaveiro NFC (frente e verso, com argola) */
@@ -493,6 +488,8 @@ export type Design = {
   sizes: string[];
   Front: () => ReactNode;
   Back: () => ReactNode;
+  /** Peça colada: só a frente tem arte. */
+  frontOnly?: boolean;
 };
 
 const Back10x15 = () => <PlaqueBack />;
@@ -512,5 +509,5 @@ export const designs: Design[] = [
   { id: "09-cartao-avaliacao-google", name: "Cartão de avaliação Google", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoGoogleFrente, Back: CartaoGoogleVerso },
   { id: "10-adesivo-nfc-google", name: "Adesivo NFC de avaliação Google", sizes: ["Ø 7 cm · redondo"], Front: AdesivoGoogle, Back: AdesivoVerso },
   { id: "11-chaveiro-nfc", name: "Chaveiro NFC", sizes: ["3,5 × 5 cm"], Front: ChaveiroFrente, Back: ChaveiroVerso },
-  { id: "12-bolinha-mesa-cardapio", name: "Bolinha NFC de mesa: cardápio digital", sizes: ["Ø 5 cm · redonda"], Front: BolinhaMesa, Back: BolinhaMesaVerso },
+  { id: "12-bolinha-mesa-cardapio", name: "Bolinha NFC de mesa: cardápio digital", sizes: ["Ø 5 cm · redonda"], Front: BolinhaMesa, Back: BolinhaMesaVerso, frontOnly: true },
 ];

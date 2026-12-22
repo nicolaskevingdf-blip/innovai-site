@@ -12,6 +12,8 @@ type Props = {
   title: string;
   /** Medidas disponíveis; com mais de uma, o cliente escolhe. */
   sizes?: string[];
+  /** Peça colada: esconde o botão "Verso". */
+  frontOnly?: boolean;
   className?: string;
 };
 
@@ -19,7 +21,7 @@ type Props = {
  * Visualizador 3D em tela cheia: arraste com o mouse ou o dedo para girar 360°.
  * Solte com força e a peça continua girando (inércia). Duplo clique volta à frente.
  */
-export function Viewer3D({ children, front, back, title, sizes = [], className = "" }: Props) {
+export function Viewer3D({ children, front, back, title, sizes = [], frontOnly = false, className = "" }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -29,7 +31,7 @@ export function Viewer3D({ children, front, back, title, sizes = [], className =
           <Hand className="size-3" aria-hidden /> Girar em 3D
         </span>
       </button>
-      {open && <Stage front={front} back={back} title={title} sizes={sizes} onClose={() => setOpen(false)} />}
+      {open && <Stage front={front} back={back} title={title} sizes={sizes} frontOnly={frontOnly} onClose={() => setOpen(false)} />}
     </>
   );
 }
@@ -60,7 +62,7 @@ export function SizeCompare({ size }: { size: string }) {
   );
 }
 
-function Stage({ front, back, title, sizes, onClose }: { front: ReactNode; back: ReactNode; title: string; sizes: string[]; onClose: () => void }) {
+function Stage({ front, back, title, sizes, frontOnly, onClose }: { front: ReactNode; back: ReactNode; title: string; sizes: string[]; frontOnly: boolean; onClose: () => void }) {
   const [size, setSize] = useState(sizes[0] ?? "");
   const inner = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
@@ -206,7 +208,7 @@ function Stage({ front, back, title, sizes, onClose }: { front: ReactNode; back:
 
       <div className="flex flex-wrap items-center justify-center gap-2 p-4 pb-6">
         <button type="button" onClick={() => goTo(0)} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime">Frente</button>
-        <button type="button" onClick={() => goTo(180)} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime">Verso</button>
+        {!frontOnly && <button type="button" onClick={() => goTo(180)} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime">Verso</button>}
         <button type="button" onClick={() => { touched.current = false; }} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white hover:border-lime/50 hover:text-lime"><RotateCcw className="size-4" aria-hidden /> Girar sozinho</button>
       </div>
     </div>,

@@ -11,11 +11,11 @@ export default function Page() {
       <h1 className="text-2xl font-semibold text-white">Prévia das artes</h1>
       <p className="mt-2 text-sm text-mute">Clique em qualquer peça para abrir em tela cheia e girar em 360°.</p>
       <div className="mt-10 grid gap-10">
-        {designs.map(({ id, name, sizes, Front, Back }) => {
-          const pair = /cartao|chaveiro|adesivo|bolinha/.test(id);
+        {designs.map(({ id, name, sizes, Front, Back, frontOnly }) => {
+          const pair = !frontOnly && /cartao|chaveiro|adesivo/.test(id);
           return (
             <section key={id} data-design={id} className="flex flex-col items-center gap-5 overflow-hidden rounded-3xl px-2 py-8 sm:p-14" style={{ background: "radial-gradient(80% 70% at 50% 35%, #26301a 0%, #0d0d0d 70%)" }}>
-              <Viewer3D front={<Front />} back={<Back />} title={name} sizes={sizes} className="flex justify-center max-sm:[zoom:0.72]">
+              <Viewer3D front={<Front />} back={<Back />} title={name} sizes={sizes} frontOnly={frontOnly} className="flex justify-center max-sm:[zoom:0.72]">
                 {pair ? (
                   <div className="flex flex-wrap items-start justify-center gap-6">
                     <div><Front /><FaceLabel>Frente</FaceLabel></div>
