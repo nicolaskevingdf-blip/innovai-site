@@ -105,3 +105,35 @@ export function translateChatWidget(): () => void {
   obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   return () => obs.disconnect();
 }
+
+/**
+ * Faz o botão flutuante abrir direto na conversa: depois de um toque do visitante no widget,
+ * clica sozinho no cartão "Fale com a Nina" e em "Envie uma mensagem" (tela inicial).
+ * Só age logo após um toque que não seja no botão de fechar, para não reabrir o chat.
+ */
+export function openChatDirectly(): () => void {
+  let lastTap = 0;
+  const onDown = (e: PointerEvent) => {
+    const t = e.target as Element | null;
+    if (!t?.closest(".mcb-root")) return;
+    const label = (t.closest("[aria-label]")?.getAttribute("aria-label") ?? "").toLowerCase();
+    lastTap = /fechar|close/.test(label) ? 0 : Date.now();
+  };
+  const leaf = (re: RegExp) =>
+    Array.from(document.querySelectorAll<HTMLElement>(".mcb-root *")).find(
+      (e) => e.offsetParent && e.children.length === 0 && re.test((e.textContent ?? "").trim()),
+    );
+  let pending = false;
+  const step = () => {
+    pending = false;
+    if (Date.now() - lastTap > 4000) return;
+    const home = leaf(/^(Envie uma mensagem|Send us a message)$/);
+    if (home) { home.click(); lastTap = 0; return; }
+    const card = leaf(/^Fale com a Nina$/);
+    if (card && !leaf(/^(Escreva sua mensagem|Conversa|Chat)/)) card.click();
+  };
+  const obs = new MutationObserver(() => { if (!pending) { pending = true; setTimeout(step, 200); } });
+  obs.observe(document.body, { subtree: true, childList: true });
+  document.addEventListener("pointerdown", onDown, true);
+  return () => { obs.disconnect(); document.removeEventListener("pointerdown", onDown, true); };
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { translateChatWidget } from "./chatWidgetPt";
+import { openChatDirectly, translateChatWidget } from "./chatWidgetPt";
 
 /**
  * Janela de chat da Nina (assistente virtual da Innovai, hospedada no MyChatBot).
@@ -20,6 +20,7 @@ export function ChatWidget() {
     const w = window as unknown as { MyChatBot?: { mount: Mount } };
     if (!w.MyChatBot || document.querySelector("#my-chat-widget-container > *")) return;
     translateChatWidget();
+    openChatDirectly();
     w.MyChatBot.mount("#my-chat-widget-container", {
       account_id: ACCOUNT,
       widget_id: WIDGET,
@@ -29,7 +30,8 @@ export function ChatWidget() {
       lang: "en",
       ad_widget_title: "Fale com a Nina",
       ad_widget_description: "Assistente virtual da Innovai",
-      ad_popup_messages: ["Quer mais avaliações no Google ou organizar seu negócio? Posso ajudar 😊"],
+      ad_popup_messages: ["Posso ajudar? 😊"],
+      disable_contact_form: true,
     });
   };
   return (
