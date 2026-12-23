@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { translateChatWidget } from "./chatWidgetPt";
 
 /**
  * Janela de chat da Nina (assistente virtual da Innovai, hospedada no MyChatBot).
@@ -18,6 +19,7 @@ export function ChatWidget() {
   const mount = () => {
     const w = window as unknown as { MyChatBot?: { mount: Mount } };
     if (!w.MyChatBot || document.querySelector("#my-chat-widget-container > *")) return;
+    translateChatWidget();
     w.MyChatBot.mount("#my-chat-widget-container", {
       account_id: ACCOUNT,
       widget_id: WIDGET,
