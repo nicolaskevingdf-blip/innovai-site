@@ -21,7 +21,7 @@ export default function Page() {
 
         <section>
           <h2>2. O que é este site</h2>
-          <p>O site apresenta as soluções da Innovai: placas, cartões, adesivos e chaveiros NFC, os aplicativos Innovai Finance e Fila Virtual, automações e projetos sob medida. A compra de produtos físicos e projetos é combinada pelo WhatsApp ou pelos formulários, com orçamento por escrito.</p>
+          <p>O site apresenta as soluções da Innovai: placas, cartões e chaveiros NFC, os aplicativos Innovai Finance e Fila Virtual, automações e projetos sob medida. A compra de produtos físicos e projetos é combinada pelo WhatsApp ou pelos formulários, com orçamento por escrito.</p>
           <p>O Innovai Finance e a Fila Virtual têm termos de uso próprios, que valem quando você cria uma conta: <a href="https://innovaifinance.com.br/termos" target="_blank" rel="noopener noreferrer">termos do Innovai Finance</a> e <a href="https://fila-virtual-innovai.vercel.app/termos" target="_blank" rel="noopener noreferrer">termos da Fila Virtual</a>.</p>
         </section>
 

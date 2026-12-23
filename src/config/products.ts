@@ -199,7 +199,6 @@ const products: Product[] = [
         { id: "bolinha", design: "12-bolinha-mesa-cardapio", name: "Bolinha NFC de mesa: cardápio digital", tech: "NFC", custom: true, text: "Discreta, 5 cm, colada na mesa: o cliente aproxima e abre o cardápio." },
         { id: "cartao", design: "08-cartao-visita-nfc", name: "Cartão de visita digital NFC", tech: "NFC + QR Code", custom: true, text: "Encoste no celular de quem você conhece e compartilhe contatos, WhatsApp e redes." },
         { id: "cartao-google", design: "09-cartao-avaliacao-google", name: "Cartão de avaliação Google", tech: "NFC + QR Code", custom: true, text: "Para a equipe entregar ao cliente no fim do atendimento." },
-        { id: "adesivo", design: "10-adesivo-nfc-google", name: "Adesivo NFC de avaliação Google", tech: "NFC + QR Code", text: "Para colar no balcão, na maquininha ou no caixa." },
         { id: "chaveiro", design: "11-chaveiro-nfc", name: "Chaveiro NFC", tech: "NFC", custom: true, text: "Seus contatos e redes no chaveiro: é só aproximar o celular." },
       ],
     },

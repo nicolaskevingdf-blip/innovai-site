@@ -62,7 +62,7 @@ export function TapIcon({ size = 44, color = "#0b0b0b", accent = "#0b0b0b" }: { 
   );
 }
 
-/** Símbolo NFC compacto (para cartões, adesivos e chaveiros). */
+/** Símbolo NFC compacto (para cartões e chaveiros). */
 export function NfcSymbol({ size = 22, color = "#fff" }: { size?: number; color?: string }) {
   return (
     <svg viewBox="0 0 32 32" style={{ width: size, height: size }} fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" aria-hidden>
@@ -388,38 +388,6 @@ export function CartaoGoogleFrente({ blank = false }: FaceProps = {}) {
   );
 }
 
-/* 10 · Adesivo NFC de avaliação Google (Ø 70 mm) */
-export function AdesivoGoogle(_: FaceProps = {}) {
-  return (
-    <div className="relative" style={{ width: 300, height: 300 }}>
-      <svg viewBox="0 0 300 300" className="absolute inset-0" aria-hidden>
-        <defs>
-          <path id="arcTop" d="M 40 150 A 110 110 0 0 1 260 150" />
-          <path id="arcBot" d="M 52 150 A 98 98 0 0 0 248 150" />
-          <radialGradient id="stk" cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#1e1e1e" /><stop offset="1" stopColor="#050505" /></radialGradient>
-        </defs>
-        <circle cx="150" cy="150" r="146" fill="#ffffff" />
-        <circle cx="150" cy="150" r="134" fill="url(#stk)" />
-        <circle cx="150" cy="150" r="134" fill="none" stroke="url(#g)" strokeWidth="0" />
-        <text fontFamily="Montserrat, sans-serif" fontWeight="800" fontSize="15" letterSpacing="4" fill="#ffffff"><textPath href="#arcTop" startOffset="50%" textAnchor="middle">APROXIME O CELULAR</textPath></text>
-        <text fontFamily="Montserrat, sans-serif" fontWeight="700" fontSize="12" letterSpacing="3" fill="#A6FF00"><textPath href="#arcBot" startOffset="50%" textAnchor="middle">OU ESCANEIE O QR CODE</textPath></text>
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 pb-2">
-        <GoogleWord size={22} />
-        <Qr size={84} pad={5} radius={10} />
-        <GoldStars size={12} />
-      </div>
-      <span className="absolute bottom-[30px] left-1/2 -translate-x-1/2" style={{ opacity: 0.7 }}><InnovaiMark size={6.5} /></span>
-      <span className="absolute left-[34px] top-1/2 -translate-y-1/2"><NfcSymbol size={20} color="#A6FF00" /></span>
-      <span className="absolute right-[34px] top-1/2 -translate-y-1/2 scale-x-[-1]"><NfcSymbol size={20} color="#A6FF00" /></span>
-    </div>
-  );
-}
-
-export function AdesivoVerso() {
-  return <div className="rounded-full" style={{ width: 300, height: 300, background: "radial-gradient(circle at 35% 30%, #f4f4f4, #d6d6d6)", boxShadow: "0 30px 50px -25px rgba(0,0,0,.8)" }} />;
-}
-
 /* 12 · Bolinha NFC de mesa: cardápio digital (Ø 5 cm), colada na mesa, só tem frente */
 export function BolinhaMesa(_: FaceProps = {}) {
   return (
@@ -498,7 +466,6 @@ export const designs: Design[] = [
   { id: "07-placa-cardapio-mesa", name: "Placa de mesa: cardápio digital", sizes: ["10 × 10 cm · para colar", DE_PE], Front: PlacaCardapio, Back: (p) => <PlacaCardapio {...p} blank /> },
   { id: "08-cartao-visita-nfc", name: "Cartão de visita digital NFC", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoVisitaFrente, Back: () => <CartaoVisitaFrente blank /> },
   { id: "09-cartao-avaliacao-google", name: "Cartão de avaliação Google", sizes: ["8,5 × 5,4 cm · padrão cartão de crédito"], Front: CartaoGoogleFrente, Back: () => <CartaoGoogleFrente blank /> },
-  { id: "10-adesivo-nfc-google", name: "Adesivo NFC de avaliação Google", sizes: ["Ø 7 cm · redondo"], Front: AdesivoGoogle, Back: AdesivoVerso },
   { id: "11-chaveiro-nfc", name: "Chaveiro NFC", sizes: ["3,5 × 5 cm"], Front: ChaveiroFrente, Back: () => <ChaveiroFrente blank /> },
   { id: "12-bolinha-mesa-cardapio", name: "Bolinha NFC de mesa: cardápio digital", sizes: ["Ø 5 cm · redonda, para colar"], Front: BolinhaMesa, Back: BolinhaMesaVerso },
 ];

@@ -69,7 +69,6 @@ Todos chegam com a sua logo, já configurados e testados:
 ⚪ Bolinha NFC de mesa (Ø 5 cm, para colar)
 💳 Cartão de visita digital NFC
 💳 Cartão de avaliação Google (para a equipe entregar)
-🏷️ Adesivo NFC de avaliação (Ø 7 cm, para maquininha ou caixa)
 🔑 Chaveiro NFC
 
 As placas saem em 10×10 cm (para colar) ou 10×15 cm (de pé, com base). Cartões no padrão de cartão de crédito.
@@ -99,7 +98,7 @@ Uma dica de quem vê isso funcionar: o que mais gera avaliação é o cliente en
 
 Por isso muita gente monta assim:
 • placa no balcão ou na recepção
-• adesivo na maquininha, que é a hora em que o cliente está com o celular na mão
+• placa de mesa ou bolinha NFC nas mesas, para quem fica sentado
 • cartão de avaliação para a equipe entregar no fim do atendimento
 
 Quer que eu inclua essa combinação no orçamento para você comparar?

@@ -36,7 +36,7 @@ export const leadForms: Record<LeadKind, { label: string; submit: string; fields
       nome,
       empresa(true),
       whatsapp,
-      { name: "tipo", label: "Modelo", type: "select", required: true, options: ["Avaliação no Google", "Instagram", "WhatsApp", "Híbrida: Google + Instagram", "Tripadvisor", "Placa personalizada", "Placa de mesa: cardápio digital", "Bolinha NFC de mesa: cardápio digital", "Cartão de visita digital NFC", "Cartão de avaliação Google", "Adesivo NFC de avaliação Google", "Chaveiro NFC", "Vários modelos", "Ainda não sei"] },
+      { name: "tipo", label: "Modelo", type: "select", required: true, options: ["Avaliação no Google", "Instagram", "WhatsApp", "Híbrida: Google + Instagram", "Tripadvisor", "Placa personalizada", "Placa de mesa: cardápio digital", "Bolinha NFC de mesa: cardápio digital", "Cartão de visita digital NFC", "Cartão de avaliação Google", "Chaveiro NFC", "Vários modelos", "Ainda não sei"] },
       { name: "quantidade", label: "Quantidade", type: "number", required: true, placeholder: "1", max: 5 },
       { name: "personalizacao", label: "Personalização", type: "select", options: ["Com minha logo e cores", "Modelo padrão Innovai", "Quero ajuda para definir"] },
       { name: "link", label: "Link de destino", type: "text", max: 300, placeholder: "Link do seu perfil no Google (se tiver)", hint: "Não tem o link? Sem problema, ajudamos a encontrar.", full: true },
