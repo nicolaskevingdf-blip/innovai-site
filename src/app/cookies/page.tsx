@@ -21,14 +21,19 @@ export default function Page() {
           <h2>2. O que este site usa</h2>
           <ul>
             <li><strong>Cookies:</strong> nenhum. O site não grava cookies no seu navegador.</li>
-            <li><strong>Armazenamento local (estritamente necessário):</strong> uma única marcação, <code>innovai-aviso-cookies</code>, que lembra que você já viu o aviso desta política, para não mostrá-lo de novo. Não identifica você e não é enviada para ninguém.</li>
+            <li><strong>Armazenamento local (estritamente necessário):</strong>
+              <ul>
+                <li><code>innovai-aviso-cookies</code>: lembra que você já viu o aviso desta política, para não mostrá-lo de novo. Não identifica você e não é enviada para ninguém.</li>
+                <li><code>mcb_user_data</code> e <code>mcb_ad_first_expand_seen_v1_…</code>: gravadas pelo chat da Nina (MyChatBot) para manter a sua conversa aberta entre uma página e outra e lembrar se a janela já foi aberta. Servem só para o chat funcionar; não são usadas para publicidade nem para rastrear você em outros sites.</li>
+              </ul>
+            </li>
             <li><strong>Publicidade, pixels e rastreadores de terceiros:</strong> nenhum.</li>
           </ul>
           <p>Por isso não pedimos consentimento: o que usamos é estritamente necessário para o funcionamento do site.</p>
         </section>
         <section>
           <h2>3. Sites e aplicativos externos</h2>
-          <p>Ao clicar em botões do WhatsApp, Instagram ou nos aplicativos Innovai Finance e Fila Virtual, você sai deste site. Esses serviços têm políticas de cookies próprias.</p>
+          <p>O chat da Nina é carregado do MyChatBot, que recebe o que você escrever nele (veja a <a href="/privacidade">política de privacidade</a>). Ao clicar em botões do WhatsApp, Instagram ou nos aplicativos Innovai Finance e Fila Virtual, você sai deste site. Esses serviços têm políticas de cookies próprias.</p>
         </section>
         <section>
           <h2>4. Se isso mudar</h2>

@@ -32,3 +32,10 @@ Base: LGPD (Lei 13.709/2018), Guia de Cookies da ANPD, Resolução CD/ANPD 2/202
 
 - `npm audit`: PostCSS (só no build, não roda no site) e Zod 3 (esgotamento de memória com coleções enormes; os formulários só têm textos com limite). Atualizar para Next 16 e Zod 4 numa próxima manutenção.
 - CSP usa `'unsafe-inline'` em scripts (necessário para o Next.js estático). Endurecer com nonce exigiria renderização dinâmica.
+
+## Atualização: chat da Nina (23/12/2026)
+
+- O site passou a carregar a janela de chat da Nina (MyChatBot), controlada pelas variáveis `NEXT_PUBLIC_CHAT_ACCOUNT_ID` e `NEXT_PUBLIC_CHAT_WIDGET_ID` na Vercel. Apagar a segunda tira o chat do site.
+- O script grava só no armazenamento local (`mcb_user_data`, `mcb_ad_first_expand_seen_v1_…`) para manter a conversa; nenhum cookie e nenhum rastreador de publicidade. Verificado no navegador.
+- A CSP libera apenas `storage.googleapis.com` (script e estilo do widget) e `api.mychatbot.app` (mensagens).
+- Política de privacidade e de cookies atualizadas: MyChatBot como operador, conversas com IA, retenção e transferência internacional.

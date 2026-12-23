@@ -14,5 +14,5 @@ export const legal = {
   /** E-mail para pedidos de privacidade (titular de dados). */
   privacyEmail: env(process.env.NEXT_PUBLIC_PRIVACY_EMAIL) || env(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   /** Data da última revisão dos documentos legais. */
-  updatedAt: "22 de dezembro de 2026",
+  updatedAt: "23 de dezembro de 2026",
 };

@@ -26,6 +26,7 @@ export default function Page() {
             <li><strong>O que você digita nos formulários:</strong> nome, WhatsApp, e-mail, empresa, segmento, cidade ou detalhes do pedido (modelo, quantidade, link de destino, prazo, orçamento estimado, mensagem) e, se você enviar, o arquivo da sua logo.</li>
             <li><strong>Dados técnicos de acesso:</strong> endereço IP, data e hora, página acessada e tipo de navegador, registrados pelo provedor de hospedagem para funcionamento e segurança do site.</li>
             <li><strong>Conversas no WhatsApp ou Instagram:</strong> quando você clica nesses botões, a conversa acontece nesses aplicativos, sob as políticas da Meta, e recebemos o que você nos escrever.</li>
+            <li><strong>Conversas com a Nina, nossa assistente virtual:</strong> o que você escrever no chat do site (e os dados que decidir informar, como nome, cidade ou detalhes do pedido) é respondido por inteligência artificial e fica registrado para que a equipe Innovai possa continuar o atendimento.</li>
           </ul>
           <p>O site <strong>não usa cookies de rastreamento ou de publicidade</strong> e não tem pixels de redes sociais. Veja a <a href="/cookies">política de cookies</a>.</p>
         </section>
@@ -33,12 +34,12 @@ export default function Page() {
         <section>
           <h2>3. Para que usamos e com qual base legal</h2>
           <ul>
-            <li><strong>Responder ao seu contato, preparar orçamento, arte e pedido:</strong> procedimentos preliminares e execução de contrato a seu pedido (art. 7º, V, da LGPD).</li>
+            <li><strong>Responder ao seu contato (inclusive pelo chat da Nina), preparar orçamento, arte e pedido:</strong> procedimentos preliminares e execução de contrato a seu pedido (art. 7º, V, da LGPD).</li>
             <li><strong>Segurança do site e prevenção de abuso</strong> (por exemplo, limitar envios repetidos do mesmo IP): legítimo interesse (art. 7º, IX).</li>
             <li><strong>Guardar registros de acesso:</strong> cumprimento de obrigação legal do Marco Civil da Internet (art. 7º, II, da LGPD e art. 15 da Lei 12.965/2014).</li>
             <li><strong>Guardar dados de quem virou cliente</strong> pelo prazo exigido em lei (fiscal e consumidor): obrigação legal e exercício regular de direitos (art. 7º, II e VI).</li>
           </ul>
-          <p>Não usamos seus dados para decisões automatizadas, não vendemos e não repassamos para marketing de terceiros. Só enviamos mensagens sobre o assunto que você pediu.</p>
+          <p>A Nina responde dúvidas e coleta dados para orçamento, mas não toma decisões que afetem seus direitos: preço final, pedidos e qualquer exceção são sempre tratados por uma pessoa da Innovai. Não usamos seus dados para decisões automatizadas, não vendemos e não repassamos para marketing de terceiros. Só enviamos mensagens sobre o assunto que você pediu.</p>
         </section>
 
         <section>
@@ -49,6 +50,7 @@ export default function Page() {
             <li><strong>Resend</strong>: envio, para a nossa caixa de e-mail, do que você preenche nos formulários.</li>
             <li><strong>Google (Gmail)</strong>: caixa de e-mail onde recebemos e respondemos os pedidos.</li>
             <li><strong>Meta (WhatsApp e Instagram)</strong>: somente se você escolher falar conosco por esses canais.</li>
+            <li><strong>MyChatBot</strong> e seus fornecedores de inteligência artificial: funcionamento do chat da Nina no site, somente se você usar o chat.</li>
           </ul>
           <p>Também podemos fornecer dados a autoridades quando houver ordem judicial ou obrigação legal.</p>
         </section>
@@ -63,6 +65,7 @@ export default function Page() {
           <ul>
             <li><strong>Contatos e orçamentos que não viraram pedido:</strong> até 12 meses depois do último contato, e então são apagados.</li>
             <li><strong>Dados de clientes:</strong> pelo tempo do relacionamento e, depois, pelos prazos legais (por exemplo, 5 anos para fins fiscais e de defesa do consumidor).</li>
+            <li><strong>Conversas no chat da Nina:</strong> pelo mesmo prazo dos contatos (até 12 meses sem pedido) ou dos dados de clientes, conforme o caso.</li>
             <li><strong>Registros de acesso ao site:</strong> pelo prazo do provedor de hospedagem, respeitado o mínimo de 6 meses do Marco Civil da Internet quando aplicável.</li>
           </ul>
         </section>
