@@ -6,7 +6,7 @@ Data: 29/11/2026
 
 - **No ar:** https://innovai-site.vercel.app (projeto Vercel `innovai-site`, região São Paulo `gru1`).
 - Proteção da Vercel apenas nas prévias; a produção é pública.
-- WhatsApp comercial configurado na Vercel (`NEXT_PUBLIC_WHATSAPP_NUMBER` = 55 54 99166-8217): todos os botões abrem o WhatsApp com mensagem pré-preenchida por produto.
+- WhatsApp comercial configurado na Vercel (`NEXT_PUBLIC_WHATSAPP_NUMBER` = 55 54 99140-0163, WhatsApp Business): todos os botões abrem o WhatsApp com mensagem pré-preenchida por produto.
 - Formulários entregues por e-mail (Resend, remetente `site@mail.innovaifinance.com.br`) para nicolas.galvao.log@gmail.com. Testado em produção em 30/11/2026: status "delivered".
 - `NEXT_PUBLIC_SITE_URL` = `https://innovai-site.vercel.app` (trocar quando houver domínio próprio).
 - Verificado em produção: home, página de produto, sitemap, robots, imagem Open Graph, 404 e cabeçalhos de segurança.
