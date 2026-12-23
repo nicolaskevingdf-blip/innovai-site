@@ -20,8 +20,9 @@ export function FitBox({ children, className = "", pad = 0.88, max = 1 }: { chil
     return () => ro.disconnect();
   }, [pad, max]);
   return (
-    <div ref={box} className={`relative grid place-items-center overflow-hidden ${className}`}>
-      <div ref={inner} className="shrink-0" style={{ transform: `scale(${s})` }}>{children}</div>
+    <div ref={box} className={`relative overflow-hidden ${className}`}>
+      {/* Centraliza por posição absoluta: o Safari não centraliza filho maior que a grade. */}
+      <div ref={inner} className="absolute left-1/2 top-1/2 w-max" style={{ transform: `translate(-50%, -50%) scale(${s})` }}>{children}</div>
     </div>
   );
 }
