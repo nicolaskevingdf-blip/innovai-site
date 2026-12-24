@@ -109,31 +109,64 @@ export function translateChatWidget(): () => void {
 /**
  * Faz o botão flutuante abrir direto na conversa: depois de um toque do visitante no widget,
  * clica sozinho no cartão "Fale com a Nina" e em "Envie uma mensagem" (tela inicial).
+ * Enquanto isso o widget fica invisível, para o visitante não ver as telas trocando.
  * Só age logo após um toque que não seja no botão de fechar, para não reabrir o chat.
  */
 export function openChatDirectly(): () => void {
-  let lastTap = 0;
-  const onDown = (e: PointerEvent) => {
-    const t = e.target as Element | null;
-    if (!t?.closest(".mcb-root")) return;
-    const label = (t.closest("[aria-label]")?.getAttribute("aria-label") ?? "").toLowerCase();
-    lastTap = /fechar|close/.test(label) ? 0 : Date.now();
+  const style = document.createElement("style");
+  style.textContent = "html.mcb-abrindo .mcb-root{opacity:0!important;pointer-events:none!important}";
+  document.head.appendChild(style);
+  /** Recolhido, o cartão continua no HTML, mas com largura e opacidade zero. */
+  const visible = (e: HTMLElement) => {
+    if (e.getBoundingClientRect().width < 20) return false;
+    for (let n: HTMLElement | null = e; n && !n.classList.contains("mcb-root"); n = n.parentElement) if (getComputedStyle(n).opacity === "0") return false;
+    return true;
   };
   const leaf = (re: RegExp) =>
     Array.from(document.querySelectorAll<HTMLElement>(".mcb-root *")).find(
-      (e) => e.offsetParent && e.children.length === 0 && re.test((e.textContent ?? "").trim()),
+      (e) => e.offsetParent && e.children.length === 0 && visible(e) && re.test((e.textContent ?? "").trim()),
     );
-  let pending = false;
-  const step = () => {
-    pending = false;
-    if (Date.now() - lastTap > 4000) return;
-    const home = leaf(/^(Envie uma mensagem|Send us a message)$/);
-    if (home) { home.click(); lastTap = 0; return; }
-    const card = leaf(/^Fale com a Nina$/);
-    if (card && !leaf(/^(Escreva sua mensagem|Conversa|Chat)/)) card.click();
+  const launcher = () => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".mcb-root *")).filter(
+      (e) => e.offsetParent && getComputedStyle(e).cursor === "pointer",
+    );
+    return els[els.length - 1];
   };
-  const obs = new MutationObserver(() => { if (!pending) { pending = true; setTimeout(step, 200); } });
-  obs.observe(document.body, { subtree: true, childList: true });
+  let lastAction = 0;
+  const chatOpen = () => !!document.querySelector(".mcb-root textarea");
+  let timer: ReturnType<typeof setInterval> | undefined;
+  const finish = () => { if (timer) clearInterval(timer); timer = undefined; document.documentElement.classList.remove("mcb-abrindo"); };
+  const onDown = (e: PointerEvent) => {
+    const t = e.target as Element | null;
+    if (!t?.closest(".mcb-root") || chatOpen() || timer) return;
+    const label = (t.closest("[aria-label]")?.getAttribute("aria-label") ?? "").toLowerCase();
+    if (/fechar|close/.test(label)) return;
+    // Com o cartão aberto, o ícone redondo recolhe o cartão: deixa o widget agir sozinho.
+    const l = launcher();
+    if (leaf(/^Fale com a Nina$/) && l && (l === t || l.contains(t))) return;
+    const started = Date.now();
+    lastAction = Date.now();
+    setTimeout(() => {
+      if (chatOpen()) return;
+      document.documentElement.classList.add("mcb-abrindo");
+      timer = setInterval(() => {
+        if (chatOpen() || Date.now() - started > 4000) return finish();
+        if (Date.now() - lastAction < 350) return;
+        lastAction = Date.now();
+        const home = leaf(/^(Envie uma mensagem|Send us a message|Continuar conversa|Continue conversation)$/);
+        if (home) return home.click();
+        // Quem já conversou vê "Mensagens recentes": abre a última conversa.
+        const recent = leaf(/^(Mensagens recentes|Recent messages)$/);
+        if (recent) {
+          const row = recent.nextElementSibling as HTMLElement | null;
+          if (row) return row.click();
+        }
+        const card = leaf(/^Fale com a Nina$/);
+        if (card) return card.click();
+
+      }, 80);
+    }, 30);
+  };
   document.addEventListener("pointerdown", onDown, true);
-  return () => { obs.disconnect(); document.removeEventListener("pointerdown", onDown, true); };
+  return () => { finish(); style.remove(); document.removeEventListener("pointerdown", onDown, true); };
 }
