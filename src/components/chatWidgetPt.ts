@@ -170,3 +170,69 @@ export function openChatDirectly(): () => void {
   document.addEventListener("pointerdown", onDown, true);
   return () => { finish(); style.remove(); document.removeEventListener("pointerdown", onDown, true); };
 }
+
+/**
+ * No celular, os botões principais ocupam a largura toda e o botão do chat ficava por cima.
+ * Enquanto isso acontece, o botão do chat sobe e fica logo acima deles; volta ao lugar
+ * quando a pessoa rola a tela. Com a conversa aberta, nada muda.
+ */
+export function avoidPageButtons(): () => void {
+  let frame = 0;
+  let box: HTMLElement | null = null;
+  let shift = 0;
+  const overlaps = (l: DOMRect, dy: number) => {
+    const top = l.top - dy, bottom = l.bottom - dy, wide = innerWidth * 0.6;
+    let highest = Infinity;
+    for (const b of Array.from(document.querySelectorAll<HTMLElement>("main a, main button, footer a"))) {
+      const r = b.getBoundingClientRect();
+      if (r.width > wide && r.right > l.left && r.left < l.right && r.bottom > top && r.top < bottom) highest = Math.min(highest, r.top);
+    }
+    return highest;
+  };
+  const apply = (px: number) => {
+    if (!box || px === shift) return;
+    shift = px;
+    box.style.transition = "transform .25s ease";
+    box.style.transform = px ? `translateY(-${px}px)` : "";
+  };
+  const check = () => {
+    frame = 0;
+    const pointers = Array.from(document.querySelectorAll<HTMLElement>(".mcb-root *")).filter(
+      (e) => e.offsetParent && getComputedStyle(e).cursor === "pointer",
+    );
+    const launcher = pointers[pointers.length - 1];
+    if (!launcher) return;
+    let n: HTMLElement | null = launcher;
+    while (n && getComputedStyle(n).position !== "fixed") n = n.parentElement;
+    if (n !== box) { if (box) box.style.transform = ""; box = n; shift = 0; }
+    if (document.querySelector(".mcb-root textarea") || document.documentElement.classList.contains("mcb-abrindo")) return apply(0);
+    // O quadrado visível é um elemento acima do ícone (o widget aumenta ele no celular).
+    let r = launcher.getBoundingClientRect();
+    for (let a = launcher.parentElement; a && a !== box; a = a.parentElement) {
+      const ar = a.getBoundingClientRect();
+      if (ar.width < 150 && ar.height < 150 && ar.width * ar.height > r.width * r.height) r = ar;
+    }
+    // Posição original, sem o deslocamento atual.
+    const base = new DOMRect(r.x, r.y + shift, r.width, r.height);
+    let dy = 0;
+    for (let i = 0; i < 4; i++) {
+      const top = overlaps(base, dy);
+      if (top === Infinity) break;
+      dy = Math.ceil(base.bottom - top + 10);
+    }
+    apply(dy > innerHeight * 0.45 ? 0 : dy);
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", schedule);
+  document.addEventListener("pointerdown", schedule, true);
+  const timer = setInterval(schedule, 500);
+  schedule();
+  return () => {
+    removeEventListener("scroll", schedule);
+    removeEventListener("resize", schedule);
+    document.removeEventListener("pointerdown", schedule, true);
+    clearInterval(timer);
+    apply(0);
+  };
+}

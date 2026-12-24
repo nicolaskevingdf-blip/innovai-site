@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { openChatDirectly, translateChatWidget } from "./chatWidgetPt";
+import { avoidPageButtons, openChatDirectly, translateChatWidget } from "./chatWidgetPt";
 
 /**
  * Janela de chat da Nina (assistente virtual da Innovai, hospedada no MyChatBot).
@@ -21,6 +21,7 @@ export function ChatWidget() {
     if (!w.MyChatBot || document.querySelector("#my-chat-widget-container > *")) return;
     translateChatWidget();
     openChatDirectly();
+    avoidPageButtons();
     w.MyChatBot.mount("#my-chat-widget-container", {
       account_id: ACCOUNT,
       widget_id: WIDGET,

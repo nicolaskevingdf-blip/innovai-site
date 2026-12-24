@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },
+  // Código da verificação "Tag HTML" do Google Search Console (público, não é senha).
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -50,6 +54,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     description: site.description,
     sameAs: [site.contact.instagram.url],
     ...(site.contact.email ? { email: site.contact.email } : {}),
+    ...(site.contact.whatsapp
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            telephone: `+${site.contact.whatsapp}`,
+            url: `https://wa.me/${site.contact.whatsapp}`,
+            availableLanguage: "Portuguese",
+            areaServed: "BR",
+          },
+        }
+      : {}),
   };
   return (
     <html lang="pt-BR">

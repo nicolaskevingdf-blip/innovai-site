@@ -1,0 +1,34 @@
+name: Chat da Nina funcionando
+
+# Todo dia confere o chat no site publicado. Se falhar, o GitHub manda e-mail
+# para o dono do repositório. Também dá para rodar na hora em Actions > Run workflow.
+on:
+  schedule:
+    - cron: "17 13 * * *" # 10h17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar navegador de teste
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Testar o chat
+        run: node scripts/chat-check.mjs https://innovai-site.vercel.app
+      - name: Guardar print da falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chat-check-falhou
+          path: chat-check-falhou.png
+          if-no-files-found: ignore
