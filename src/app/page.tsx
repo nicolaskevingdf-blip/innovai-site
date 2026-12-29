@@ -63,7 +63,7 @@ export default function Home() {
           <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
             {[
               { icon: Boxes, t: "Produtos físicos", d: "Placas NFC e QR Code" },
-              { icon: Smartphone, t: "Aplicativos", d: "Finance e Fila Virtual" },
+              { icon: Smartphone, t: "Aplicativos", d: process.env.NEXT_PUBLIC_SHOW_AGENDA === "1" ? "Finance, Fila e Agenda" : "Finance e Fila Virtual" },
               { icon: Cpu, t: "Automação e IA", d: "Processos mais inteligentes" },
               { icon: Wrench, t: "Sob medida", d: "Sistemas e dashboards" },
             ].map(({ icon: I, t, d }) => (

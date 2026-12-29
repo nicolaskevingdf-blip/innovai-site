@@ -7,7 +7,7 @@ import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Soluções | Innovai Soluções",
-  description: "Todas as soluções da Innovai: placas NFC para avaliação no Google, Innovai Finance, Fila Virtual e projetos de automação sob medida.",
+  description: `Todas as soluções da Innovai: placas NFC para avaliação no Google, Innovai Finance, Fila Virtual${process.env.NEXT_PUBLIC_SHOW_AGENDA === "1" ? ", Innovai Agenda" : ""} e projetos de automação sob medida.`,
   alternates: { canonical: "/solucoes" },
 };
 

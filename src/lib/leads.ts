@@ -5,7 +5,7 @@
  */
 import { z } from "zod";
 
-export type LeadKind = "nfc" | "finance" | "fila" | "projeto" | "contato";
+export type LeadKind = "nfc" | "finance" | "fila" | "agenda" | "projeto" | "contato";
 
 export type FieldType = "text" | "email" | "tel" | "textarea" | "select" | "number" | "url" | "file";
 
@@ -64,6 +64,18 @@ export const leadForms: Record<LeadKind, { label: string; submit: string; fields
       { name: "segmento", label: "Segmento", type: "select", required: true, options: ["Restaurante", "Pizzaria ou bar", "Barbearia ou salão", "Clínica", "Evento", "Outro"] },
       { name: "movimento", label: "Atendimentos por dia (aprox.)", type: "select", options: ["Até 30", "30 a 100", "100 a 300", "Mais de 300"] },
       { name: "observacoes", label: "Como é a sua fila hoje?", type: "textarea", max: 1000, full: true },
+    ],
+  },
+  agenda: {
+    label: "Interesse no Innovai Agenda",
+    submit: "Quero testar",
+    fields: [
+      nome,
+      empresa(true),
+      whatsapp,
+      { name: "segmento", label: "Ramo", type: "select", required: true, options: ["Manicure ou nail designer", "Barbearia", "Salão de beleza", "Outro"] },
+      { name: "equipe", label: "Quantas pessoas atendem", type: "select", options: ["Só eu", "2 a 4", "5 a 10", "Mais de 10"] },
+      { name: "observacoes", label: "Como você marca os horários hoje?", type: "textarea", max: 1000, full: true },
     ],
   },
   projeto: {

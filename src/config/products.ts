@@ -17,7 +17,7 @@ import type { LeadKind } from "@/lib/leads";
 
 export type ProductStatus = "disponivel" | "lancamento" | "beta" | "desenvolvimento" | "em-breve";
 export type ProductCategory = "produto-fisico" | "aplicativo" | "servico";
-export type Visual = "nfc" | "finance" | "fila" | "projetos";
+export type Visual = "nfc" | "finance" | "fila" | "agenda" | "projetos";
 export type IconName =
   | "nfc" | "qr" | "star" | "palette" | "store" | "link" | "shield" | "chart" | "wallet"
   | "card" | "target" | "file" | "sparkles" | "camera" | "users" | "building" | "clock"
@@ -443,6 +443,110 @@ const products: Product[] = [
     },
   },
 
+  /* ──────────────────────────── AGENDA ─────────────────────────────────── */
+  // Escondido até o lançamento. Para mostrar, crie na Vercel a variável
+  // NEXT_PUBLIC_SHOW_AGENDA=1 e publique de novo. Antes, siga docs/agenda-no-site.md.
+  {
+    slug: "innovai-agenda",
+    name: "Innovai Agenda",
+    shortName: "Agenda",
+    category: "aplicativo",
+    status: "lancamento",
+    published: process.env.NEXT_PUBLIC_SHOW_AGENDA === "1",
+    order: 4,
+    visual: "agenda",
+    icon: "clock",
+    screens: {
+      title: "Veja o app por dentro",
+      text: "Telas reais do Innovai Agenda, com um negócio de exemplo.",
+      items: [
+        { src: "/prints/agenda/cliente-pagina.webp", w: 1170, h: 1992, alt: "Página de agendamento de um negócio no Innovai Agenda, com a lista de serviços e preços", caption: "A página do seu negócio: o cliente escolhe o serviço, sem baixar app e sem criar senha." },
+        { src: "/prints/agenda/cliente-horario.webp", w: 1170, h: 1992, alt: "Cliente escolhendo o horário no Innovai Agenda", caption: "Ele vê só os horários livres e escolhe o que quer." },
+        { src: "/prints/agenda/painel.webp", w: 1170, h: 1992, alt: "Agenda do dia no painel do Innovai Agenda", caption: "Sua agenda do dia, por pessoa ou da equipe toda." },
+        { src: "/prints/agenda/resumo.webp", w: 1170, h: 1992, alt: "Resumo do mês no Innovai Agenda com valores, atendimentos e faltas", caption: "Resumo do período: quanto entrou, quanto está previsto, faltas e lucro." },
+      ],
+    },
+    tagline: "Seu cliente marca sozinho. Você só atende.",
+    summary:
+      "App de agendamento para manicures, barbearias e salões: o cliente marca pelo link em menos de 1 minuto, sem baixar nada.",
+    description:
+      "O Innovai Agenda dá ao seu negócio uma página própria de agendamento. O cliente escolhe o serviço, o profissional e o horário livre pelo celular, sem baixar app e sem criar senha. Você acompanha tudo num painel simples: agenda do dia, clientes, avisos pelo WhatsApp e o resumo do que entrou.",
+    problem: "Marcar horário pelo WhatsApp toma o dia inteiro e ainda deixa buracos e faltas na agenda.",
+    pains: [
+      "Responder \"tem horário amanhã?\" o dia todo, no meio do atendimento.",
+      "Cliente que marca e não aparece.",
+      "Agenda no caderno ou de cabeça, com horário marcado duas vezes.",
+      "Sem saber quanto entrou no mês nem quem parou de vir.",
+    ],
+    audience: ["Manicures e nail designers", "Barbearias", "Salões de beleza", "Profissionais autônomos"],
+    benefits: [
+      { icon: "clock", title: "Marca em menos de 1 minuto", text: "O cliente escolhe serviço e horário sozinho, a qualquer hora." },
+      { icon: "smartphone", title: "Sem app e sem senha", text: "Funciona pelo link, direto no navegador do celular." },
+      { icon: "bell", title: "Menos faltas", text: "Lembretes pelo WhatsApp e sinal por Pix opcional." },
+      { icon: "chart", title: "Controle do negócio", text: "Resumo do período, clientes sumidos e lucro." },
+    ],
+    features: [
+      { icon: "link", title: "Página de agendamento", text: "Com sua logo, cor, fotos, endereço, horários e serviços. Link e QR Code para divulgar." },
+      { icon: "list", title: "Agenda do dia e da semana", text: "Marcar, remarcar, cancelar, encaixar e marcar falta. O sistema impede horário duplicado." },
+      { icon: "users", title: "Equipe", text: "Cada profissional com seus serviços, preços, dias e horários. O cliente pode escolher \"sem preferência\"." },
+      { icon: "bell", title: "Avisos pelo WhatsApp", text: "Confirmação e lembrete para o cliente, dentro da cota do plano." },
+      { icon: "wallet", title: "Sinal por Pix", text: "Opcional por serviço, com QR Code. O dinheiro vai direto para a sua chave." },
+      { icon: "repeat", title: "Lista de espera e horário fixo", text: "Avise quem quer um horário que vagou e reserve o horário de clientes fixos." },
+      { icon: "target", title: "Clientes sumidos", text: "Veja quem passou do tempo de voltar e chame com um toque." },
+      { icon: "chart", title: "Resumo, comissão e lucro", text: "Quanto entrou, faltas, comissão por profissional e gastos anotados." },
+    ],
+    stepsTitle: "Como funciona",
+    steps: [
+      { title: "Você cadastra o negócio", text: "Serviços, preços, equipe e horários, com modelos prontos por ramo." },
+      { title: "Divulga o seu link", text: "No Instagram, no WhatsApp ou no QR Code do balcão." },
+      { title: "O cliente marca sozinho", text: "Escolhe o serviço, o profissional e o horário livre." },
+      { title: "Recebe a confirmação", text: "E pode remarcar ou cancelar pelo próprio link, dentro do prazo." },
+      { title: "Você só atende", text: "A agenda do dia já está pronta no seu celular." },
+    ],
+    useCases: [
+      { title: "Manicures e nail designers", text: "Agenda cheia sem parar o atendimento para responder mensagem." },
+      { title: "Barbearias", text: "Cada barbeiro com sua agenda e o cliente escolhe com quem." },
+      { title: "Salões de beleza", text: "Vários serviços e profissionais no mesmo link." },
+    ],
+    plans: {
+      title: "Planos",
+      heading: "Teste 14 dias grátis, sem cartão.",
+      note: "Oferta de fundador: os 20 primeiros clientes pagam R$ 24,90 por mês no plano Solo durante 12 meses. Pagamento por Pix ou cartão. A lista dos seus clientes pode ser baixada em todos os planos.",
+      items: [
+        { name: "Solo", audience: "Para quem atende sozinho.", price: "R$ 29,90", period: "/mês", priceNote: "ou R$ 299,00/ano", highlights: ["1 profissional", "Página de agendamento", "200 avisos automáticos por mês"] },
+        { name: "Equipe", audience: "Para negócios com equipe pequena.", price: "R$ 59,90", period: "/mês", priceNote: "ou R$ 599,00/ano", highlights: ["Até 4 profissionais", "600 avisos automáticos por mês", "Resumo por profissional"], featured: true },
+        { name: "Pro", audience: "Para salões maiores.", price: "R$ 119,90", period: "/mês", priceNote: "ou R$ 1.199,00/ano", highlights: ["Até 10 profissionais", "1.500 avisos automáticos por mês", "Resumo por profissional", "Exportar relatórios"] },
+      ],
+    },
+    faq: [
+      { q: "O cliente precisa baixar um aplicativo?", a: "Não. Ele marca pelo link do seu negócio, no navegador do celular, sem criar senha." },
+      { q: "Como o cliente fica sabendo do horário?", a: "Ele recebe a confirmação e o lembrete pelo WhatsApp e pode remarcar ou cancelar pelo próprio link, dentro do prazo que você definir." },
+      { q: "Posso cobrar um sinal?", a: "Sim, se quiser. O sinal por Pix é opcional em cada serviço e o dinheiro vai direto para a sua chave Pix. Você confirma o recebimento no painel." },
+      { q: "Funciona para mais de um profissional?", a: "Sim. No plano Equipe são até 4 profissionais e no Pro até 10, cada um com sua agenda." },
+      { q: "Tem teste grátis?", a: "Sim. São 14 dias grátis, sem cartão." },
+      { q: "E se os avisos do mês acabarem?", a: "O envio automático para e o botão de aviso manual continua funcionando. Nada é cobrado a mais sem você comprar um pacote extra." },
+    ],
+    ctas: {
+      primary: { label: "Quero testar", href: "#pedido", id: "agenda_teste" },
+      secondary: { label: "Ver planos", href: "#planos", id: "agenda_ver_planos" },
+    },
+    whatsapp: {
+      label: "Tirar dúvidas no WhatsApp",
+      message: "Olá, Innovai! Vim pelo site e quero saber mais sobre o Innovai Agenda.",
+    },
+    form: {
+      kind: "agenda",
+      title: "Quero usar no meu negócio",
+      text: "Conte como você atende hoje. A Innovai entra em contato para liberar o seu teste.",
+    },
+    seo: {
+      title: "App de agendamento para salão, barbearia e manicure | Innovai Agenda",
+      description:
+        "Seu cliente marca sozinho pelo link, sem baixar app. Agenda, equipe, lembretes pelo WhatsApp, sinal por Pix e resumo do mês. Teste 14 dias grátis.",
+      keywords: ["app de agendamento", "agenda para salão de beleza", "agendamento online barbearia", "agenda para manicure"],
+    },
+  },
+
   /* ─────────────────────── AUTOMAÇÃO E PROJETOS ────────────────────────── */
   {
     slug: "automacao-e-projetos",
@@ -451,7 +555,7 @@ const products: Product[] = [
     category: "servico",
     status: "disponivel",
     published: true,
-    order: 4,
+    order: 5,
     visual: "projetos",
     icon: "workflow",
     href: "/projetos",

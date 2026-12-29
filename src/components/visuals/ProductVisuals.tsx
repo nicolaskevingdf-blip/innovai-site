@@ -116,6 +116,20 @@ export function FilaVisual() {
   );
 }
 
+export function AgendaVisual() {
+  return (
+    <div className="relative h-[416px] w-[520px]">
+      <div className="absolute inset-[14%] rounded-full bg-lime/10 blur-3xl" aria-hidden />
+      <div className="absolute left-[12%] top-0 w-[38%] -rotate-[3deg]">
+        <PhoneShot src="/prints/agenda/painel.webp" alt="Innovai Agenda: agenda do dia do negócio, com horários marcados e livres" w={1170} h={1992} priority sizes="200px" />
+      </div>
+      <div className="absolute bottom-0 right-[12%] z-10 w-[34%] rotate-[3deg]">
+        <PhoneShot src="/prints/agenda/cliente-horario.webp" alt="Innovai Agenda no celular do cliente: escolha do horário" w={1170} h={1992} sizes="180px" />
+      </div>
+    </div>
+  );
+}
+
 /* ─────────────────────────── Projetos ─────────────────────────── */
 
 export function ProjetosVisual() {
@@ -161,11 +175,11 @@ export function ProductVisual({ visual, image, alt }: { visual: Visual; image?: 
   if (image) {
     return <Image src={image} alt={alt ?? ""} width={1040} height={832} className="mx-auto h-auto w-full max-w-[520px] rounded-2xl" />;
   }
-  const V = { nfc: NfcVisual, finance: FinanceVisual, fila: FilaVisual, projetos: ProjetosVisual }[visual];
+  const V = { nfc: NfcVisual, finance: FinanceVisual, fila: FilaVisual, agenda: AgendaVisual, projetos: ProjetosVisual }[visual];
   return (
     <figure className="flex w-full flex-col items-center gap-3">
       {visual === "projetos" ? <V /> : <ScaleBox width={520} height={416}><V /></ScaleBox>}
-      <figcaption>{visual === "finance" || visual === "fila" ? <RealTag /> : <IllustrativeTag />}</figcaption>
+      <figcaption>{visual === "finance" || visual === "fila" || visual === "agenda" ? <RealTag /> : <IllustrativeTag />}</figcaption>
     </figure>
   );
 }

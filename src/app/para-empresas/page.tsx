@@ -11,10 +11,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/para-empresas" },
 };
 
+/** Innovai Agenda: escondido até NEXT_PUBLIC_SHOW_AGENDA=1 (ver docs/agenda-no-site.md). */
+const AGENDA_ON = process.env.NEXT_PUBLIC_SHOW_AGENDA === "1";
 const segments = [
   { icon: UtensilsCrossed, name: "Restaurantes e pizzarias", slugs: ["innovai-nfc", "fila-virtual", "innovai-finance"], why: "Mais avaliações, fila organizada na porta e controle do caixa." },
   { icon: Coffee, name: "Cafeterias e bares", slugs: ["innovai-nfc", "innovai-finance", "fila-virtual"], why: "Reputação no Google e organização financeira do dia a dia." },
-  { icon: Scissors, name: "Barbearias e salões", slugs: ["innovai-nfc", "fila-virtual", "innovai-finance"], why: "Avaliações no balcão e clientes esperando sem aglomerar." },
+  AGENDA_ON
+    ? { icon: Scissors, name: "Barbearias e salões", slugs: ["innovai-agenda", "innovai-nfc", "innovai-finance"], why: "Cliente marcando sozinho pelo link, avaliações no balcão e controle do caixa." }
+    : { icon: Scissors, name: "Barbearias e salões", slugs: ["innovai-nfc", "fila-virtual", "innovai-finance"], why: "Avaliações no balcão e clientes esperando sem aglomerar." },
   { icon: HeartPulse, name: "Clínicas e consultórios", slugs: ["fila-virtual", "innovai-nfc", "automacao-e-projetos"], why: "Recepção organizada, reputação e processos digitalizados." },
   { icon: ShoppingBag, name: "Lojas e comércio", slugs: ["innovai-nfc", "innovai-finance", "automacao-e-projetos"], why: "Presença digital, controle financeiro e automação." },
   { icon: Hotel, name: "Hotéis e pousadas", slugs: ["innovai-nfc", "automacao-e-projetos"], why: "Avaliações durante a estadia e processos internos." },
